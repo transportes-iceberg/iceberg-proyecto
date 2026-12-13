@@ -158,14 +158,14 @@ body.escuela main{padding:0 0 30px}
       <input id="devCode" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Código" class="inp" style="font-size:20px">
       <button class="btn" id="devOk" style="margin:0 0 8px">✓ Marcar todo como leído</button>
       <button class="btn" id="devEval" style="background:var(--amber);margin:0 0 8px">↻ Habilitar de nuevo las asistencias</button>
-      <button class="btn" id="devReset" style="background:var(--red);margin:0">🗑 Borrar el avance e iniciar de nuevo</button>
-      <p class="cap" style="padding:6px 0 0">“Habilitar de nuevo” sirve para cuando vuelvas a dictar una capacitación. Borrar el avance no borra las asistencias ya enviadas.</p>
+      <button class="btn" id="devReset" style="background:var(--red);margin:0">🗑 Nuevo conductor: borrar todo</button>
+      <p class="cap" style="padding:6px 0 0"><b>Nuevo conductor</b> borra en este celular o tableta los datos del conductor, su avance y sus evaluaciones en los 3 programas (Escuela, Plan Padrino y Formación continua). Lo que ya llegó a tu hoja y los PDF no se borran.</p>
       <p class="cap" id="devMsg" style="font-weight:700"></p>
     </div>
   </div>
 </div>
 </main>
-<script src="../modulo1/assets/escuela.js?v=20261211c"></script>
+<script src="../modulo1/assets/escuela.js?v=20261213d"></script>
 <script>
 (function(){
   var E=window.Escuela,DEF={"fc_alcohol": 11, "fc_curvas": 16, "fc_descanso": 11, "fc_argus": 15};
@@ -193,7 +193,7 @@ body.escuela main{padding:0 0 30px}
   var toques=0,tt=null,dv=document.getElementById('devBox'),resetArm=false;
   document.getElementById('kick').addEventListener('click',function(){
     toques++;clearTimeout(tt);tt=setTimeout(function(){toques=0},2500);
-    if(toques>=5){toques=0;dv.classList.add('on');document.getElementById('devMsg').textContent='';resetArm=false;document.getElementById('devReset').textContent='🗑 Borrar el avance e iniciar de nuevo';setTimeout(function(){document.getElementById('devCode').focus()},50)}
+    if(toques>=5){toques=0;dv.classList.add('on');document.getElementById('devMsg').textContent='';resetArm=false;document.getElementById('devReset').textContent='🗑 Nuevo conductor: borrar todo';setTimeout(function(){document.getElementById('devCode').focus()},50)}
   });
   function cerrar(){dv.classList.remove('on');document.getElementById('devCode').value=''}
   document.getElementById('devX').onclick=cerrar;
@@ -215,8 +215,14 @@ body.escuela main{padding:0 0 30px}
   })};
   document.getElementById('devReset').onclick=function(){
     if(!resetArm){resetArm=true;this.textContent='⚠️ Toca otra vez para confirmar';return}
-    conCodigo(function(m){Object.keys(DEF).forEach(function(k){['_seen','_done','_pos','_total'].forEach(function(x){rm(k+x)})});
-      m.textContent='Listo: el avance se borró.';setTimeout(function(){location.reload()},800);});
+    conCodigo(function(m){
+      m.textContent='Enviando lo pendiente…';
+      E.enviarPendientes().then(function(n){
+        E.borrarEquipo();
+        m.textContent='Listo: equipo limpio para un nuevo conductor.'+(n?' Ojo: quedan '+n+' evaluación(es) sin enviar; se enviarán solas cuando haya señal.':'');
+        setTimeout(function(){location.href=location.pathname},n?2500:900);
+      });
+    });
   };
 })();
 </script>

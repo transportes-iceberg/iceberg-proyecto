@@ -47,6 +47,15 @@
     encolar:encolar, enviarPendientes:enviarPendientes, pendientes:function(){return cola().length}, pendiente:pendiente,
     validarCodigo:function(c){return post({accion:'codigo',codigo:c}).then(function(){return true},function(e){
       if(/acción|respuesta/.test(e.message))return false; throw e})},
-    hayServidor:function(){return !!ENDPOINT}
+    hayServidor:function(){return !!ENDPOINT},
+    // Nuevo conductor: borra en este equipo los datos del operador, el avance y las evaluaciones
+    // de los 3 programas. NO borra la cola de envíos pendientes ni lo ya enviado a la hoja.
+    borrarEquipo:function(){
+      var pref=['operador','eval_','borrador_','m1','m2','m3','pp_','fc_','escuela_fin','enviadas'],quitar=[];
+      try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+        if(k!==Q&&pref.some(function(x){return k.indexOf(x)===0}))quitar.push(k)}
+        quitar.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+      return quitar.length;
+    }
   };
 })();
