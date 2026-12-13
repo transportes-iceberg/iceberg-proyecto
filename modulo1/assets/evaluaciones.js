@@ -3,6 +3,7 @@
    partes = núcleos que deben estar completos para habilitar la evaluación (clave: páginas totales). */
 window.EVALS={
   m1:{
+    programa:'Escuela de Pilotos',
     titulo:'Módulo 1 · Formación teórica',
     version:2, // súbela si cambias las preguntas (descarta evaluaciones a medio hacer)
     partes:{m1v2_n1:14,m1v2_n2:22,m1v2_n3:19},
@@ -20,6 +21,7 @@ window.EVALS={
     ]
   },
   m2:{
+    programa:'Escuela de Pilotos',
     titulo:'Módulo 2 · El vehículo',
     version:1,
     partes:{m2_kit:8,m2_llantas:10,m2_pre:13},
@@ -37,6 +39,7 @@ window.EVALS={
     ]
   },
   pp:{
+    programa:'Plan Padrino',
     titulo:'Plan Padrino · Operación segura en planta',
     version:1,
     madrina:'Karen Infante López',

@@ -129,7 +129,7 @@
 </div>
 </main>
 <script src="../assets/escuela.js?v=20261211c"></script>
-<script src="../assets/evaluaciones.js?v=20261212a"></script>
+<script src="../assets/evaluaciones.js?v=20261213a"></script>
 <script>
 (function(){
   var E=window.Escuela, $=function(id){return document.getElementById(id)};
@@ -260,6 +260,8 @@
     $('f-send').setAttribute('aria-disabled',ok?'false':'true');
     $('f-msg').textContent=!t1?'Falta tu firma.':(!t2?'Falta la firma de la madrina.':'');
   }
+  function sola(cv){var o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;var c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.drawImage(cv,0,0);return o.toDataURL('image/png')}
+  function txt(q,x){return x==null?'':q.o[x]}
   function firmaPNG(){
     var c1=pad1.cv,c2=pad2?pad2.cv:null,lab=c2?34:0;
     var o=document.createElement('canvas');o.width=c1.width+(c2?c2.width+20:0);o.height=Math.max(c1.height,c2?c2.height:0)+lab;
@@ -277,7 +279,11 @@
     var ac=c.reduce(function(a,x){return a+x},0);aprobado=ac===tot;
     var item={accion:'evaluacion',id:E.uid(),modulo:mod,cedula:op.cedula,nombre:op.nombre,placa:op.placa||'',
       respuestas:resp,correctas:c,aciertos:ac,total:tot,
-      autoriza:true,firma:firmaPNG(),fechaLocal:d.toISOString(),version:1};
+      autoriza:true,firma:firmaPNG(),fechaLocal:d.toISOString(),version:2,
+      programa:EV.programa||'Escuela de Pilotos',titulo:EV.titulo,madrina:PR?(EV.madrina||''):'',
+      detalle:P.map(function(q,k){return{t:q.t,r:txt(q,b.r[k]),c:q.o[q.c],ok:b.r[k]===q.c}}),
+      practica:PR?PR.map(function(x,k){return{t:x.t,ok:!!b.p[k]}}):[],
+      firma1:sola(pad1.cv),firma2:pad2?sola(pad2.cv):''};
     if(!E.encolar(item)){$('f-msg').textContent='No se pudo guardar en el celular. Libera espacio e intenta de nuevo.';return}
     E.set('eval_'+mod,d.toLocaleDateString('es-CO')+' a las '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}));
     try{localStorage.removeItem(BK)}catch(x){}
