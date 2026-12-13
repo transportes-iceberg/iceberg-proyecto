@@ -129,7 +129,7 @@
 </div>
 </main>
 <script src="../assets/escuela.js?v=20261211c"></script>
-<script src="../assets/evaluaciones.js?v=20261213a"></script>
+<script src="../assets/evaluaciones.js?v=20261213b"></script>
 <script>
 (function(){
   var E=window.Escuela, $=function(id){return document.getElementById(id)};
@@ -254,6 +254,7 @@
     $('f-prog').textContent='el Plan Padrino';
     $('f2-clr').onclick=function(){pad2.ajustar()};}
   $('f-clr').onclick=function(){pad1.ajustar()};
+  if(!PR&&EV.programa==='Formación continua')$('f-prog').textContent='la Formación continua';
   window.addEventListener('resize',function(){if($('st-firma').classList.contains('on')&&!pad1.trazos)pad1.ajustar()});
   function estado(){
     var t1=pad1&&pad1.trazos>0,t2=!pad2||pad2.trazos>0,ok=t1&&t2;

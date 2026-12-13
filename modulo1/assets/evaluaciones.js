@@ -68,5 +68,53 @@ window.EVALS={
       {t:"Identifica en el plano la zona de verificación."},
       {t:"Identifica en el plano las barandas de segregación."}
     ]
+  },
+  fc_alcohol:{
+    programa:'Formación continua',
+    titulo:"Formación continua · Alcohol y volante",
+    version:1,
+    volver:'../../formacion-continua/',
+    partes:{fc_alcohol:11},
+    preguntas:[
+      {t:"Un tinto cargado o una ducha fría bajan el alcohol en la sangre.",vf:false,r:"Solo el tiempo saca el alcohol del cuerpo."},
+      {t:"Un hígado sano elimina más o menos una cerveza por hora.",vf:true,r:"6 cervezas son 6 horas o más."},
+      {t:"Si tomé hasta la madrugada, al otro día puedo dar positivo en la prueba.",vf:true,r:"Dormir no es lo mismo que estar sobrio."}
+    ]
+  },
+  fc_curvas:{
+    programa:'Formación continua',
+    titulo:"Formación continua · Curvas críticas zona Costa",
+    version:1,
+    volver:'../../formacion-continua/',
+    partes:{fc_curvas:16},
+    preguntas:[
+      {t:"En curva abierta la velocidad máxima de la política es 35 km/h.",vf:true,r:"Abierta 35 · cerrada 25."},
+      {t:"La velocidad se baja dentro de la curva, frenando en ella.",vf:false,r:"Se baja antes, unos 200 m antes; frenar en curva desestabiliza el semirremolque."},
+      {t:"Si la señal de la vía dice 50 km/h, puedo tomar la curva a 50.",vf:false,r:"Manda la política: 35 km/h."}
+    ]
+  },
+  fc_descanso:{
+    programa:'Formación continua',
+    titulo:"Formación continua · Descanso reparador",
+    version:1,
+    volver:'../../formacion-continua/',
+    partes:{fc_descanso:11},
+    preguntas:[
+      {t:"12 horas libres son 12 horas de descanso.",vf:false,r:"Quedan 4 a 5 h de sueño real; el cuerpo necesita 7 a 9."},
+      {t:"Manejar con 17 a 19 horas despierto es como manejar con alcohol en la sangre.",vf:true,r:"La reacción puede ser hasta 50 % más lenta."},
+      {t:"Ante la primera señal de sueño, el tinto o la ventana abierta lo resuelven.",vf:false,r:"Busca dónde parar y duerme 20 minutos."}
+    ]
+  },
+  fc_argus:{
+    programa:'Formación continua',
+    titulo:"Formación continua · Distracciones en cabina · Argus",
+    version:1,
+    volver:'../../formacion-continua/',
+    partes:{fc_argus:15},
+    preguntas:[
+      {t:"Argus graba todo el viaje.",vf:false,r:"Solo guarda de 5 a 10 segundos cuando detecta un riesgo."},
+      {t:"Mirar el celular 5 segundos a 80 km/h es recorrer unos 111 m a ciegas.",vf:true,r:"Más que una cancha de fútbol."},
+      {t:"Tapar la cámara de Argus es una falta crítica para Bavaria.",vf:true,r:"La cámara siempre 100 % despejada."}
+    ]
   }
 };
