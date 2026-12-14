@@ -134,7 +134,7 @@
 
 </div>
 </main>
-<script src="../assets/escuela.js?v=20261214"></script>
+<script src="../assets/escuela.js?v=20261214b"></script>
 <script src="../assets/evaluaciones.js?v=20261213b"></script>
 <script>
 (function(){
@@ -149,7 +149,8 @@
   $('where').textContent='Evaluación · '+EV.titulo;
   if(EV.volver)document.querySelectorAll('a.volver').forEach(function(a){a.href=EV.volver});
   var PR=EV.practica||null;
-  if(!op||!op.cedula)return bloq('Primero regístrate','Antes de presentar la evaluación escribe tu nombre y cédula en la portada del programa.');
+  if(!op||!op.cedula){bloq('Primero regístrate','Antes de presentar la evaluación escribe tu nombre y cédula.<br><button type="button" id="bqReg" class="btn" style="margin:14px 0 0">👤 Regístrate aquí</button>');
+    $('bqReg').onclick=function(){E.registro()};E.registro();return}
   if(E.load('eval_'+mod,null)&&!E.load('borrador_'+mod+'_'+(EV.version||1),null))return bloq('Evaluación ya presentada','Presentaste esta evaluación el '+esc(E.load('eval_'+mod,''))+'. Solo se puede presentar una vez.');
   var completo=Object.keys(EV.partes).every(function(k){
     var seen=E.load(k+'_seen',[]),tot=E.load(k+'_total',0)||EV.partes[k];

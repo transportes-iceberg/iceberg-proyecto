@@ -183,14 +183,14 @@ body.escuela main{padding:0 0 30px}
     </div>
   </div>
 </main>
-<script src="../modulo1/assets/escuela.js?v=20261214"></script>
+<script src="../modulo1/assets/escuela.js?v=20261214b"></script>
 <script>
 (function(){
   var E=window.Escuela;
   function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var o=E.operador(),c=document.getElementById('eop');
-  c.innerHTML=o?'<span>👤 <b>'+esc(o.nombre)+'</b> · C.C. '+esc(o.cedula)+'</span>':'<a class="reg" href="../modulo1/" style="display:inline-block;background:var(--teal);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;text-decoration:none">👤 Regístrate para empezar</a>';
+  c.innerHTML=o?'<span>👤 <b>'+esc(o.nombre)+'</b> · C.C. '+esc(o.cedula)+'</span>':'<button type="button" class="reg" onclick="Escuela.registro()" style="display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer">👤 Regístrate para empezar</button>';
   if(!o)c.style.cssText='padding:0;background:none;border:0';
   var all=true;
   document.querySelectorAll('.mcard').forEach(function(card){
@@ -208,8 +208,8 @@ body.escuela main{padding:0 0 30px}
   });
   var b=document.getElementById('evBtn'),m=document.getElementById('evMsg'),taken=load('eval_pp',null);
   if(taken){b.textContent='✓ Evaluación presentada';b.removeAttribute('href');m.textContent='Presentada el '+taken+'.'+(E.pendiente('pp')?' ⏳ Pendiente de envío.':'');}
-  else if(all){b.removeAttribute('aria-disabled');b.textContent='Presentar la evaluación';m.textContent=o?'Necesitas a tu madrina para la parte práctica.':'Antes de presentarla, regístrate en la Escuela de Pilotos.';
-    if(!o)b.href='../modulo1/';}
+  else if(all){b.removeAttribute('aria-disabled');b.textContent='Presentar la evaluación';m.textContent=o?'Necesitas a tu madrina para la parte práctica.':'Antes de presentarla, regístrate con tu nombre y cédula.';
+    if(!o){b.removeAttribute('href');b.textContent='👤 Regístrate para presentarla';b.onclick=function(e){e.preventDefault();Escuela.registro()}}}
   else m.textContent='Completa los 4 módulos para habilitarla.';
   if(E.pendientes())E.enviarPendientes();
   // ---- botón secreto del instructor: 5 toques en "Madrina" ----

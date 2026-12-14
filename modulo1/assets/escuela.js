@@ -50,10 +50,50 @@
 
   window.addEventListener('online',function(){enviarPendientes().then(function(){document.dispatchEvent(new Event('cola'))})});
 
+
+  // Registro del conductor desde cualquier sección (ventana emergente propia).
+  function registro(listo){
+    var old=document.getElementById('regAcad');if(old)old.remove();
+    var o=load('operador',null)||{};
+    var css=document.getElementById('regAcadCss');
+    if(!css){css=document.createElement('style');css.id='regAcadCss';css.textContent=
+      '#regAcad{position:fixed;inset:0;z-index:8000;background:rgba(10,8,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}'+
+      '#regAcad .rcard{position:relative;width:min(440px,100%);background:#fff;border-radius:18px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(10,8,30,.35);color:#1A1440;font-family:inherit}'+
+      '#regAcad h3{margin:0 0 4px;font-size:21px}#regAcad p{margin:0 0 10px;font-size:14px;color:#55607E}'+
+      '#regAcad input{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px 14px;border:1.5px solid #CFD8E6;border-radius:12px;font:inherit;font-size:16px;color:#1A1440;background:#fff}'+
+      '#regAcad input:focus{outline:none;border-color:#009CCE;box-shadow:0 0 0 3px rgba(0,156,206,.18)}'+
+      '#regAcad .rok{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:#009CCE;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}'+
+      '#regAcad .rx{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:#EEF2F8;cursor:pointer;font-size:15px}'+
+      '#regAcad .rmsg{color:#C8322B;font-weight:700;min-height:18px;margin:8px 0 0;font-size:14px}';
+      document.head.appendChild(css)}
+    var m=document.createElement('div');m.id='regAcad';
+    m.innerHTML='<div class="rcard" role="dialog" aria-modal="true" aria-labelledby="regAcadT"><button type="button" class="rx" aria-label="Cerrar">✕</button>'+
+      '<h3 id="regAcadT">'+(o.nombre?'Cambiar datos':'Regístrate')+'</h3><p>Tus datos quedan en este equipo y se envían con tus evaluaciones.</p>'+
+      '<input id="raNom" autocomplete="name" placeholder="Nombre completo">'+
+      '<input id="raCed" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Número de cédula">'+
+      '<input id="raPla" autocomplete="off" maxlength="7" placeholder="Placa del tracto (opcional)" style="text-transform:uppercase">'+
+      '<button type="button" class="rok">Guardar y continuar</button><p class="rmsg" role="alert"></p></div>';
+    document.body.appendChild(m);
+    var g=function(id){return m.querySelector('#'+id)};
+    g('raNom').value=o.nombre||'';g('raCed').value=o.cedula||'';g('raPla').value=o.placa||'';
+    function cerrar(){m.remove()}
+    m.querySelector('.rx').onclick=cerrar;
+    m.addEventListener('click',function(e){if(e.target===m)cerrar()});
+    m.querySelector('.rok').onclick=function(){
+      var n=g('raNom').value.trim().replace(/\s+/g,' '),c=g('raCed').value.replace(/\D/g,''),
+          p=g('raPla').value.toUpperCase().replace(/[^A-Z0-9]/g,''),msg=m.querySelector('.rmsg');
+      if(n.split(' ').length<2){msg.textContent='Escribe tu nombre y apellido.';return}
+      if(c.length<5||c.length>11){msg.textContent='Revisa el número de cédula.';return}
+      set('operador',{nombre:n,cedula:c,placa:p});cerrar();
+      if(typeof listo==='function')listo();else location.reload();
+    };
+    setTimeout(function(){g('raNom').focus()},60);
+  }
+
   window.Escuela={
     load:load, set:set, post:post, uid:uid,
     operador:function(){return load('operador',null)},
-    guardarOperador:function(o){return set('operador',o)},
+    guardarOperador:function(o){return set('operador',o)}, registro:registro,
     encolar:encolar, enviarPendientes:enviarPendientes, pendientes:function(){return cola().length}, pendiente:pendiente,
     // El código se valida en el servidor. Si ya se validó una vez con señal, queda una huella
     // (no el código) en el equipo para poder usar el panel sin señal.

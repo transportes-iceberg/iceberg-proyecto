@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-14-19fbe0';
+const VERSION = '2026-12-14-ecfe34';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -63,15 +63,15 @@ const FILES = {
 "formacion-continua/img/tinto.png": "05c863fad5",
 "formacion-continua/img/trabajo.png": "4c84c12595",
 "formacion-continua/img/tracto.png": "f141655243",
-"formacion-continua/index.html": "f3eaa99f73",
+"formacion-continua/index.html": "569f25e262",
 "img/logo.png": "532a976e66",
 "img/portada.jpg": "d704631e91",
 "index.html": "51cccd2872",
 "modulo1/assets/app.css": "6b2585e347",
 "modulo1/assets/app.js": "906957eff7",
-"modulo1/assets/escuela.js": "f97d977087",
+"modulo1/assets/escuela.js": "624ff66f14",
 "modulo1/assets/evaluaciones.js": "1a633bba99",
-"modulo1/evaluacion/index.html": "ee60134085",
+"modulo1/evaluacion/index.html": "e59a0ac67f",
 "modulo1/img/SI-01.png": "6745543dbd",
 "modulo1/img/SI-04.png": "c5dea1b676",
 "modulo1/img/SI-16.png": "ff50ec7bde",
@@ -198,7 +198,7 @@ const FILES = {
 "modulo1/img/v_moto.png": "cd6853f96d",
 "modulo1/img/v_peaton.png": "161826785a",
 "modulo1/img/vision_cero.jpg": "e2e94f397e",
-"modulo1/index.html": "b6ed51ac39",
+"modulo1/index.html": "bf99f9a443",
 "modulo1/nucleo1/index.html": "6208e88b42",
 "modulo1/nucleo2/index.html": "eb111da59e",
 "modulo1/nucleo3/index.html": "b69eb9a998",
@@ -390,7 +390,7 @@ const FILES = {
 "plan-padrino/img/zona_bodega_nueva.jpg": "7c6791c7e3",
 "plan-padrino/img/zona_entrada.jpg": "6b05e57e3d",
 "plan-padrino/img/zona_porteria_logistica.jpg": "964c4a3f97",
-"plan-padrino/index.html": "64b0e1e804",
+"plan-padrino/index.html": "18e593da5d",
 "plan-padrino/par/index.html": "456ac2fa61",
 "plan-padrino/plan-trafico/index.html": "6c268386e7",
 "plan-padrino/que-harias/index.html": "d9e66a6c2d",
