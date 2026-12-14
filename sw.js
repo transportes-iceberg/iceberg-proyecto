@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-14-ecfe34';
+const VERSION = '2026-12-14-67bc90';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -70,8 +70,8 @@ const FILES = {
 "modulo1/assets/app.css": "6b2585e347",
 "modulo1/assets/app.js": "906957eff7",
 "modulo1/assets/escuela.js": "624ff66f14",
-"modulo1/assets/evaluaciones.js": "1a633bba99",
-"modulo1/evaluacion/index.html": "e59a0ac67f",
+"modulo1/assets/evaluaciones.js": "4353118eaf",
+"modulo1/evaluacion/index.html": "0a037ecc24",
 "modulo1/img/SI-01.png": "6745543dbd",
 "modulo1/img/SI-04.png": "c5dea1b676",
 "modulo1/img/SI-16.png": "ff50ec7bde",
@@ -362,6 +362,7 @@ const FILES = {
 "plan-padrino/img/convenciones.jpg": "30e52293ad",
 "plan-padrino/img/convenciones_puntos.jpg": "e42dd5a6df",
 "plan-padrino/img/descanso.png": "61ecb67a6b",
+"plan-padrino/img/encabezado_hoja.png": "2496070889",
 "plan-padrino/img/entrega_llaves.png": "6289093032",
 "plan-padrino/img/epp.png": "afa316ec5b",
 "plan-padrino/img/escudo.png": "18f1ef5aca",

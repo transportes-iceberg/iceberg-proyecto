@@ -37,6 +37,25 @@
   .ptem .g2m button.si{background:#DCFCE7;border-color:#16A34A;color:#14532D}.ptem .g2m button.no{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
   .resumen-total{background:var(--card);border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
   .who{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+#hojaImp{display:none}
+@media print{
+  @page{size:letter;margin:14mm 16mm}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body>*:not(#hojaImp){display:none!important}
+  #hojaImp{display:block;color:#1A1440;font-family:Arial,Helvetica,sans-serif;font-size:11pt}
+  #hojaImp .cab{width:100%;display:block}
+  #hojaImp .kick{font-size:8.5pt;letter-spacing:1.5px;color:#009CCE;font-weight:bold;margin-top:12px}
+  #hojaImp h1{font-size:16pt;margin:2px 0 6px}
+  #hojaImp .dat{width:100%;border-collapse:collapse;margin:4px 0 8px}#hojaImp .dat td{padding:3px 0}
+  #hojaImp .k{color:#5B6B8C;width:16%}#hojaImp .v{font-weight:bold}
+  #hojaImp .ins{font-size:9.5pt;color:#5B6B8C;margin:0 0 6px}
+  #hojaImp .q{margin:12px 0 0;break-inside:avoid;page-break-inside:avoid}
+  #hojaImp .q img{display:block;height:110px;margin:6px 0 0}
+  #hojaImp .ln{border-bottom:1px solid #9AA6BF;height:29px}
+  #hojaImp .fir{width:100%;margin-top:34px;break-inside:avoid}#hojaImp .fir td{width:50%;padding:0 14px;text-align:center}
+  #hojaImp .fir div{border-top:1px solid #1A1440;padding-top:4px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 <script src="../../assets/nav.js?v=20261214" data-sec="escuela" defer></script>
 <link rel="manifest" href="../../app/manifest.webmanifest">
@@ -99,6 +118,8 @@
     <div class="num">PARTE B · PRÁCTICA EN PISO</div>
     <h2>Verificación de la madrina</h2>
     <div class="card warn" style="margin-top:8px">📱 <b>Entrega el celular a tu madrina:</b> <span id="p-mad"></span>. Ella marca cada punto mientras lo haces en piso.</div>
+    <div class="card" id="p-hoja" style="display:none;margin-top:10px">✍️ <b>Los puntos 10 al 15 se responden a mano.</b> Imprime la hoja, el conductor la llena y la madrina la revisa antes de marcar.
+      <button type="button" class="btn" id="p-imp" style="margin:10px 0 0">🖨 Imprimir hoja de respuestas</button></div>
     <div id="p-list"></div>
     <p class="cap" id="p-cnt" style="text-align:center"></p>
     <button class="btn" id="p-go" aria-disabled="true">Continuar a las firmas →</button>
@@ -135,7 +156,7 @@
 </div>
 </main>
 <script src="../assets/escuela.js?v=20261214b"></script>
-<script src="../assets/evaluaciones.js?v=20261213b"></script>
+<script src="../assets/evaluaciones.js?v=20261214"></script>
 <script>
 (function(){
   var E=window.Escuela, $=function(id){return document.getElementById(id)};
@@ -216,12 +237,32 @@
   // ---- parte B: práctica con la madrina ----
   function practica(){
     b.p=b.p||[];guardar();$('p-mad').textContent=EV.madrina||'';
-    var h='';PR.forEach(function(it,k){h+='<div class="ptem"><p>'+(N+k+1)+'. '+esc(it.t)+'</p>'+(it.img?'<img src="'+it.img+'" alt="">':'')+
+    var h='';PR.forEach(function(it,k){h+='<div class="ptem"><p>'+(N+k+1)+'. '+esc(it.t)+'</p>'+(it.abierta?'<p class="cap" style="margin:-4px 0 8px;padding:0">✍️ Respuesta escrita a mano en la hoja.</p>':'')+(it.img?'<img src="'+it.img+'" alt="">':'')+
       '<div class="g2m"><button type="button" data-k="'+k+'" data-v="1">✓ Cumple</button><button type="button" data-k="'+k+'" data-v="0">✗ No cumple</button></div></div>'});
     $('p-list').innerHTML=h;
     $('p-list').querySelectorAll('button').forEach(function(bt){bt.onclick=function(){b.p[+bt.dataset.k]=+bt.dataset.v;guardar();marcar()}});
+    $('p-hoja').style.display=PR.some(function(x){return x.abierta})?'block':'none';
     marcar();show('st-prac');
   }
+  // ---- hoja para escribir a mano (se imprime) ----
+  $('p-imp').onclick=function(){
+    var old=$('hojaImp');if(old)old.remove();
+    var f=new Date(),fecha=('0'+f.getDate()).slice(-2)+'/'+('0'+(f.getMonth()+1)).slice(-2)+'/'+f.getFullYear();
+    function dato(k,v){return '<td class="k">'+k+'</td><td class="v">'+esc(v||'')+'</td>'}
+    var h='<img class="cab" src="../../plan-padrino/img/encabezado_hoja.png" alt="">'+
+      '<div class="kick">HOJA DE RESPUESTAS · ESCRIBE A MANO</div><h1>Evaluación práctica · '+esc(EV.titulo)+'</h1>'+
+      '<table class="dat"><tr>'+dato('Conductor',op.nombre)+dato('Cédula',op.cedula)+'</tr><tr>'+dato('Placa',op.placa)+dato('Fecha',fecha)+'</tr><tr>'+dato('Madrina',EV.madrina)+'<td></td><td></td></tr></table>'+
+      '<p class="ins">Responde con tus palabras y letra clara. Al terminar entrega la hoja a tu madrina.</p>';
+    PR.forEach(function(it,k){if(!it.abierta)return;
+      h+='<div class="q"><b>'+(N+k+1)+'. '+esc(it.t)+'</b>'+(it.img?'<img src="'+it.img+'" alt="">':'');
+      for(var i=0;i<(/Menciona/.test(it.t)?5:4);i++)h+='<div class="ln"></div>';
+      h+='</div>'});
+    h+='<table class="fir"><tr><td><div>Firma del conductor</div></td><td><div>Firma de la madrina</div></td></tr></table>';
+    var d=document.createElement('div');d.id='hojaImp';d.innerHTML=h;document.body.appendChild(d);
+    var imgs=[].slice.call(d.querySelectorAll('img')),n=imgs.length;
+    function listo(){if(--n<=0)setTimeout(function(){window.print()},100)}
+    if(!n)listo();imgs.forEach(function(im){if(im.complete)listo();else{im.onload=im.onerror=listo}});
+  };
   function marcar(){
     var n=0;$('p-list').querySelectorAll('button').forEach(function(bt){var v=b.p[+bt.dataset.k];bt.className=(v!=null&&v===+bt.dataset.v)?(v?'si':'no'):''});
     PR.forEach(function(x,k){if(b.p[k]!=null)n++});
