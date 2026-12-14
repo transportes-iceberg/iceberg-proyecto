@@ -207,7 +207,8 @@ body.escuela main{padding:0 0 30px}
     if(d===ms.length)card.classList.add('ok');
   });
   var b=document.getElementById('evBtn'),m=document.getElementById('evMsg'),taken=load('eval_pp',null);
-  if(taken){b.textContent='✓ Evaluación presentada';b.removeAttribute('href');m.textContent='Presentada el '+taken+'.'+(E.pendiente('pp')?' ⏳ Pendiente de envío.':'');}
+  if(taken){b.textContent='✓ Evaluación presentada';b.removeAttribute('href');m.textContent='Presentada el '+taken+'.'+(E.pendiente('pp')?' ⏳ Pendiente de envío.':'');
+    if(load('pp_hoja',null)){var r=document.createElement('a');r.href='../modulo1/evaluacion/?m=pp&hoja=1';r.className='btn alt';r.style.margin='10px 0 0';r.textContent='🖨 Imprimir de nuevo la hoja escrita';m.parentNode.insertBefore(r,m.nextSibling)}}
   else if(all){b.removeAttribute('aria-disabled');b.textContent='Presentar la evaluación';m.textContent=o?'Necesitas a tu madrina para la parte práctica.':'Antes de presentarla, regístrate con tu nombre y cédula.';
     if(!o){b.removeAttribute('href');b.textContent='👤 Regístrate para presentarla';b.onclick=function(e){e.preventDefault();Escuela.registro()}}}
   else m.textContent='Completa los 4 módulos para habilitarla.';

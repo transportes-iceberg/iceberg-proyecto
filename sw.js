@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-14-67bc90';
+const VERSION = '2026-12-14-a22b94';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -70,8 +70,8 @@ const FILES = {
 "modulo1/assets/app.css": "6b2585e347",
 "modulo1/assets/app.js": "906957eff7",
 "modulo1/assets/escuela.js": "624ff66f14",
-"modulo1/assets/evaluaciones.js": "4353118eaf",
-"modulo1/evaluacion/index.html": "0a037ecc24",
+"modulo1/assets/evaluaciones.js": "27826b4c53",
+"modulo1/evaluacion/index.html": "447337a72b",
 "modulo1/img/SI-01.png": "6745543dbd",
 "modulo1/img/SI-04.png": "c5dea1b676",
 "modulo1/img/SI-16.png": "ff50ec7bde",
@@ -391,7 +391,7 @@ const FILES = {
 "plan-padrino/img/zona_bodega_nueva.jpg": "7c6791c7e3",
 "plan-padrino/img/zona_entrada.jpg": "6b05e57e3d",
 "plan-padrino/img/zona_porteria_logistica.jpg": "964c4a3f97",
-"plan-padrino/index.html": "18e593da5d",
+"plan-padrino/index.html": "06edb5f662",
 "plan-padrino/par/index.html": "456ac2fa61",
 "plan-padrino/plan-trafico/index.html": "6c268386e7",
 "plan-padrino/que-harias/index.html": "d9e66a6c2d",

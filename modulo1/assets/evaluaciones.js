@@ -54,7 +54,7 @@ window.EVALS={
       {t:"Dentro de la planta se transita con los vidrios arriba.",vf:false,r:"Siempre abajo; a la mitad si llueve; en reversa, siempre abajo."}
     ],
     practica:[
-      {t:"Maniobra de posicionamiento en las bahías #2 a #6.",img:"../../plan-padrino/img/ev_bahias_2_6.jpg"},
+      {mano:true,t:"Maniobra de posicionamiento en las bahías #2 a #6.",img:"../../plan-padrino/img/ev_bahias_2_6.jpg"},
       {t:"Maniobra de posicionamiento en las bahías #7 a #12.",img:"../../plan-padrino/img/ev_bahias_7_12.jpg"},
       {t:"Maniobra de posicionamiento para el ingreso a las bahías de verificación.",img:"../../plan-padrino/img/ev_verificacion.jpg"},
       {abierta:true,t:"Describe el procedimiento ante una varada o incidente dentro de la planta."},

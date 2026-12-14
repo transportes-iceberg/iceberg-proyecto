@@ -51,7 +51,11 @@
   #hojaImp .ins{font-size:9.5pt;color:#5B6B8C;margin:0 0 6px}
   #hojaImp .q{margin:12px 0 0;break-inside:avoid;page-break-inside:avoid}
   #hojaImp .q img{display:block;height:110px;margin:6px 0 0}
+  #hojaImp .q img.grande{height:auto;width:62%}
   #hojaImp .ln{border-bottom:1px solid #9AA6BF;height:29px}
+  #hojaImp .cas{text-align:right;font-size:10pt;margin-top:6px;font-weight:bold}
+  #hojaImp .box{display:inline-block;width:13px;height:13px;border:1.5px solid #1A1440;vertical-align:-2px;margin:0 4px 0 12px}
+  #hojaImp .tot{margin-top:18px;padding:10px 12px;border:1.5px solid #1A1440;font-size:10.5pt;break-inside:avoid}
   #hojaImp .fir{width:100%;margin-top:34px;break-inside:avoid}#hojaImp .fir td{width:50%;padding:0 14px;text-align:center}
   #hojaImp .fir div{border-top:1px solid #1A1440;padding-top:4px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -118,8 +122,6 @@
     <div class="num">PARTE B · PRÁCTICA EN PISO</div>
     <h2>Verificación de la madrina</h2>
     <div class="card warn" style="margin-top:8px">📱 <b>Entrega el celular a tu madrina:</b> <span id="p-mad"></span>. Ella marca cada punto mientras lo haces en piso.</div>
-    <div class="card" id="p-hoja" style="display:none;margin-top:10px">✍️ <b>Los puntos 10 al 15 se responden a mano.</b> Imprime la hoja, el conductor la llena y la madrina la revisa antes de marcar.
-      <button type="button" class="btn" id="p-imp" style="margin:10px 0 0">🖨 Imprimir hoja de respuestas</button></div>
     <div id="p-list"></div>
     <p class="cap" id="p-cnt" style="text-align:center"></p>
     <button class="btn" id="p-go" aria-disabled="true">Continuar a las firmas →</button>
@@ -149,6 +151,8 @@
       <h2 id="fin-t">Evaluación registrada</h2>
       <p id="fin-p"></p>
     </div>
+    <div class="card warn" id="fin-hoja" style="display:none;margin-top:12px">✍️ <b>Faltan los puntos que se califican en la hoja (<span id="fin-pts"></span>).</b> Imprime la hoja: el conductor responde a mano y la madrina califica con las casillas <b>Cumple / No cumple</b>. La hoja firmada queda como evidencia.
+      <button type="button" class="btn" id="p-imp" style="margin:10px 0 0">🖨 Imprimir hoja de respuestas</button></div>
     <button class="btn" id="fin-retry" style="display:none;background:var(--amber)">Reintentar envío</button>
     <a class="btn alt volver" href="../">Volver al programa</a>
   </section>
@@ -156,7 +160,7 @@
 </div>
 </main>
 <script src="../assets/escuela.js?v=20261214b"></script>
-<script src="../assets/evaluaciones.js?v=20261214"></script>
+<script src="../assets/evaluaciones.js?v=20261214c"></script>
 <script>
 (function(){
   var E=window.Escuela, $=function(id){return document.getElementById(id)};
@@ -170,6 +174,12 @@
   $('where').textContent='Evaluación · '+EV.titulo;
   if(EV.volver)document.querySelectorAll('a.volver').forEach(function(a){a.href=EV.volver});
   var PR=EV.practica||null;
+  function enHoja(x){return !!(x.abierta||x.mano)}   // se califica a mano en la hoja impresa
+  var NP=PR?PR.filter(function(x){return !enHoja(x)}).length:0, NM=PR?PR.length-NP:0;
+  var LH=PR?PR.map(function(x,k){return enHoja(x)?k:-1}).filter(function(k){return k>=0}):[];  // índices en hoja
+  if(new URLSearchParams(location.search).get('hoja')==='1'&&E.load(mod+'_hoja',null)){
+    show('st-fin');$('fin-ic').textContent='🖨';$('fin-t').textContent='Hoja de respuestas';$('fin-p').textContent='Vuelve a imprimir la hoja de la parte escrita.';$('fin-hoja').style.display='block';$('fin-pts').textContent=puntosHoja((E.load(mod+'_hoja',{}).n0));
+    $('p-imp').onclick=imprimirHoja;setTimeout(imprimirHoja,50);return}
   if(!op||!op.cedula){bloq('Primero regístrate','Antes de presentar la evaluación escribe tu nombre y cédula.<br><button type="button" id="bqReg" class="btn" style="margin:14px 0 0">👤 Regístrate aquí</button>');
     $('bqReg').onclick=function(){E.registro()};E.registro();return}
   if(E.load('eval_'+mod,null)&&!E.load('borrador_'+mod+'_'+(EV.version||1),null))return bloq('Evaluación ya presentada','Presentaste esta evaluación el '+esc(E.load('eval_'+mod,''))+'. Solo se puede presentar una vez.');
@@ -237,26 +247,34 @@
   // ---- parte B: práctica con la madrina ----
   function practica(){
     b.p=b.p||[];guardar();$('p-mad').textContent=EV.madrina||'';
-    var h='';PR.forEach(function(it,k){h+='<div class="ptem"><p>'+(N+k+1)+'. '+esc(it.t)+'</p>'+(it.abierta?'<p class="cap" style="margin:-4px 0 8px;padding:0">✍️ Respuesta escrita a mano en la hoja.</p>':'')+(it.img?'<img src="'+it.img+'" alt="">':'')+
-      '<div class="g2m"><button type="button" data-k="'+k+'" data-v="1">✓ Cumple</button><button type="button" data-k="'+k+'" data-v="0">✗ No cumple</button></div></div>'});
+    var h='';PR.forEach(function(it,k){h+='<div class="ptem"><p>'+(N+k+1)+'. '+esc(it.t)+'</p>'+(it.img?'<img src="'+it.img+'" alt="">':'')+
+      (enHoja(it)?'<p class="cap" style="margin:0;padding:6px 0 0">✍️ '+(it.abierta?'Se responde a mano y la madrina lo califica':'La madrina lo califica')+' en la hoja impresa al final.</p></div>':
+      '<div class="g2m"><button type="button" data-k="'+k+'" data-v="1">✓ Cumple</button><button type="button" data-k="'+k+'" data-v="0">✗ No cumple</button></div></div>')});
     $('p-list').innerHTML=h;
     $('p-list').querySelectorAll('button').forEach(function(bt){bt.onclick=function(){b.p[+bt.dataset.k]=+bt.dataset.v;guardar();marcar()}});
-    $('p-hoja').style.display=PR.some(function(x){return x.abierta})?'block':'none';
     marcar();show('st-prac');
   }
   // ---- hoja para escribir a mano (se imprime) ----
-  $('p-imp').onclick=function(){
+  $('p-imp').onclick=imprimirHoja;
+  // "7 y 10 al 15"
+  function puntosHoja(n0){n0=n0!=null?n0:N;var v=LH.map(function(k){return n0+k+1}),g=[],i=0;
+    while(i<v.length){var j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;g.push(j>i+1?v[i]+' al '+v[j]:j===i+1?v[i]+', '+v[j]:''+v[i]);i=j+1}
+    return g.length>1?g.slice(0,-1).join(', ')+' y '+g[g.length-1]:(g[0]||'')}
+  function imprimirHoja(){
     var old=$('hojaImp');if(old)old.remove();
-    var f=new Date(),fecha=('0'+f.getDate()).slice(-2)+'/'+('0'+(f.getMonth()+1)).slice(-2)+'/'+f.getFullYear();
+    var H=E.load(mod+'_hoja',null)||{},n0=H.n0!=null?H.n0:N,op2=H.op||op||{},f=new Date(),fecha=H.fecha||(('0'+f.getDate()).slice(-2)+'/'+('0'+(f.getMonth()+1)).slice(-2)+'/'+f.getFullYear());
     function dato(k,v){return '<td class="k">'+k+'</td><td class="v">'+esc(v||'')+'</td>'}
     var h='<img class="cab" src="../../plan-padrino/img/encabezado_hoja.png" alt="">'+
       '<div class="kick">HOJA DE RESPUESTAS · ESCRIBE A MANO</div><h1>Evaluación práctica · '+esc(EV.titulo)+'</h1>'+
-      '<table class="dat"><tr>'+dato('Conductor',op.nombre)+dato('Cédula',op.cedula)+'</tr><tr>'+dato('Placa',op.placa)+dato('Fecha',fecha)+'</tr><tr>'+dato('Madrina',EV.madrina)+'<td></td><td></td></tr></table>'+
-      '<p class="ins">Responde con tus palabras y letra clara. Al terminar entrega la hoja a tu madrina.</p>';
-    PR.forEach(function(it,k){if(!it.abierta)return;
-      h+='<div class="q"><b>'+(N+k+1)+'. '+esc(it.t)+'</b>'+(it.img?'<img src="'+it.img+'" alt="">':'');
-      for(var i=0;i<(/Menciona/.test(it.t)?5:4);i++)h+='<div class="ln"></div>';
-      h+='</div>'});
+      '<table class="dat"><tr>'+dato('Conductor',op2.nombre)+dato('Cédula',op2.cedula)+'</tr><tr>'+dato('Placa',op2.placa)+dato('Fecha',fecha)+'</tr><tr>'+dato('Madrina',EV.madrina)+
+        (H.tot?dato('En la app',H.ac+' de '+H.tot):'<td></td><td></td>')+'</tr></table>'+
+      '<p class="ins">Conductor: responde con tus palabras y letra clara. Madrina: califica cada punto marcando una casilla ('+puntosHoja(n0)+').</p>';
+    PR.forEach(function(it,k){if(!enHoja(it))return;
+      h+='<div class="q"><b>'+(n0+k+1)+'. '+esc(it.t)+'</b>'+(it.img?'<img src="'+it.img+'" alt=""'+(it.abierta?'':' class="grande"')+'>':'');
+      if(it.abierta)for(var i=0;i<(/Menciona/.test(it.t)?5:4);i++)h+='<div class="ln"></div>';
+      h+='<div class="cas">Calificación de la madrina: <span class="box"></span> Cumple <span class="box"></span> No cumple</div></div>'});
+    h+='<div class="tot">Total final del Plan Padrino: <b>'+(H.tot!=null?H.ac:'____')+'</b> (app) + ______ (hoja) = ______ de '+(n0+PR.length)+
+      ' &nbsp; <span class="box"></span> Aprobado <span class="box"></span> Debe repetir</div>';
     h+='<table class="fir"><tr><td><div>Firma del conductor</div></td><td><div>Firma de la madrina</div></td></tr></table>';
     var d=document.createElement('div');d.id='hojaImp';d.innerHTML=h;document.body.appendChild(d);
     var imgs=[].slice.call(d.querySelectorAll('img')),n=imgs.length;
@@ -265,15 +283,16 @@
   };
   function marcar(){
     var n=0;$('p-list').querySelectorAll('button').forEach(function(bt){var v=b.p[+bt.dataset.k];bt.className=(v!=null&&v===+bt.dataset.v)?(v?'si':'no'):''});
-    PR.forEach(function(x,k){if(b.p[k]!=null)n++});
-    $('p-cnt').textContent=n+' de '+PR.length+' puntos verificados';
-    $('p-go').setAttribute('aria-disabled',n===PR.length?'false':'true');
+    PR.forEach(function(x,k){if(!enHoja(x)&&b.p[k]!=null)n++});
+    $('p-cnt').textContent=n+' de '+NP+' puntos verificados en la app';
+    $('p-go').setAttribute('aria-disabled',n===NP?'false':'true');
   }
   $('p-go').onclick=function(){if(this.getAttribute('aria-disabled')!=='true')irFirma()};
   function totales(){
-    var a=corr().reduce(function(s,x){return s+x},0),bb=(b.p||[]).reduce(function(s,x){return s+(x?1:0)},0),t=N+PR.length,ok=a+bb===t;
+    var a=corr().reduce(function(s,x){return s+x},0),bb=PR.reduce(function(s,x,k){return s+(!enHoja(x)&&b.p[k]?1:0)},0),t=N+NP,ok=a+bb===t;
     $('f-tot').style.display='block';
-    $('f-tot').innerHTML='<b>Resultado: '+(a+bb)+' de '+t+'</b> · App: '+a+'/'+N+' · Piso: '+bb+'/'+PR.length+'<br>'+(ok?'✅ Plan Padrino aprobado.':'⚠️ No se alcanzó el '+t+'/'+t+': se debe programar de nuevo el Plan Padrino.');
+    $('f-tot').innerHTML='<b>Resultado en la app: '+(a+bb)+' de '+t+'</b> · Preguntas: '+a+'/'+N+' · Piso: '+bb+'/'+NP+'<br>'+
+      (ok?(NM?'✍️ Faltan '+NM+' puntos ('+puntosHoja()+'): se califican en la hoja impresa al final.':'✅ Plan Padrino aprobado.'):'⚠️ No se alcanzó el '+t+'/'+t+': se debe programar de nuevo el Plan Padrino.');
   }
 
   // ---- firma ----
@@ -324,19 +343,22 @@
   $('f-send').onclick=function(){
     if(this.getAttribute('aria-disabled')==='true')return;
     var c=corr(),d=new Date(),resp=b.r.map(function(x,k){return codigo(P[k],x)}),tot=N;
-    if(PR){c=c.concat(PR.map(function(x,k){return b.p[k]?1:0}));resp=resp.concat(['|']).concat(PR.map(function(x,k){return b.p[k]?'✓':'✗'})).concat(['| Madrina: '+(EV.madrina||'')]);tot=N+PR.length}
+    if(PR){c=c.concat(PR.map(function(x,k){return enHoja(x)?null:(b.p[k]?1:0)}).filter(function(v){return v!==null}));
+      resp=resp.concat(['|']).concat(PR.map(function(x,k){return enHoja(x)?'✍':(b.p[k]?'✓':'✗')})).concat(['| Madrina: '+(EV.madrina||'')]);tot=N+NP}
     var ac=c.reduce(function(a,x){return a+x},0);aprobado=ac===tot;
     var item={accion:'evaluacion',id:E.uid(),modulo:mod,cedula:op.cedula,nombre:op.nombre,placa:op.placa||'',
       respuestas:resp,correctas:c,aciertos:ac,total:tot,
       autoriza:true,firma:firmaPNG(),fechaLocal:d.toISOString(),version:2,
       programa:EV.programa||'Escuela de Pilotos',titulo:EV.titulo,madrina:PR?(EV.madrina||''):'',
       detalle:P.map(function(q,k){return{t:q.t,r:txt(q,b.r[k]),c:q.o[q.c],ok:b.r[k]===q.c}}),
-      practica:PR?PR.map(function(x,k){return{t:x.t,ok:!!b.p[k]}}):[],
+      practica:PR?PR.map(function(x,k){return enHoja(x)?{t:x.t,ok:null,mano:true,abierta:!!x.abierta}:{t:x.t,ok:!!b.p[k]}}):[],
+      aMano:NM,
       firma1:sola(pad1.cv),firma2:pad2?sola(pad2.cv):''};
     if(!E.encolar(item)){$('f-msg').textContent='No se pudo guardar en el celular. Libera espacio e intenta de nuevo.';return}
+    if(NM)E.set(mod+'_hoja',{fecha:d.toLocaleDateString('es-CO'),ac:ac,tot:tot,op:op,n0:N});
     E.set('eval_'+mod,d.toLocaleDateString('es-CO')+' a las '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}));
     try{localStorage.removeItem(BK)}catch(x){}
-    $('fin-t').textContent='Enviando…';$('fin-p').textContent='';show('st-fin');
+    $('fin-t').textContent='Enviando…';$('fin-p').textContent='';$('fin-hoja').style.display=NM?'block':'none';$('fin-pts').textContent=puntosHoja();show('st-fin');
     enviar();
   };
   function enviar(){
@@ -352,6 +374,7 @@
         $('fin-t').textContent='Evaluación registrada ✓';
         $('fin-p').textContent='Gracias, '+op.nombre.split(' ')[0]+'. Tu evaluación y '+(PR?'las firmas quedaron registradas.':'tu firma quedaron registradas.');
         if(PR&&!aprobado){$('fin-ic').textContent='!';$('fin-ic').style.background='var(--amber)';$('fin-p').textContent+=' No se alcanzó el puntaje completo: se debe programar de nuevo el Plan Padrino.'}
+        else if(NM)$('fin-p').textContent+=' Para terminar, la madrina califica la parte escrita en la hoja impresa.'
       }
     });
   }
