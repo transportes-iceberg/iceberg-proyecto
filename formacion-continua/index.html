@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1A1440">
 <title>Formación continua · Academia Iceberg</title>
 <link rel="stylesheet" href="../modulo1/assets/app.css?v=20261211a">
-<script src="../assets/nav.js" data-sec="continua" defer></script>
+<script src="../assets/nav.js?v=20261214" data-sec="continua" defer></script>
 <style>
 body.escuela main{padding:0 0 30px}
 .escuela .wrap{max-width:none}
@@ -88,6 +88,12 @@ body.escuela main{padding:0 0 30px}
 .fcard .evb{margin:10px 0 0}.fcard .evm{margin:6px 0 0;text-align:center;font-size:13px}
 .ecards.c2{align-items:stretch}
 </style>
+<link rel="manifest" href="../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body class="page escuela">
 <header>
@@ -165,7 +171,7 @@ body.escuela main{padding:0 0 30px}
   </div>
 </div>
 </main>
-<script src="../modulo1/assets/escuela.js?v=20261213d"></script>
+<script src="../modulo1/assets/escuela.js?v=20261214"></script>
 <script>
 (function(){
   var E=window.Escuela,DEF={"fc_alcohol": 11, "fc_curvas": 16, "fc_descanso": 11, "fc_argus": 15};
@@ -202,7 +208,7 @@ body.escuela main{padding:0 0 30px}
     var c=document.getElementById('devCode').value.trim(),m=document.getElementById('devMsg');
     if(!c){m.textContent='Escribe el código.';return}
     m.textContent='Validando…';
-    E.validarCodigo(c).then(function(ok){if(ok)fn(m);else m.textContent='Código incorrecto.'},function(){m.textContent='Sin conexión con el servidor. Intenta con señal.'});
+    E.validarCodigo(c).then(function(ok){if(ok)fn(m);else m.textContent='Código incorrecto.'},function(){m.textContent='Sin señal: el código debe validarse una primera vez con señal en este equipo.'});
   }
   document.getElementById('devOk').onclick=function(){conCodigo(function(m){
     Object.keys(DEF).forEach(function(k){var t=load(k+'_total',0)||DEF[k],a=[];for(var i=0;i<t;i++)a.push(i);set(k+'_total',t);set(k+'_seen',a);set(k+'_done',true)});

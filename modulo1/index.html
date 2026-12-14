@@ -7,7 +7,7 @@
 <meta name="description" content="Escuela de Pilotos · Programa C3 · Transportes Iceberg.">
 <title>Escuela de Pilotos · Programa C3 · Transportes Iceberg</title>
 <link rel="stylesheet" href="assets/app.css?v=20261211a">
-<script src="../assets/nav.js" data-sec="escuela" defer></script>
+<script src="../assets/nav.js?v=20261214" data-sec="escuela" defer></script>
 <style>
 body.escuela main{padding:0 0 30px}
 .escuela .wrap{max-width:none}
@@ -67,6 +67,12 @@ body.escuela main{padding:0 0 30px}
 @media (max-width:900px){.eop{border-radius:16px;padding:10px 12px;flex-direction:column;gap:8px}.esteps i{display:none}.esteps{flex-direction:column;gap:6px}.esteps span{width:min(300px,100%)}}
 @media (max-width:900px){.ecards{grid-template-columns:1fr;max-width:560px;margin-top:-84px;gap:14px}.ecopy{padding-bottom:104px}}
 </style>
+<link rel="manifest" href="../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body class="page escuela">
 <header>
@@ -219,7 +225,7 @@ body.escuela main{padding:0 0 30px}
   </div>
 </div>
 </main>
-<script src="assets/escuela.js?v=20261213d"></script>
+<script src="assets/escuela.js?v=20261214"></script>
 <script>
 (function(){
   var DEF={m1v2_n1:14,m1v2_n2:22,m1v2_n3:19,m2_kit:8,m2_llantas:10,m2_pre:13,m3_cabina:16,m3_manejo:11,m3_acople:15};
@@ -349,7 +355,7 @@ body.escuela main{padding:0 0 30px}
     if(!c){m.textContent='Escribe el código.';return}
     m.textContent='Validando…';
     E.validarCodigo(c).then(function(ok){if(ok)fn(m);else m.textContent='Código incorrecto.'},
-      function(){m.textContent='Sin conexión con el servidor. Intenta con señal.'});
+      function(){m.textContent='Sin señal: el código debe validarse una primera vez con señal en este equipo.'});
   }
   document.getElementById('devOk').onclick=function(){conCodigo(function(m){
     KEYS.forEach(function(k){var t=load(k+'_total',0)||DEF[k];var a=[];for(var i=0;i<t;i++)a.push(i);set(k+'_total',t);set(k+'_seen',a);set(k+'_done',true)});

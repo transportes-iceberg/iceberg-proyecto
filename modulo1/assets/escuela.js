@@ -17,7 +17,14 @@
 
   var Q='cola_envios', busy=false;
   function cola(){var c=load(Q,[]);return Array.isArray(c)?c:[]}
-  function encolar(item){var c=cola();c.push(item);return set(Q,c)}
+  function encolar(item){var c=cola();c.push(item);var ok=set(Q,c);espejo(item);return ok}
+  // Respaldo en IndexedDB para que Android envíe en segundo plano aunque la app esté cerrada
+  function idb(fn){try{var r=indexedDB.open('academia',1);
+    r.onupgradeneeded=function(){r.result.createObjectStore('cola',{keyPath:'id'})};
+    r.onsuccess=function(){try{fn(r.result)}catch(e){}}}catch(e){}}
+  function espejo(item){idb(function(db){db.transaction('cola','readwrite').objectStore('cola').put({id:item.id,_url:ENDPOINT,datos:item})});
+    try{navigator.serviceWorker.ready.then(function(reg){if(reg.sync)return reg.sync.register('envios-academia')}).catch(function(){})}catch(e){}}
+  function quitarEspejo(id){idb(function(db){db.transaction('cola','readwrite').objectStore('cola').delete(id)})}
   function enviarPendientes(){
     if(busy)return Promise.resolve(cola().length);
     var c=cola(); if(!c.length)return Promise.resolve(0);
@@ -27,7 +34,7 @@
       if(i>=c.length){busy=false;return cola().length}
       var it=c[i++];
       return post(it).then(function(){
-        set(Q,cola().filter(function(x){return x.id!==it.id}));
+        set(Q,cola().filter(function(x){return x.id!==it.id}));quitarEspejo(it.id);
         var env=load('enviadas',{});env[it.modulo]=new Date().toISOString();set('enviadas',env);
         return sig();
       },function(){busy=false;return cola().length});
@@ -36,6 +43,9 @@
   }
   function pendiente(mod){return cola().some(function(x){return x.modulo===mod})}
 
+  var HK='acad_inst';
+  function huella(c){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode('iceberg|'+c)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}catch(e){return Promise.resolve(null)}}
   function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
 
   window.addEventListener('online',function(){enviarPendientes().then(function(){document.dispatchEvent(new Event('cola'))})});
@@ -45,8 +55,13 @@
     operador:function(){return load('operador',null)},
     guardarOperador:function(o){return set('operador',o)},
     encolar:encolar, enviarPendientes:enviarPendientes, pendientes:function(){return cola().length}, pendiente:pendiente,
-    validarCodigo:function(c){return post({accion:'codigo',codigo:c}).then(function(){return true},function(e){
-      if(/acción|respuesta/.test(e.message))return false; throw e})},
+    // El código se valida en el servidor. Si ya se validó una vez con señal, queda una huella
+    // (no el código) en el equipo para poder usar el panel sin señal.
+    validarCodigo:function(c){return post({accion:'codigo',codigo:c}).then(function(){
+        return huella(c).then(function(h){if(h)set(HK,h);return true})},function(e){
+      if(/acción|respuesta/.test(e.message))return false;
+      var g=load(HK,null); if(!g)throw e;
+      return huella(c).then(function(h){return h===g})})},
     hayServidor:function(){return !!ENDPOINT},
     // Nuevo conductor: borra en este equipo los datos del operador, el avance y las evaluaciones
     // de los 3 programas. NO borra la cola de envíos pendientes ni lo ya enviado a la hoja.
