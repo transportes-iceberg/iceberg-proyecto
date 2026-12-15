@@ -125,7 +125,7 @@
 
     <div id="t-ind"></div>
     <div id="t-eva" hidden>
-      <div class="filt"><input id="f-bus" type="search" placeholder="🔍 Buscar por nombre o cédula" autocomplete="off"></div>
+      <div class="filt"><input id="f-bus" name="buscar-conductor" type="search" inputmode="search" placeholder="🔍 Buscar por nombre o cédula" autocomplete="off" autocorrect="off" spellcheck="false" readonly data-lpignore="true" data-1p-ignore></div>
       <div id="lista"></div>
     </div>
     <div id="t-usu" hidden></div>
@@ -302,10 +302,14 @@
   var TAB='ind';
   function pestana(t){TAB=t;[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});
     $('t-ind').hidden=t!=='ind';$('t-eva').hidden=t!=='eva';$('t-usu').hidden=t!=='usu';$('filtros').hidden=t==='usu';
-    if(t==='ind')pintarIndicadores();if(t==='eva')pintarLista();if(t==='usu')pintarUsuarios()}
+    if(t==='ind')pintarIndicadores();if(t==='eva'){limpiarBusqueda();pintarLista()}if(t==='usu')pintarUsuarios()}
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){pestana(b.dataset.t)}});
   $('f-per').onchange=$('f-pro').onchange=function(){VISTOS=40;pestana(TAB)};
   $('f-bus').oninput=function(){VISTOS=40;pintarLista()};
+  // El navegador a veces escribe aquí el usuario guardado: el campo arranca bloqueado y se limpia.
+  function limpiarBusqueda(){var b=$('f-bus');if(!b.dataset.tocado)b.value=''}
+  $('f-bus').addEventListener('focus',function(){this.readOnly=false;this.dataset.tocado='1'});
+  $('f-bus').addEventListener('pointerdown',function(){this.readOnly=false;this.dataset.tocado='1'});
   $('b-act').onclick=function(){cargar()};
 
   // ---------- sesión ----------
