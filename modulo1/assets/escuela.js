@@ -91,7 +91,7 @@
   }
 
   window.Escuela={
-    load:load, set:set, post:post, uid:uid,
+    load:load, set:set, post:post, uid:uid, endpoint:ENDPOINT,
     operador:function(){return load('operador',null)},
     guardarOperador:function(o){return set('operador',o)}, registro:registro,
     encolar:encolar, enviarPendientes:enviarPendientes, pendientes:function(){return cola().length}, pendiente:pendiente,

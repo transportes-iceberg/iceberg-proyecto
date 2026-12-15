@@ -4,7 +4,7 @@ Ejecutar después de cada cambio:  python3 herramientas/generar_app.py
 """
 import hashlib, json, os, re, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CARPETAS = ['assets', 'img', 'app', 'modulo1', 'modulo2', 'modulo3', 'plan-padrino', 'formacion-continua']
+CARPETAS = ['assets', 'img', 'app', 'modulo1', 'modulo2', 'modulo3', 'plan-padrino', 'formacion-continua', 'panel']
 EXT = ('.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.mp4', '.webm', '.webmanifest', '.json', '.woff2', '.pdf')
 files = {}
 def agregar(rel):

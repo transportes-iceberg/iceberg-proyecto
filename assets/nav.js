@@ -11,7 +11,8 @@
     {id:'inicio',  t:'Inicio',             url:''},
     {id:'escuela', t:'Escuela de Pilotos', url:'modulo1/'},
     {id:'padrino', t:'Plan Padrino',       url:'plan-padrino/'},
-    {id:'continua',t:'Formación continua', url:'formacion-continua/'}
+    {id:'continua',t:'Formación continua', url:'formacion-continua/'},
+    {id:'panel',   t:'🔒 Resultados',      url:'panel/'}
   ];
 
   var css=document.createElement('style');

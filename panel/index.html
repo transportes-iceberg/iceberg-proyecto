@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de resultados · Academia Iceberg</title>
+<link rel="stylesheet" href="../modulo1/assets/app.css?v=20261211a">
+<script src="../assets/nav.js?v=20261215" data-sec="panel" defer></script>
+<style>
+  main{max-width:880px;margin:0 auto;padding:16px 16px 40px}
+  .kick{font-size:12px;letter-spacing:2px;color:var(--teal);font-weight:800;text-transform:uppercase}
+  h1{margin:2px 0 10px;font-size:24px}
+  .pcard{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #1a14400f;margin-bottom:12px}
+  .pcard h2{margin:0 0 10px;font-size:16px}
+  .login{max-width:400px;margin:24px auto}
+  .fld{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px 14px;border:1.5px solid #CFD8E6;border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+  .fld:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #009cce2e}
+  .pbtn{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:var(--teal);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+  .pbtn.sec{background:#fff;color:var(--ink);border:1.5px solid #CFD8E6}
+  .pbtn[disabled]{opacity:.6;cursor:wait}
+  .msg{min-height:20px;margin:10px 0 0;font-weight:700;color:var(--red);font-size:14px}
+  .msg.okm{color:#15803D}
+  .note{font-size:13px;color:var(--slate);line-height:1.45;margin:12px 0 0}
+  .bar-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .who{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--slate)}
+  .who button{border:1.5px solid #CFD8E6;background:#fff;border-radius:99px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button{border:1.5px solid #D6E0EE;background:#fff;border-radius:99px;padding:9px 15px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .filt select,.filt input{border:1.5px solid #D6E0EE;border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff}
+  .filt input{flex:1;min-width:200px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+  .kpi{background:#fff;border-radius:14px;padding:13px 14px;box-shadow:0 2px 10px #1a14400f}
+  .kpi .l{font-size:12.5px;color:var(--slate);font-weight:700}.kpi .n{font-size:30px;font-weight:800;line-height:1.15;margin-top:2px}
+  .kpi .s{font-size:12.5px;color:var(--slate)}
+  .meter{height:8px;border-radius:9px;background:#E6ECF5;overflow:hidden;margin-top:7px}.meter i{display:block;height:100%;border-radius:9px;background:var(--teal)}
+  .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid #EEF2F8}.row:last-child{border:0}
+  .chart{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:18px}
+  .chart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:stretch}
+  .chart .c b{font-size:12px;text-align:center;margin-bottom:3px}
+  .chart .c i{display:block;background:var(--teal);border-radius:6px 6px 0 0;min-height:2px}
+  .chart .c:last-child i{background:var(--ink)}
+  .chart-lab{display:flex;gap:8px;font-size:11px;color:var(--slate);margin-top:4px}.chart-lab span{flex:1;text-align:center}
+  .falla{display:flex;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid #EEF2F8}.falla:last-child{border:0}
+  .falla b{color:var(--red);min-width:44px}.falla small{color:var(--slate);display:block}
+  .ev{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px #1a14400f}
+  .ev .i{flex:1;min-width:0}.ev .nm{font-weight:800;font-size:15.5px}.ev .d{font-size:13px;color:var(--slate);margin-top:2px}
+  .pill{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;display:inline-block;margin-top:6px}
+  .p-ok{background:#DCFCE7;color:#166534}.p-mal{background:#FEE2E2;color:#991B1B}.p-pen{background:#FFF4D6;color:#92400E}.p-inf{background:#E8F3FC;color:#24106E}
+  .dl{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:11px 13px;font:inherit;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer}
+  .dl[disabled]{background:#AEB8CC;cursor:default}
+  .mas{margin-top:6px}
+  .vacio{text-align:center;color:var(--slate);padding:24px 8px}
+  .tag{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;background:#E8F3FC;color:#24106E}
+  .tag.pr{background:var(--ink);color:#fff}.tag.off{background:#FEE2E2;color:#991B1B}
+  .uact{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .uact button{border:1.5px solid #CFD8E6;background:#fff;border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cargando{text-align:center;color:var(--slate);padding:30px 0;font-weight:700}
+  .modal{position:fixed;inset:0;background:#0a081e8c;z-index:8000;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.on{display:flex}.modal .pcard{width:min(420px,100%);margin:0}
+  [hidden]{display:none!important}
+  @media (max-width:520px){.g2{grid-template-columns:1fr}.kpi .n{font-size:26px}}
+</style>
+<link rel="manifest" href="../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body class="page escuela">
+<header>
+  <a href="../"><img src="../modulo1/img/logo.png" alt="Transportes Iceberg" width="89" height="28"></a>
+  <div class="where">Panel de resultados</div>
+</header>
+<main>
+
+  <!-- Ingreso -->
+  <section id="v-login" hidden>
+    <div class="pcard login">
+      <div class="kick">🔒 Panel de resultados</div>
+      <h1 id="l-tit">Ingresar</h1>
+      <p class="note" id="l-txt" style="margin:0 0 14px">Acceso solo para el equipo. Cada persona tiene su usuario.</p>
+      <form id="f-login" autocomplete="on">
+        <input class="fld" id="l-usu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Usuario" required>
+        <input class="fld" id="l-cla" name="password" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+        <button class="pbtn" id="l-btn">Ingresar</button>
+      </form>
+      <form id="f-primero" hidden>
+        <input class="fld" id="p-cod" type="password" autocomplete="off" placeholder="Código de instructor">
+        <input class="fld" id="p-nom" autocomplete="name" placeholder="Tu nombre completo">
+        <input class="fld" id="p-usu" autocapitalize="none" spellcheck="false" placeholder="Usuario (ej. alejandro.morales)">
+        <input class="fld" id="p-cla" type="password" autocomplete="new-password" placeholder="Contraseña (8+ letras y números)">
+        <button class="pbtn" id="p-btn">Crear usuario principal</button>
+      </form>
+      <p class="msg" id="l-msg" role="alert"></p>
+      <p class="note">Necesita señal. La sesión se cierra sola tras 30 minutos sin uso. Las descargas quedan registradas a nombre de cada usuario.</p>
+    </div>
+  </section>
+
+  <!-- Panel -->
+  <section id="v-panel" hidden>
+    <div class="bar-top">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-t="ind" aria-selected="true">📊 Indicadores</button>
+        <button role="tab" data-t="eva" aria-selected="false">📄 Evaluaciones</button>
+        <button role="tab" data-t="usu" aria-selected="false" id="tab-usu" hidden>👥 Usuarios</button>
+      </div>
+      <div class="who"><span id="who"></span><button type="button" id="b-clave">Contraseña</button><button type="button" id="b-salir">Salir</button></div>
+    </div>
+
+    <div class="filt" id="filtros">
+      <select id="f-per" aria-label="Periodo">
+        <option value="hoy">Hoy</option><option value="sem">Esta semana</option><option value="mes" selected>Este mes</option>
+        <option value="3m">Últimos 3 meses</option><option value="todo">Todo</option>
+      </select>
+      <select id="f-pro" aria-label="Programa">
+        <option value="">Todos los programas</option><option>Escuela de Pilotos</option><option>Plan Padrino</option><option>Formación continua</option>
+      </select>
+      <button type="button" id="b-act" style="border:1.5px solid #D6E0EE;background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer">⟳ Actualizar</button>
+    </div>
+
+    <div id="t-ind"></div>
+    <div id="t-eva" hidden>
+      <div class="filt"><input id="f-bus" type="search" placeholder="🔍 Buscar por nombre o cédula" autocomplete="off"></div>
+      <div id="lista"></div>
+    </div>
+    <div id="t-usu" hidden></div>
+  </section>
+
+  <div class="cargando" id="v-carga">Cargando…</div>
+</main>
+
+<!-- Cambiar contraseña -->
+<div class="modal" id="m-clave" role="dialog" aria-modal="true" aria-labelledby="mc-t">
+  <div class="pcard">
+    <h2 id="mc-t">Cambiar mi contraseña</h2>
+    <input class="fld" id="mc-a" type="password" autocomplete="current-password" placeholder="Contraseña actual">
+    <input class="fld" id="mc-n" type="password" autocomplete="new-password" placeholder="Nueva contraseña (8+ letras y números)">
+    <div class="g2"><button class="pbtn sec" type="button" id="mc-x">Cancelar</button><button class="pbtn" type="button" id="mc-ok">Guardar</button></div>
+    <p class="msg" id="mc-msg" role="alert"></p>
+  </div>
+</div>
+
+<script src="../modulo1/assets/escuela.js?v=20261215"></script>
+<script src="../modulo1/assets/evaluaciones.js?v=20261214c"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var EV=window.EVALS||{}, TK='panel_token', US='panel_usuario';
+  var DATA=null, USU=null, VISTOS=40;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function ses(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+  function api(obj){
+    if(navigator.onLine===false)return Promise.reject(new Error('Sin señal: el panel necesita conexión.'));
+    var t=ses(TK);if(t)obj.token=t;
+    return fetch(Escuela.endpoint,{method:'POST',body:JSON.stringify(obj)}).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.error==='sesion'){salir(j.mensaje);throw new Error(j.mensaje)}
+      if(!j||!j.ok)throw new Error((j&&(j.mensaje||j.error))||'Respuesta no válida del servidor.');
+      return j});
+  }
+  function vista(v){['v-login','v-panel','v-carga'].forEach(function(id){$(id).hidden=id!==v})}
+
+  // ---------- programas y títulos ----------
+  function programa(mod){var m=String(mod).toLowerCase();
+    if(m==='pp')return 'Plan Padrino'; if(m.indexOf('fc_')===0)return 'Formación continua'; return 'Escuela de Pilotos'}
+  var TIT={m1:'Módulo 1 · Formación teórica',m2:'Módulo 2 · El vehículo',m3:'Módulo 3 · Formación específica',pp:'Plan Padrino'};
+  function titulo(mod){var m=String(mod).toLowerCase(),e=EV[m];
+    return TIT[m]||(e&&e.titulo)||String(mod).toUpperCase()}
+  function estado(r){
+    var pr=programa(r.mod);
+    if(pr==='Plan Padrino'){if(r.ac<r.tot)return['p-mal','⚠️ Debe repetir'];if(r.mano)return['p-pen','✍️ Pendiente hoja'];return['p-ok','✅ Aprobado']}
+    if(pr==='Formación continua')return['p-inf','Asistencia · '+r.ac+' de '+r.tot];
+    return[r.ac===r.tot?'p-ok':'p-inf',r.ac+' de '+r.tot+' · '+pct(r.ac,r.tot)+' %']
+  }
+  function pct(a,b){return b?Math.round(a*100/b):0}
+  function fecha(t){var d=new Date(t);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
+
+  // ---------- filtros ----------
+  function desde(){var p=$('f-per').value,d=new Date();d.setHours(0,0,0,0);
+    if(p==='hoy')return d.getTime();
+    if(p==='sem'){var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getTime()}
+    if(p==='mes'){d.setDate(1);return d.getTime()}
+    if(p==='3m'){d.setMonth(d.getMonth()-3);return d.getTime()}
+    return 0}
+  function filtradas(conBusqueda){
+    var t0=desde(),pr=$('f-pro').value,q=conBusqueda?$('f-bus').value.trim().toLowerCase():'';
+    return (DATA||[]).filter(function(r){
+      if(r.f<t0)return false; if(pr&&programa(r.mod)!==pr)return false;
+      if(q&&String(r.nom).toLowerCase().indexOf(q)<0&&String(r.ced).indexOf(q)<0)return false;
+      return true}).sort(function(a,b){return b.f-a.f});
+  }
+
+  // ---------- indicadores ----------
+  function kpi(l,n,s,m,color){return '<div class="kpi"><div class="l">'+l+'</div><div class="n"'+(color?' style="color:'+color+'"':'')+'>'+n+'</div>'+
+    (s?'<div class="s">'+s+'</div>':'')+(m!=null?'<div class="meter"><i style="width:'+m+'%'+(color?';background:'+color:'')+'"></i></div>':'')+'</div>'}
+  function pintarIndicadores(){
+    var F=filtradas(false),h='';
+    if(!F.length){$('t-ind').innerHTML='<div class="pcard vacio">No hay evaluaciones en este periodo.</div>';return}
+    var hoy=new Date();hoy.setHours(0,0,0,0);var sem=new Date(hoy);sem.setDate(sem.getDate()-((sem.getDay()+6)%7));
+    var nHoy=F.filter(function(r){return r.f>=hoy.getTime()}).length,nSem=F.filter(function(r){return r.f>=sem.getTime()}).length;
+    var ac=0,tot=0;F.forEach(function(r){ac+=r.ac;tot+=r.tot});
+    var completas=F.filter(function(r){return r.ac===r.tot}).length;
+    var por=function(p){return F.filter(function(r){return programa(r.mod)===p})};
+    var ES=por('Escuela de Pilotos'),PP=por('Plan Padrino'),FC=por('Formación continua');
+    var prom=function(L){var a=0,t=0;L.forEach(function(r){a+=r.ac;t+=r.tot});return pct(a,t)};
+    h+='<div class="kpis">'+
+      kpi('Evaluaciones',F.length,nSem+' esta semana · '+nHoy+' hoy')+
+      kpi('Aciertos promedio',pct(ac,tot)+' %',completas+' de '+F.length+' con puntaje completo',pct(ac,tot),pct(ac,tot)>=80?'#16A34A':'#E08A00')+
+      kpi('Escuela de Pilotos',ES.length?prom(ES)+' %':'—',ES.length+' evaluaciones',ES.length?prom(ES):null)+
+      kpi('Formación continua',FC.length,'asistencias · '+(FC.length?prom(FC):0)+' % aciertos',FC.length?prom(FC):null)+'</div>';
+    // Escuela por módulo
+    if(ES.length){h+='<div class="pcard"><h2>Escuela de Pilotos por módulo</h2>';
+      ['m1','m2','m3'].forEach(function(m){var L=ES.filter(function(r){return r.mod.toLowerCase()===m});
+        if(L.length)h+='<div class="row"><span>'+esc(titulo(m))+'</span><b>'+prom(L)+' % · '+L.length+'</b></div>'});h+='</div>'}
+    // Plan Padrino
+    if(PP.length){var ap=PP.filter(function(r){return estado(r)[0]==='p-ok'}).length,pe=PP.filter(function(r){return estado(r)[0]==='p-pen'}).length,re=PP.length-ap-pe;
+      h+='<div class="pcard"><h2>Plan Padrino</h2><div class="row"><span>✅ Aprobados</span><b>'+ap+'</b></div>'+
+        '<div class="row"><span>✍️ Pendiente de calificar en hoja</span><b style="color:#B45309">'+pe+'</b></div>'+
+        '<div class="row"><span>⚠️ Deben repetir</span><b style="color:var(--red)">'+re+'</b></div></div>'}
+    // Formación continua por capacitación
+    if(FC.length){h+='<div class="pcard"><h2>Formación continua · asistencias</h2>';
+      ['fc_alcohol','fc_curvas','fc_descanso','fc_argus'].forEach(function(m){var L=FC.filter(function(r){return r.mod.toLowerCase()===m});
+        h+='<div class="row"><span>'+esc(titulo(m))+'</span><b>'+L.length+(L.length?' · '+prom(L)+' %':'')+'</b></div>'});h+='</div>'}
+    // por semana (últimas 6, sobre todas las del programa elegido)
+    var pr=$('f-pro').value,S=[],lun=new Date(sem);
+    for(var k=5;k>=0;k--){var a=new Date(lun);a.setDate(a.getDate()-7*k);var b=new Date(a);b.setDate(b.getDate()+7);
+      S.push({l:k?a.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][a.getMonth()]:'Esta',
+        n:(DATA||[]).filter(function(r){return r.f>=a.getTime()&&r.f<b.getTime()&&(!pr||programa(r.mod)===pr)}).length})}
+    var mx=Math.max.apply(null,S.map(function(x){return x.n}))||1;
+    h+='<div class="pcard"><h2>Evaluaciones por semana</h2><div class="chart">'+S.map(function(x){return '<div class="c"><b>'+x.n+'</b><i style="height:'+Math.round(x.n*100/mx)+'%"></i></div>'}).join('')+
+      '</div><div class="chart-lab">'+S.map(function(x){return '<span>'+x.l+'</span>'}).join('')+'</div></div>';
+    // preguntas más falladas
+    var Q={};F.forEach(function(r){var e=EV[r.mod.toLowerCase()];if(!e||!e.preguntas)return;
+      e.preguntas.forEach(function(q,i){var v=r.p[i];if(v==null)return;var k=r.mod+'|'+i;Q[k]=Q[k]||{t:q.t,mod:r.mod,n:0,f:0};Q[k].n++;if(!v)Q[k].f++})});
+    var top=Object.keys(Q).map(function(k){return Q[k]}).filter(function(x){return x.f>0}).sort(function(a,b){return b.f/b.n-a.f/a.n||b.f-a.f}).slice(0,6);
+    h+='<div class="pcard"><h2>Preguntas más falladas</h2>'+(top.length?top.map(function(x){
+      return '<div class="falla"><b>'+pct(x.f,x.n)+' %</b><span>'+esc(x.t)+'<small>'+esc(titulo(x.mod))+' · '+x.f+' de '+x.n+' fallaron</small></span></div>'}).join(''):
+      '<p class="note" style="margin:0">Nadie ha fallado preguntas en este periodo. 👏</p>')+'</div>';
+    $('t-ind').innerHTML=h;
+  }
+
+  // ---------- evaluaciones ----------
+  function pintarLista(){
+    var F=filtradas(true);
+    if(!F.length){$('lista').innerHTML='<div class="pcard vacio">No hay evaluaciones con esos filtros.</div>';return}
+    var h=F.slice(0,VISTOS).map(function(r){var st=estado(r);
+      return '<div class="ev"><div class="i"><div class="nm">'+esc(r.nom)+'</div><div class="d">C.C. '+esc(r.ced)+' · '+fecha(r.f)+' · '+esc(titulo(r.mod))+'</div>'+
+        '<span class="pill '+st[0]+'">'+esc(st[1])+'</span></div>'+
+        '<button type="button" class="dl" data-id="'+esc(r.id)+'"'+(r.pdf?'':' disabled title="Sin PDF"')+'>⬇ PDF</button></div>'}).join('');
+    if(F.length>VISTOS)h+='<button type="button" class="pbtn sec mas" id="b-mas">Ver más ('+(F.length-VISTOS)+')</button>';
+    h+='<p class="note" style="text-align:center">'+F.length+' evaluaciones</p>';
+    $('lista').innerHTML=h;
+    var bm=$('b-mas');if(bm)bm.onclick=function(){VISTOS+=40;pintarLista()};
+  }
+  $('lista').addEventListener('click',function(e){
+    var b=e.target.closest('.dl');if(!b||b.disabled)return;
+    var t=b.textContent;b.disabled=true;b.textContent='Descargando…';
+    api({accion:'panel_pdf',id:b.dataset.id}).then(function(j){
+      var bin=atob(j.b64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+      var url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),a=document.createElement('a');
+      a.href=url;a.download=j.nombre||'evaluacion.pdf';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},60000);b.textContent='✓ Listo';
+    }).catch(function(err){alert(err.message);b.textContent=t}).then(function(){setTimeout(function(){b.disabled=false;b.textContent=t},2500)});
+  });
+
+  // ---------- usuarios (solo principal) ----------
+  function pintarUsuarios(){
+    $('t-usu').innerHTML='<div class="cargando">Cargando usuarios…</div>';
+    api({accion:'panel_usuarios'}).then(function(j){
+      var h='<div class="pcard"><h2>Usuarios del panel</h2>'+j.usuarios.map(function(u){
+        return '<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span><b>'+esc(u.usuario)+'</b><br><small style="color:var(--slate)">'+esc(u.nombre)+
+          (u.ultimo?' · último ingreso '+esc(u.ultimo):'')+'</small></span><span><span class="tag'+(u.principal?' pr':'')+(u.activo?'':' off')+'">'+(u.principal?'Principal':u.activo?'Activo':'Desactivado')+'</span></span></div>'+
+          (u.principal?'':'<div class="uact"><button type="button" data-u="'+esc(u.usuario)+'" data-a="'+(u.activo?'0':'1')+'">'+(u.activo?'Desactivar':'Activar')+'</button>'+
+          '<button type="button" data-u="'+esc(u.usuario)+'" data-a="clave">Nueva contraseña</button></div>')+'</div>'}).join('')+'</div>';
+      h+='<div class="pcard"><h2>＋ Crear usuario</h2><div class="g2"><input class="fld" id="nu-nom" placeholder="Nombre completo"><input class="fld" id="nu-usu" autocapitalize="none" spellcheck="false" placeholder="Usuario (ej. karen.infante)"></div>'+
+        '<input class="fld" id="nu-cla" type="text" autocomplete="off" placeholder="Contraseña inicial (8+ letras y números)">'+
+        '<button class="pbtn" type="button" id="nu-ok">Crear usuario</button><p class="msg" id="nu-msg" role="alert"></p>'+
+        '<p class="note" style="margin-top:4px">Entrégale la contraseña en persona y pídele que la cambie con el botón "Contraseña".</p></div>';
+      h+='<div class="pcard"><h2>Últimas descargas</h2>'+(j.descargas.length?j.descargas.map(function(x){
+        return '<div class="row"><span><b>'+esc(x.u)+'</b> → '+esc(x.con)+' · '+esc(titulo(x.mod))+'</span><small>'+esc(x.f)+'</small></div>'}).join(''):'<p class="note" style="margin:0">Todavía no hay descargas.</p>')+'</div>';
+      $('t-usu').innerHTML=h;
+      $('nu-ok').onclick=function(){var m=$('nu-msg'),bt=this;m.className='msg';m.textContent='';bt.disabled=true;
+        api({accion:'panel_usuario_crear',nombre:$('nu-nom').value,usuario:$('nu-usu').value,clave:$('nu-cla').value})
+          .then(function(r){pintarUsuarios();setTimeout(function(){var mm=$('nu-msg');if(mm){mm.className='msg okm';mm.textContent='Usuario "'+r.usuario+'" creado.'}},900)})
+          .catch(function(e){m.textContent=e.message}).then(function(){bt.disabled=false})};
+    }).catch(function(e){$('t-usu').innerHTML='<div class="pcard vacio">'+esc(e.message)+'</div>'});
+  }
+  $('t-usu').addEventListener('click',function(e){
+    var b=e.target.closest('.uact button');if(!b)return;var u=b.dataset.u,a=b.dataset.a;
+    if(a==='clave'){var c=prompt('Nueva contraseña para '+u+' (8+ letras y números):');if(!c)return;
+      api({accion:'panel_usuario_clave',usuario:u,clave:c}).then(function(){alert('Contraseña cambiada. Entrégasela en persona.')}).catch(function(e){alert(e.message)});return}
+    if(a==='0'&&!confirm('¿Desactivar a '+u+'? Ya no podrá ingresar.'))return;
+    api({accion:'panel_usuario_estado',usuario:u,activo:a==='1'}).then(pintarUsuarios).catch(function(e){alert(e.message)});
+  });
+
+  // ---------- pestañas y filtros ----------
+  var TAB='ind';
+  function pestana(t){TAB=t;[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});
+    $('t-ind').hidden=t!=='ind';$('t-eva').hidden=t!=='eva';$('t-usu').hidden=t!=='usu';$('filtros').hidden=t==='usu';
+    if(t==='ind')pintarIndicadores();if(t==='eva')pintarLista();if(t==='usu')pintarUsuarios()}
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){pestana(b.dataset.t)}});
+  $('f-per').onchange=$('f-pro').onchange=function(){VISTOS=40;pestana(TAB)};
+  $('f-bus').oninput=function(){VISTOS=40;pintarLista()};
+  $('b-act').onclick=function(){cargar()};
+
+  // ---------- sesión ----------
+  function cargar(){
+    var t=$('t-'+TAB);if(TAB!=='usu'&&t)t.style.opacity='.5';
+    return api({accion:'panel_datos'}).then(function(j){
+      DATA=j.filas||[];USU=j.usuario;ses(US,JSON.stringify(USU));
+      $('who').textContent='👤 '+USU.nombre;$('tab-usu').hidden=!USU.principal;
+      if(TAB==='usu'&&!USU.principal)TAB='ind';
+      vista('v-panel');pestana(TAB);
+    }).catch(function(e){if(!ses(TK))return;vista('v-panel');$('t-'+TAB).innerHTML='<div class="pcard vacio">'+esc(e.message)+'</div>'})
+      .then(function(){var t=$('t-'+TAB);if(t)t.style.opacity=''});
+  }
+  function salir(msg){ses(TK,null);ses(US,null);DATA=null;TAB='ind';mostrarLogin(msg)}
+  function mostrarLogin(msg){
+    vista('v-carga');$('v-carga').textContent='Conectando…';
+    api({accion:'panel_estado'}).then(function(j){
+      vista('v-login');$('f-login').hidden=!j.hayUsuarios;$('f-primero').hidden=j.hayUsuarios;
+      $('l-tit').textContent=j.hayUsuarios?'Ingresar':'Primer ingreso';
+      $('l-txt').textContent=j.hayUsuarios?'Acceso solo para el equipo. Cada persona tiene su usuario.':
+        'Todavía no hay usuarios. Crea tu usuario principal con tu código de instructor. Desde ahí crearás los demás.';
+      $('l-msg').textContent=msg||'';
+    }).catch(function(e){vista('v-login');$('l-msg').textContent=e.message});
+  }
+  function boton(id,on){var b=$(id);b.disabled=!on}
+  $('f-login').onsubmit=function(e){e.preventDefault();$('l-msg').textContent='';boton('l-btn',false);
+    api({accion:'panel_login',usuario:$('l-usu').value,clave:$('l-cla').value}).then(function(j){
+      ses(TK,j.token);$('l-cla').value='';vista('v-carga');$('v-carga').textContent='Cargando resultados…';return cargar();
+    }).catch(function(err){$('l-msg').textContent=err.message}).then(function(){boton('l-btn',true)})};
+  $('f-primero').onsubmit=function(e){e.preventDefault();$('l-msg').textContent='';boton('p-btn',false);
+    var u=$('p-usu').value,c=$('p-cla').value;
+    api({accion:'panel_primer_usuario',codigo:$('p-cod').value,nombre:$('p-nom').value,usuario:u,clave:c})
+      .then(function(r){return api({accion:'panel_login',usuario:r.usuario,clave:c})})
+      .then(function(j){ses(TK,j.token);vista('v-carga');return cargar()})
+      .catch(function(err){$('l-msg').textContent=err.message}).then(function(){boton('p-btn',true)})};
+  $('b-salir').onclick=function(){api({accion:'panel_salir'}).catch(function(){});salir('Sesión cerrada.')};
+  // contraseña propia
+  $('b-clave').onclick=function(){$('mc-a').value=$('mc-n').value='';$('mc-msg').textContent='';$('m-clave').classList.add('on');$('mc-a').focus()};
+  $('mc-x').onclick=function(){$('m-clave').classList.remove('on')};
+  $('mc-ok').onclick=function(){var m=$('mc-msg');m.className='msg';m.textContent='';
+    api({accion:'panel_clave',actual:$('mc-a').value,nueva:$('mc-n').value}).then(function(){m.className='msg okm';m.textContent='Contraseña cambiada ✓';
+      setTimeout(function(){$('m-clave').classList.remove('on')},1200)}).catch(function(e){m.textContent=e.message})};
+
+  // cierre por inactividad (el servidor también la vence a los 30 min)
+  var ult=Date.now();['click','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){
+    if(ses(TK)&&Date.now()-ult>30*60*1000){salir('La sesión terminó por inactividad.')}ult=Date.now()},true)});
+
+  if(ses(TK)){vista('v-carga');$('v-carga').textContent='Cargando resultados…';cargar()}else mostrarLogin();
+})();
+</script>
+</body>
+</html>
