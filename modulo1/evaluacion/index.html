@@ -37,29 +37,7 @@
   .ptem .g2m button.si{background:#DCFCE7;border-color:#16A34A;color:#14532D}.ptem .g2m button.no{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
   .resumen-total{background:var(--card);border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
   .who{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
-#hojaImp{display:none}
-@media print{
-  @page{size:letter;margin:14mm 16mm}
-  html,body{background:#fff!important;margin:0!important;padding:0!important}
-  body>*:not(#hojaImp){display:none!important}
-  #hojaImp{display:block;color:#1A1440;font-family:Arial,Helvetica,sans-serif;font-size:11pt}
-  #hojaImp .cab{width:100%;display:block}
-  #hojaImp .kick{font-size:8.5pt;letter-spacing:1.5px;color:#009CCE;font-weight:bold;margin-top:12px}
-  #hojaImp h1{font-size:16pt;margin:2px 0 6px}
-  #hojaImp .dat{width:100%;border-collapse:collapse;margin:4px 0 8px}#hojaImp .dat td{padding:3px 0}
-  #hojaImp .k{color:#5B6B8C;width:16%}#hojaImp .v{font-weight:bold}
-  #hojaImp .ins{font-size:9.5pt;color:#5B6B8C;margin:0 0 6px}
-  #hojaImp .q{margin:12px 0 0;break-inside:avoid;page-break-inside:avoid}
-  #hojaImp .q img{display:block;height:110px;margin:6px 0 0}
-  #hojaImp .q img.grande{height:auto;width:62%}
-  #hojaImp .ln{border-bottom:1px solid #9AA6BF;height:29px}
-  #hojaImp .cas{text-align:right;font-size:10pt;margin-top:6px;font-weight:bold}
-  #hojaImp .box{display:inline-block;width:13px;height:13px;border:1.5px solid #1A1440;vertical-align:-2px;margin:0 4px 0 12px}
-  #hojaImp .tot{margin-top:18px;padding:10px 12px;border:1.5px solid #1A1440;font-size:10.5pt;break-inside:avoid}
-  #hojaImp .fir{width:100%;margin-top:34px;break-inside:avoid}#hojaImp .fir td{width:50%;padding:0 14px;text-align:center}
-  #hojaImp .fir div{border-top:1px solid #1A1440;padding-top:4px}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
+#hojaImp{position:fixed;width:1px;height:1px;opacity:0}
 </style>
 <script src="../../assets/nav.js?v=20261214" data-sec="escuela" defer></script>
 <link rel="manifest" href="../../app/manifest.webmanifest">
@@ -160,6 +138,7 @@
 </div>
 </main>
 <script src="../assets/escuela.js?v=20261214b"></script>
+<script src="../assets/constancia.js?v=1"></script>
 <script src="../assets/evaluaciones.js?v=20261214c"></script>
 <script>
 (function(){
@@ -178,7 +157,7 @@
   var NP=PR?PR.filter(function(x){return !enHoja(x)}).length:0, NM=PR?PR.length-NP:0;
   var LH=PR?PR.map(function(x,k){return enHoja(x)?k:-1}).filter(function(k){return k>=0}):[];  // índices en hoja
   if(new URLSearchParams(location.search).get('hoja')==='1'&&E.load(mod+'_hoja',null)){
-    show('st-fin');$('fin-ic').textContent='🖨';$('fin-t').textContent='Hoja de respuestas';$('fin-p').textContent='Vuelve a imprimir la hoja de la parte escrita.';$('fin-hoja').style.display='block';$('fin-pts').textContent=puntosHoja((E.load(mod+'_hoja',{}).n0));
+    show('st-fin');$('fin-ic').textContent='🖨';$('fin-t').textContent='Hoja de respuestas';$('fin-p').textContent='Vuelve a imprimir la hoja de la parte escrita.';$('fin-hoja').style.display='block';$('fin-pts').textContent=puntosHoja(((E.load(mod+'_hoja',{}).detalle)||[]).length);
     $('p-imp').onclick=imprimirHoja;setTimeout(imprimirHoja,50);return}
   if(!op||!op.cedula){bloq('Primero regístrate','Antes de presentar la evaluación escribe tu nombre y cédula.<br><button type="button" id="bqReg" class="btn" style="margin:14px 0 0">👤 Regístrate aquí</button>');
     $('bqReg').onclick=function(){E.registro()};E.registro();return}
@@ -260,27 +239,28 @@
   function puntosHoja(n0){n0=n0!=null?n0:N;var v=LH.map(function(k){return n0+k+1}),g=[],i=0;
     while(i<v.length){var j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;g.push(j>i+1?v[i]+' al '+v[j]:j===i+1?v[i]+', '+v[j]:''+v[i]);i=j+1}
     return g.length>1?g.slice(0,-1).join(', ')+' y '+g[g.length-1]:(g[0]||'')}
+  function fechaTexto(d){var h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),ap=h<12?'AM':'PM';h=h%12||12;
+    return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()+' '+('0'+h).slice(-2)+':'+m+' '+ap}
+  // Imprime la constancia COMPLETA (la misma del PDF de Drive) para calificar a mano los puntos pendientes.
   function imprimirHoja(){
+    var H=E.load(mod+'_hoja',null);
+    if(!H||!H.detalle){alert('No se encontró la evaluación en este equipo.');return}
+    function abs(u){return new URL(u,location.href).href}
+    var html=window.htmlEvaluacion_(H,'',{instructor:'Alejandro Morales',cliente:'TEV · Operación Bavaria',
+      head:function(){return abs('../../plan-padrino/img/encabezado_hoja.png')},
+      img7:abs('../../plan-padrino/img/ev_bahias_2_6.jpg'),img11:abs('../../plan-padrino/img/ev_acto_condicion.jpg')});
+    // Se imprime en un marco aparte, sin los estilos de la app: sale igual al PDF de Drive.
+    html=html.replace('<head>','<head><style>@page{size:letter;margin:12mm 14mm}body{width:680px;margin:0 auto!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>');
     var old=$('hojaImp');if(old)old.remove();
-    var H=E.load(mod+'_hoja',null)||{},n0=H.n0!=null?H.n0:N,op2=H.op||op||{},f=new Date(),fecha=H.fecha||(('0'+f.getDate()).slice(-2)+'/'+('0'+(f.getMonth()+1)).slice(-2)+'/'+f.getFullYear());
-    function dato(k,v){return '<td class="k">'+k+'</td><td class="v">'+esc(v||'')+'</td>'}
-    var h='<img class="cab" src="../../plan-padrino/img/encabezado_hoja.png" alt="">'+
-      '<div class="kick">HOJA DE RESPUESTAS · ESCRIBE A MANO</div><h1>Evaluación práctica · '+esc(EV.titulo)+'</h1>'+
-      '<table class="dat"><tr>'+dato('Conductor',op2.nombre)+dato('Cédula',op2.cedula)+'</tr><tr>'+dato('Placa',op2.placa)+dato('Fecha',fecha)+'</tr><tr>'+dato('Madrina',EV.madrina)+
-        (H.tot?dato('En la app',H.ac+' de '+H.tot):'<td></td><td></td>')+'</tr></table>'+
-      '<p class="ins">Conductor: responde con tus palabras y letra clara. Madrina: califica cada punto marcando una casilla ('+puntosHoja(n0)+').</p>';
-    PR.forEach(function(it,k){if(!enHoja(it))return;
-      h+='<div class="q"><b>'+(n0+k+1)+'. '+esc(it.t)+'</b>'+(it.img?'<img src="'+it.img+'" alt=""'+(it.abierta?'':' class="grande"')+'>':'');
-      if(it.abierta)for(var i=0;i<(/Menciona/.test(it.t)?5:4);i++)h+='<div class="ln"></div>';
-      h+='<div class="cas">Calificación de la madrina: <span class="box"></span> Cumple <span class="box"></span> No cumple</div></div>'});
-    h+='<div class="tot">Total final del Plan Padrino: <b>'+(H.tot!=null?H.ac:'____')+'</b> (app) + ______ (hoja) = ______ de '+(n0+PR.length)+
-      ' &nbsp; <span class="box"></span> Aprobado <span class="box"></span> Debe repetir</div>';
-    h+='<table class="fir"><tr><td><div>Firma del conductor</div></td><td><div>Firma de la madrina</div></td></tr></table>';
-    var d=document.createElement('div');d.id='hojaImp';d.innerHTML=h;document.body.appendChild(d);
-    var imgs=[].slice.call(d.querySelectorAll('img')),n=imgs.length;
-    function listo(){if(--n<=0)setTimeout(function(){window.print()},100)}
+    var fr=document.createElement('iframe');fr.id='hojaImp';fr.setAttribute('aria-hidden','true');
+    fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+    document.body.appendChild(fr);
+    var w=fr.contentWindow,doc=w.document;doc.open();doc.write(html);doc.close();
+    var imgs=[].slice.call(doc.images),n=imgs.length;
+    function listo(){if(--n<=0)setTimeout(function(){try{w.focus();w.print()}catch(e){window.print()}},200)}
     if(!n)listo();imgs.forEach(function(im){if(im.complete)listo();else{im.onload=im.onerror=listo}});
-  };
+  }
+
   function marcar(){
     var n=0;$('p-list').querySelectorAll('button').forEach(function(bt){var v=b.p[+bt.dataset.k];bt.className=(v!=null&&v===+bt.dataset.v)?(v?'si':'no'):''});
     PR.forEach(function(x,k){if(!enHoja(x)&&b.p[k]!=null)n++});
@@ -355,7 +335,8 @@
       aMano:NM,
       firma1:sola(pad1.cv),firma2:pad2?sola(pad2.cv):''};
     if(!E.encolar(item)){$('f-msg').textContent='No se pudo guardar en el celular. Libera espacio e intenta de nuevo.';return}
-    if(NM)E.set(mod+'_hoja',{fecha:d.toLocaleDateString('es-CO'),ac:ac,tot:tot,op:op,n0:N});
+    if(NM){var cp={};Object.keys(item).forEach(function(k){if(k!=='firma'&&k!=='respuestas'&&k!=='correctas')cp[k]=item[k]});
+      cp.fechaTexto=fechaTexto(d);if(!E.set(mod+'_hoja',cp)){delete cp.firma1;delete cp.firma2;E.set(mod+'_hoja',cp)}}
     E.set('eval_'+mod,d.toLocaleDateString('es-CO')+' a las '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}));
     try{localStorage.removeItem(BK)}catch(x){}
     $('fin-t').textContent='Enviando…';$('fin-p').textContent='';$('fin-hoja').style.display=NM?'block':'none';$('fin-pts').textContent=puntosHoja();show('st-fin');
