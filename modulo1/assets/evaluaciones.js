@@ -52,7 +52,7 @@ window.EVALS={
       {t:"La zona verde del motor X12 va de 1000 a 1400 rpm.",vf:true,r:"Ahí está el torque máximo con menos consumo."},
       {t:"La zona verde del motor ISZ va de 1100 a 1400 rpm.",vf:true,r:"ISZ: verde entre 1100 y 1400 rpm."},
       {t:"Después de acoplar, la manija de la quinta rueda queda abajo, en bloqueo y con el seguro puesto.",vf:true,r:"Si la manija no baja a bloqueo, el acople no quedó bien: repítelo."},
-      {t:"Si hay afán, se puede saltar la prueba de tiro para comprobar el enganche.",vf:false,r:"Nunca: la prueba de tiro confirma que el tráiler quedó enganchado."},
+      {t:"Si hay afán, se puede saltar la prueba de tiro para comprobar el enganche.",vf:false,r:"¡No la saltes! Frenos del tráiler, marcha baja y halar suave."},
       {t:"Si queda espacio entre la quinta rueda y la tornamesa, el acople quedó bien.",vf:false,r:"No debe quedar espacio, y el cerrojo va sobre el cuello del king pin."}
     ]
   },
