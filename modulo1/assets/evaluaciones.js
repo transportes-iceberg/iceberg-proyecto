@@ -38,6 +38,24 @@ window.EVALS={
       {t:"El QR de Tocancipá se llena antes de entrar a esa planta.",vf:true,r:"Es diferente al QR de Iceberg."}
     ]
   },
+  m3:{
+    programa:'Escuela de Pilotos',
+    titulo:'Módulo 3 · Formación específica',
+    version:1,
+    partes:{m3_cabina:16,m3_manejo:11,m3_acople:15},
+    preguntas:[
+      {t:"Un testigo rojo en el tablero indica falla o peligro: hay que detenerse en un lugar seguro y reportar.",vf:true,r:"Rojo = ¡detente! Lugar seguro, luces de emergencia, apaga el motor y avisa."},
+      {t:"Un testigo amarillo se puede dejar para el próximo mantenimiento.",vf:false,r:"Amarillo = revísalo pronto: anota qué testigo, cuándo, y repórtalo."},
+      {t:"Las trabas se usan en terreno de poca adherencia, a baja velocidad y en línea recta.",vf:true,r:"Y se desactivan al salir de ahí."},
+      {t:"El retardador se puede dejar activado durante toda la bajada.",vf:false,r:"Intermitente, máximo 10 segundos: comparte la refrigeración del motor."},
+      {t:"El freno de motor funciona aunque la caja esté en neutro.",vf:false,r:"Necesita la marcha engranada y el embrague suelto."},
+      {t:"La zona verde del motor X12 va de 1000 a 1400 rpm.",vf:true,r:"Ahí está el torque máximo con menos consumo."},
+      {t:"La zona verde del motor ISZ va de 1100 a 1400 rpm.",vf:true,r:"ISZ: verde entre 1100 y 1400 rpm."},
+      {t:"Después de acoplar, la manija de la quinta rueda queda abajo, en bloqueo y con el seguro puesto.",vf:true,r:"Si la manija no baja a bloqueo, el acople no quedó bien: repítelo."},
+      {t:"Si hay afán, se puede saltar la prueba de tiro para comprobar el enganche.",vf:false,r:"Nunca: la prueba de tiro confirma que el tráiler quedó enganchado."},
+      {t:"Si queda espacio entre la quinta rueda y la tornamesa, el acople quedó bien.",vf:false,r:"No debe quedar espacio, y el cerrojo va sobre el cuello del king pin."}
+    ]
+  },
   pp:{
     programa:'Plan Padrino',
     titulo:'Plan Padrino · Operación segura en planta',
