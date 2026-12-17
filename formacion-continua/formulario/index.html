@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formulario · Formación continua · Academia Iceberg</title>
+<link rel="stylesheet" href="../../modulo1/assets/app.css?v=20261211a">
+<script src="../../assets/nav.js?v=20261215" data-sec="continua" defer></script>
+<style>
+  main{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+  .fcard2{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #1a14400f;margin-bottom:12px}
+  .kick{font-size:12px;letter-spacing:2px;color:var(--teal);font-weight:800;text-transform:uppercase}
+  h1{margin:2px 0 6px;font-size:23px;line-height:1.2}
+  .desc{color:var(--slate);margin:0 0 10px;font-size:15px}
+  .who{background:#E8F3FC;border-radius:12px;padding:10px 12px;font-size:14px}
+  .who b{display:block;font-size:15px}.who button{border:0;background:none;color:var(--teal);font:inherit;font-weight:800;padding:4px 0 0;cursor:pointer}
+  .prueba{background:#FFF4D6;color:#92400E;border-radius:12px;padding:10px 12px;font-weight:700;margin-bottom:12px}
+  .fq{background:#fff;border-radius:16px;padding:15px 16px;box-shadow:0 2px 10px #1a14400f;margin-bottom:12px;border:2px solid transparent}
+  .fq.falta{border-color:var(--red)}
+  .fq .t{font-weight:800;font-size:16px;margin:0 0 10px;line-height:1.3}.fq .t small{color:var(--red);font-weight:800}
+  .rop{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid #D6E0EE;background:#fff;border-radius:12px;padding:12px 13px;margin:0 0 8px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+  .rop .rmk{width:20px;height:20px;border:2px solid #AEB8CC;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+  .rop.cb .rmk{border-radius:5px}
+  .rop[aria-checked="true"]{border-color:var(--teal);background:#E8F6FC;font-weight:700}
+  .rop[aria-checked="true"] .rmk{border-color:var(--teal);background:var(--teal)}
+  .vf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vf .rop{justify-content:center;margin:0}
+  .esc{display:flex;gap:6px}.esc .rop{justify-content:center;margin:0;padding:13px 0;font-weight:800;font-size:17px}
+  .esc-l{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);margin-top:5px}
+  .txt{display:block;width:100%;box-sizing:border-box;border:1.5px solid #D6E0EE;border-radius:12px;padding:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
+  .txt:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #009cce2e}
+  .rv{margin-top:8px;border-radius:10px;padding:9px 11px;font-size:14px;font-weight:600}
+  .rv.ok{background:#DCFCE7;color:#166534}.rv.mal{background:#FEE2E2;color:#991B1B}
+  .res{border-radius:14px;padding:14px;font-weight:800;font-size:16px;margin-bottom:12px;text-align:center}
+  .res.ok{background:#DCFCE7;color:#166534}.res.mal{background:#FEE2E2;color:#991B1B}.res.inf{background:#E6F6FB;color:var(--ink)}
+  .pad{position:relative;border:1.5px dashed #AEB8CC;border-radius:12px;background:#FAFCFF;height:170px;touch-action:none}
+  .pad canvas{width:100%;height:100%;display:block;touch-action:none}
+  .pad span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--slate);pointer-events:none}
+  .aviso{font-size:12.5px;color:var(--slate);line-height:1.45;margin:10px 0}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .msg{color:var(--red);font-weight:700;min-height:18px;margin:8px 0 0}
+  .fin{text-align:center;padding:26px 16px}.fin .ic{font-size:46px}
+  [hidden]{display:none!important}
+</style>
+<link rel="manifest" href="../../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body class="page escuela">
+<header>
+  <a href="../"><img src="../../modulo1/img/logo.png" alt="Transportes Iceberg" width="89" height="28"></a>
+  <div class="where">Formación continua · Formulario</div>
+</header>
+<main>
+  <div id="v-carga" class="fcard2" style="text-align:center;color:var(--slate);font-weight:700">Cargando…</div>
+  <div id="v-no" class="fcard2 fin" hidden><div class="ic">📭</div><h1 id="no-t">Este formulario no está disponible</h1><p class="desc" id="no-p">Puede que ya haya cerrado. Si crees que es un error, avísale a tu instructor.</p><a class="btn" href="../">Volver a Formación continua</a></div>
+
+  <div id="v-form" hidden>
+    <div class="prueba" id="b-prueba" hidden>👁 Modo prueba: nada se envía ni cuenta en los resultados.</div>
+    <div class="fcard2">
+      <div class="kick">Formación continua</div>
+      <h1 id="f-tit"></h1>
+      <p class="desc" id="f-desc"></p>
+      <div class="who" id="f-who"></div>
+    </div>
+    <div id="f-qs"></div>
+    <button class="btn" id="b-sig">Continuar</button>
+    <p class="msg" id="f-msg" role="alert"></p>
+  </div>
+
+  <div id="v-firma" hidden>
+    <div class="res" id="r-box"></div>
+    <div id="r-qs"></div>
+    <div class="fcard2" id="firma-box">
+      <h2 style="margin:0 0 4px;font-size:17px">Tu firma</h2>
+      <p class="aviso" style="margin:0 0 8px" id="w-firma"></p>
+      <div class="pad"><canvas id="cv"></canvas><span id="cv-h">Firma aquí con el dedo</span></div>
+      <p class="aviso">🔒 Al <span id="w-acc">firmar y enviar</span>, autorizas a <b>Transportes Iceberg</b> a tratar tus datos personales (nombre, cédula, placa<span id="w-fd"> y firma</span>) para registrar tu capacitación en Formación continua, conforme a la Ley 1581 de 2012.</p>
+      <div class="g2"><button class="btn" type="button" id="b-limpia" style="background:#fff;color:var(--ink);border:1.5px solid #CFD8E6">Limpiar</button><button class="btn" type="button" id="b-env">Enviar</button></div>
+      <button class="btn" type="button" id="b-volver" style="background:#fff;color:var(--ink);border:1.5px solid #CFD8E6;margin-top:8px">← Revisar respuestas</button>
+      <p class="msg" id="e-msg" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="v-fin" class="fcard2 fin" hidden>
+    <div class="ic" id="fin-ic">✅</div><h1 id="fin-t">Enviado</h1><p class="desc" id="fin-p"></p>
+    <button class="btn" id="fin-retry" hidden style="background:var(--amber)">Reintentar envío</button>
+    <a class="btn" href="../" style="margin-top:8px">Volver a Formación continua</a>
+  </div>
+</main>
+<script src="../../modulo1/assets/escuela.js?v=20261217"></script>
+<script>
+(function(){
+  'use strict';
+  var E=window.Escuela,$=function(id){return document.getElementById(id)};
+  var Q=new URLSearchParams(location.search),ID=(Q.get('id')||'').toLowerCase(),PRUEBA=Q.get('prueba')==='1';
+  var F=null,op=null,R={},BK='';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function vista(v){['v-carga','v-no','v-form','v-firma','v-fin'].forEach(function(x){$(x).hidden=x!==v});window.scrollTo(0,0)}
+  function no(t,p){$('no-t').textContent=t;if(p)$('no-p').textContent=p;vista('v-no')}
+  function modulo(){return ('F_'+F.id+((F.version||1)>1?'_V'+F.version:'')).toUpperCase()}
+  function marca(){return 'fc_form_'+F.id+'_v'+(F.version||1)}
+  function puntaje(){return F.tipo!=='encuesta'}
+  function calificable(q){return puntaje()&&(q.tipo==='vf'||((q.tipo==='unica')&&q.correcta!=null)||(q.tipo==='multiple'&&Array.isArray(q.correcta)&&q.correcta.length))}
+
+  // ---------- cargar ----------
+  function iniciar(def){
+    F=def;if(!F)return no('Este formulario no está disponible','Puede que ya haya cerrado o que el enlace esté incompleto. Abre la app con señal y vuelve a intentarlo.');
+    if(!PRUEBA&&!E.vigente(F))return no('Este formulario ya no está disponible','Si crees que es un error, avísale a tu instructor.');
+    if(!PRUEBA&&F.unaVez!==false&&E.load(marca(),null))return no('Ya respondiste este formulario ✓','Lo respondiste el '+E.load(marca(),'')+'. ¡Gracias!');
+    op=PRUEBA?{nombre:'Conductor de prueba',cedula:'0000',placa:''}:E.operador();
+    if(!op)return E.registro(function(){location.reload()}),vista('v-carga'),$('v-carga').textContent='Primero regístrate con tu nombre y cédula.';
+    BK='borrador_f_'+F.id+'_v'+(F.version||1);R=PRUEBA?{}:(E.load(BK,{})||{});
+    $('b-prueba').hidden=!PRUEBA;$('f-tit').textContent=F.titulo;$('f-desc').textContent=F.descripcion||'';$('f-desc').hidden=!F.descripcion;
+    document.title=F.titulo+' · Academia Iceberg';
+    $('f-who').innerHTML='Respondes como<b>'+esc(op.nombre)+' · C.C. '+esc(op.cedula)+'</b>'+(PRUEBA?'':'<button type="button" id="b-cambiar">¿No eres tú? Cambiar</button>');
+    if(!PRUEBA)$('b-cambiar').onclick=function(){E.registro(function(){location.reload()})};
+    pintar();vista('v-form');
+  }
+  if(PRUEBA){try{iniciar(JSON.parse(localStorage.getItem('acad_form_prueba')))}catch(e){iniciar(null)}}
+  else{
+    var buscar=function(c){return ((c&&c.formularios)||[]).filter(function(f){return f.id===ID})[0]};
+    var g=buscar(E.configGuardada());
+    if(g)iniciar(g);
+    else E.config(true).then(function(c){iniciar(buscar(c))});
+  }
+
+  // ---------- preguntas ----------
+  function pintar(){
+    var h='';
+    F.preguntas.forEach(function(q,i){
+      var v=R[q.id],t='<div class="t">'+(i+1)+'. '+esc(q.t)+(q.obligatoria!==false?' <small>*</small>':'')+'</div>';
+      if(q.tipo==='vf')h+='<div class="fq" data-i="'+i+'">'+t+'<div class="vf">'+[true,false].map(function(x){
+        return '<button type="button" class="rop" role="radio" data-v="'+x+'" aria-checked="'+(v===x)+'">'+(x?'Verdadero':'Falso')+'</button>'}).join('')+'</div></div>';
+      else if(q.tipo==='unica'||q.tipo==='multiple')h+='<div class="fq" data-i="'+i+'">'+t+q.ops.map(function(o,k){
+        var on=q.tipo==='unica'?v===k:(Array.isArray(v)&&v.indexOf(k)>=0);
+        return '<button type="button" class="rop'+(q.tipo==='multiple'?' cb':'')+'" role="'+(q.tipo==='multiple'?'checkbox':'radio')+'" data-v="'+k+'" aria-checked="'+on+'"><span class="rmk">'+(q.tipo==='multiple'?'✓':'')+'</span>'+esc(o)+'</button>'}).join('')+
+        (q.tipo==='multiple'?'<p class="cap" style="padding:0;margin:0">Puedes marcar varias.</p>':'')+'</div>';
+      else if(q.tipo==='escala')h+='<div class="fq" data-i="'+i+'">'+t+'<div class="esc">'+[1,2,3,4,5].map(function(n){
+        return '<button type="button" class="rop" role="radio" data-v="'+n+'" aria-checked="'+(v===n)+'">'+n+'</button>'}).join('')+'</div><div class="esc-l"><span>1 · Muy poco</span><span>5 · Mucho</span></div></div>';
+      else h+='<div class="fq" data-i="'+i+'">'+t+(q.tipo==='corta'?'<input class="txt" maxlength="200" value="'+esc(v||'')+'">':'<textarea class="txt" rows="4" maxlength="1500">'+esc(v||'')+'</textarea>')+'</div>';
+    });
+    $('f-qs').innerHTML=h;
+  }
+  function guardarBorrador(){if(!PRUEBA)E.set(BK,R)}
+  $('f-qs').addEventListener('click',function(e){
+    var b=e.target.closest('.rop');if(!b)return;var box=b.closest('.fq'),q=F.preguntas[+box.dataset.i];
+    if(q.tipo==='vf')R[q.id]=b.dataset.v==='true';
+    else if(q.tipo==='multiple'){var a=Array.isArray(R[q.id])?R[q.id].slice():[],k=+b.dataset.v,p=a.indexOf(k);if(p>=0)a.splice(p,1);else a.push(k);a.sort();R[q.id]=a}
+    else R[q.id]=+b.dataset.v;
+    box.querySelectorAll('.rop').forEach(function(o){var v=o.dataset.v,x=R[q.id];
+      o.setAttribute('aria-checked',String(q.tipo==='vf'?String(x)===v:q.tipo==='multiple'?x.indexOf(+v)>=0:x===+v))});
+    box.classList.remove('falta');guardarBorrador();
+  });
+  $('f-qs').addEventListener('input',function(e){var box=e.target.closest('.fq');if(!box)return;var q=F.preguntas[+box.dataset.i];R[q.id]=e.target.value;box.classList.remove('falta');guardarBorrador()});
+  function respondida(q){var v=R[q.id];return Array.isArray(v)?v.length>0:typeof v==='string'?v.trim()!=='':v!=null}
+  function texto(q,v){
+    if(v==null||(Array.isArray(v)&&!v.length)||v==='')return 'Sin respuesta';
+    if(q.tipo==='vf')return v?'Verdadero':'Falso';
+    if(q.tipo==='unica')return q.ops[v];
+    if(q.tipo==='multiple')return v.map(function(k){return q.ops[k]}).join('; ');
+    if(q.tipo==='escala')return v+' de 5';
+    return String(v).trim();
+  }
+  function bien(q){var v=R[q.id];
+    if(q.tipo==='vf')return v===q.correcta;
+    if(q.tipo==='unica')return v===q.correcta;
+    if(q.tipo==='multiple')return Array.isArray(v)&&JSON.stringify(v.slice().sort())===JSON.stringify(q.correcta.slice().sort());
+    return null}
+
+  // ---------- revisar y firmar ----------
+  var res=null;
+  $('b-sig').onclick=function(){
+    var faltan=[];F.preguntas.forEach(function(q,i){if(q.obligatoria!==false&&!respondida(q))faltan.push(i)});
+    document.querySelectorAll('#f-qs .fq').forEach(function(b){b.classList.toggle('falta',faltan.indexOf(+b.dataset.i)>=0)});
+    if(faltan.length){$('f-msg').textContent='Falta responder '+(faltan.length===1?'la pregunta '+(faltan[0]+1):faltan.length+' preguntas')+'.';
+      document.querySelectorAll('#f-qs .fq')[faltan[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    $('f-msg').textContent='';
+    var gr=F.preguntas.filter(calificable),ac=gr.filter(bien).length,pct=gr.length?Math.round(ac*100/gr.length):0;
+    res={ac:ac,tot:gr.length,pct:pct,ok:!F.minimo||pct>=F.minimo};
+    var rb=$('r-box');
+    if(!puntaje()||!gr.length){rb.className='res inf';rb.textContent='¡Gracias por responder! Revisa y '+(F.firma!==false?'firma para enviar.':'envía.');}
+    else{rb.className='res '+(res.ok?'ok':'mal');rb.textContent=ac+' de '+gr.length+' correctas ('+pct+' %)'+(F.minimo?(res.ok?' · ¡Aprobado!':' · Mínimo '+F.minimo+' %'):'')}
+    var h='';
+    if(puntaje())F.preguntas.forEach(function(q,i){if(!calificable(q))return;var b=bien(q);
+      if(!b)h+='<div class="fq"><div class="t">'+(i+1)+'. '+esc(q.t)+'</div><div class="rv mal">Respondiste: '+esc(texto(q,R[q.id]))+'<br>Correcta: '+esc(texto(q,q.correcta))+(q.r?'<br>💡 '+esc(q.r):'')+'</div></div>'});
+    $('r-qs').innerHTML=h;
+    var conFirma=F.firma!==false;
+    $('w-firma').textContent=conFirma?'Firma con el dedo dentro del recuadro.':'';
+    document.querySelector('#firma-box h2').textContent=conFirma?'Tu firma':'Enviar';
+    document.querySelector('#firma-box .pad').hidden=!conFirma;$('b-limpia').hidden=!conFirma;
+    $('w-acc').textContent=conFirma?'firmar y enviar':'enviar';$('w-fd').hidden=!conFirma;
+    document.querySelector('#firma-box .g2').style.gridTemplateColumns=conFirma?'1fr 1fr':'1fr';
+    vista('v-firma');if(conFirma)ajustar();
+  };
+  $('b-volver').onclick=function(){vista('v-form')};
+
+  // ---------- firma ----------
+  var cv=$('cv'),ctx=cv.getContext('2d'),trazos=0,dib=false,last=null;
+  function ajustar(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1A1440';trazos=0;$('cv-h').style.display=''}
+  function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  cv.addEventListener('pointerdown',function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);dib=true;last=pos(e);ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle='#1A1440';ctx.fill();$('cv-h').style.display='none'});
+  cv.addEventListener('pointermove',function(e){if(!dib)return;e.preventDefault();var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+  function fin(){if(dib){dib=false;trazos++}}cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  $('b-limpia').onclick=ajustar;
+  function png(){var o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;var c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.drawImage(cv,0,0);return o.toDataURL('image/png')}
+
+  // ---------- enviar ----------
+  $('b-env').onclick=function(){
+    var conFirma=F.firma!==false;
+    if(conFirma&&trazos<1){$('e-msg').textContent='Firma dentro del recuadro para enviar.';return}
+    $('e-msg').textContent='';
+    var d=new Date(),f=conFirma?png():'',gr=F.preguntas.filter(calificable);
+    var item={accion:'evaluacion',id:E.uid(),modulo:modulo(),cedula:op.cedula,nombre:op.nombre,placa:op.placa||'',
+      respuestas:[JSON.stringify(F.preguntas.map(function(q){return R[q.id]==null?null:R[q.id]}))],
+      correctas:gr.map(function(q){return bien(q)?1:0}),aciertos:res.ac,total:res.tot,
+      autoriza:true,firma:f,firma1:f,fechaLocal:d.toISOString(),version:2,
+      programa:'Formación continua',titulo:F.titulo+((F.version||1)>1?' (v'+F.version+')':''),
+      encuesta:!puntaje()||!gr.length,minimo:F.minimo||0,
+      detalle:F.preguntas.map(function(q){var c=calificable(q);return{t:q.t,r:texto(q,R[q.id]),c:c?texto(q,q.correcta):'',ok:c?bien(q):null}})};
+    if(PRUEBA){$('fin-ic').textContent='👁';$('fin-t').textContent='Prueba terminada';$('fin-p').textContent='Así se vería al enviar. En modo prueba no se envía nada.';vista('v-fin');return}
+    if(!E.encolar(item)){$('e-msg').textContent='No se pudo guardar en el celular. Libera espacio e intenta de nuevo.';return}
+    E.set(marca(),d.toLocaleDateString('es-CO')+' a las '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}));
+    try{localStorage.removeItem(BK)}catch(x){}
+    $('fin-ic').textContent='⏳';$('fin-t').textContent='Enviando…';$('fin-p').textContent='';vista('v-fin');enviar();
+  };
+  function enviar(){
+    $('fin-retry').hidden=true;
+    E.enviarPendientes().then(function(){
+      if(E.pendiente(modulo())){$('fin-ic').textContent='⏳';$('fin-t').textContent='Guardado · pendiente de envío';
+        $('fin-p').textContent='Tus respuestas quedaron guardadas en este celular y se enviarán solas cuando haya señal.';$('fin-retry').hidden=false}
+      else{$('fin-ic').textContent='✅';$('fin-t').textContent='¡Listo, '+op.nombre.split(' ')[0]+'!';
+        $('fin-p').textContent='Tus respuestas'+(F.firma!==false?' y tu firma':'')+' quedaron registradas.'}
+    });
+  }
+  $('fin-retry').onclick=enviar;
+})();
+</script>
+</body>
+</html>

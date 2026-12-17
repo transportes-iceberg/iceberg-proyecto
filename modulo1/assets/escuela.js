@@ -90,7 +90,23 @@
     setTimeout(function(){g('raNom').focus()},60);
   }
 
+  // ---- Configuración (qué capacitaciones y formularios están vigentes) ----
+  // Se pide al servidor y se guarda en el equipo para usarla sin señal.
+  var CK='acad_config';
+  function hoyISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function vigente(x){if(!x)return true;if(x.activo===false)return false;var h=hoyISO();
+    if(x.desde&&h<x.desde)return false;if(x.hasta&&h>x.hasta)return false;return true}
+  function config(fresca){
+    var c=load(CK,null);
+    if(!ENDPOINT||navigator.onLine===false)return Promise.resolve(c);
+    var p=post({accion:'config'}).then(function(j){if(j&&j.fc){set(CK,j);return j}return c}).catch(function(){return c});
+    // sin esperar al servidor si ya hay copia y no se pide fresca
+    return (c&&!fresca)?(p.catch(function(){}),Promise.resolve(c)):p;
+  }
+  function fechaCorta(x){return x?x.slice(8,10)+'/'+x.slice(5,7):''}
+
   window.Escuela={
+    config:config, configGuardada:function(){return load(CK,null)}, vigente:vigente, hoyISO:hoyISO, fechaCorta:fechaCorta,
     load:load, set:set, post:post, uid:uid, endpoint:ENDPOINT,
     operador:function(){return load('operador',null)},
     guardarOperador:function(o){return set('operador',o)}, registro:registro,

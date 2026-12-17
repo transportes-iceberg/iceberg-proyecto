@@ -137,7 +137,7 @@
 
 </div>
 </main>
-<script src="../assets/escuela.js?v=20261215"></script>
+<script src="../assets/escuela.js?v=20261217"></script>
 <script src="../assets/constancia.js?v=1"></script>
 <script src="../assets/evaluaciones.js?v=20261216b"></script>
 <script>
@@ -159,6 +159,8 @@
   if(new URLSearchParams(location.search).get('hoja')==='1'&&E.load(mod+'_hoja',null)){
     show('st-fin');$('fin-ic').textContent='🖨';$('fin-t').textContent='Hoja de respuestas';$('fin-p').textContent='Vuelve a imprimir la hoja de la parte escrita.';$('fin-hoja').style.display='block';$('fin-pts').textContent=puntosHoja(((E.load(mod+'_hoja',{}).detalle)||[]).length);
     $('p-imp').onclick=imprimirHoja;setTimeout(imprimirHoja,50);return}
+  var CFG=E.configGuardada&&E.configGuardada();
+  if(/^fc_/.test(mod)&&CFG&&CFG.fc&&!E.vigente(CFG.fc[mod]))return bloq('No disponible','Esta capacitación ya no está activa. Si crees que es un error, avísale a tu instructor.');
   if(!op||!op.cedula){bloq('Primero regístrate','Antes de presentar la evaluación escribe tu nombre y cédula.<br><button type="button" id="bqReg" class="btn" style="margin:14px 0 0">👤 Regístrate aquí</button>');
     $('bqReg').onclick=function(){E.registro()};E.registro();return}
   if(E.load('eval_'+mod,null)&&!E.load('borrador_'+mod+'_'+(EV.version||1),null))return bloq('Evaluación ya presentada','Presentaste esta evaluación el '+esc(E.load('eval_'+mod,''))+'. Solo se puede presentar una vez.');

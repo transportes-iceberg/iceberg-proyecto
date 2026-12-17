@@ -1,5 +1,5 @@
 /* Constancia de evaluación: MISMA plantilla que usa Apps Script para el PDF de Drive.
-   Si cambias una, cambia la otra (herramientas: copiar htmlEvaluacion_ de Codigo.gs). */
+   Si cambias una, cambia la otra (copiar htmlEvaluacion_ de Codigo.gs). */
 (function(){
 function htmlEvaluacion_(d, LOGO_B64, CONF) {
   // Misma plantilla en Apps Script (PDF de Drive) y en la app (impresión): modulo1/assets/constancia.js
@@ -14,14 +14,24 @@ function htmlEvaluacion_(d, LOGO_B64, CONF) {
   if(esPP&&!aprobado) res=['#FEE2E2',bad,'DEBE REPETIR EL PLAN PADRINO · '+ac+' de '+total+' puntos en la app'];
   else if(esPP&&aMano) res=null;   // la calificación final queda en la hoja física: no se muestra recuadro
   else if(esPP) res=['#DCFCE7',ok,'APROBADO · '+ac+' de '+total+' puntos'];
+  else if(d.encuesta) res=['#E6F6FB',navy,'Encuesta respondida · '+A.length+' preguntas'];
+  else if(Number(d.minimo)>0) res=pct>=Number(d.minimo)?['#DCFCE7',ok,'APROBADO · '+ac+' de '+total+' correctas ('+pct+' %) · mínimo '+d.minimo+' %']:
+    ['#FEE2E2',bad,'NO APROBADO · '+ac+' de '+total+' correctas ('+pct+' %) · mínimo '+d.minimo+' %'];
   else res=['#E6F6FB',navy,'Resultado: '+ac+' de '+total+' respuestas correctas ('+pct+' %)'];
   function fila(k,v){return '<tr><td style="padding:3px 8px;color:#5B6B8C;width:34%;border-bottom:1px solid #E3EAF3">'+e(k)+'</td><td style="padding:3px 8px;font-weight:bold;border-bottom:1px solid #E3EAF3">'+e(v)+'</td></tr>'}
   var datos=fila('Operador',d.nombre)+fila('Cédula',d.cedula)+(d.placa?fila('Placa',d.placa):'')+fila('Fecha y hora',fecha)+
     fila('Programa',d.programa)+fila('Instructor',CONF.instructor)+fila('Cliente',CONF.cliente)+(d.madrina?fila('Madrina',d.madrina):'')+fila('Código de envío',d.id);
   var th='background:#E8F1FA;color:'+navy+';padding:6px;font-size:10pt;text-align:left;border-bottom:2px solid '+navy;
+  var ta;
+  if(d.encuesta){
+    ta='<table style="width:100%;border-collapse:collapse;font-size:10pt"><tr><th bgcolor="#E8F1FA" style="'+th+';width:6%">#</th><th bgcolor="#E8F1FA" style="'+th+';width:52%">Pregunta</th><th bgcolor="#E8F1FA" style="'+th+'">Respuesta</th></tr>';
+    A.forEach(function(q,i){var z=i%2?'#F7FAFD':'#FFFFFF';
+      ta+='<tr bgcolor="'+z+'" style="background:'+z+'"><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3;vertical-align:top">'+(i+1)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3;vertical-align:top">'+e(q.t)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3;font-weight:bold;vertical-align:top">'+e(q.r)+'</td></tr>'});
+  } else {
   var ta='<table style="width:100%;border-collapse:collapse;font-size:10pt"><tr><th bgcolor="#E8F1FA" style="'+th+';width:6%">#</th><th bgcolor="#E8F1FA" style="'+th+'">'+(esPP?'Parte A · Afirmación':'Pregunta')+'</th><th bgcolor="#E8F1FA" style="'+th+';width:15%">Respondió</th><th bgcolor="#E8F1FA" style="'+th+';width:15%">Correcta</th><th bgcolor="#E8F1FA" style="'+th+';width:13%">Resultado</th></tr>';
   A.forEach(function(q,i){var z=i%2?'#F7FAFD':'#FFFFFF';
-    ta+='<tr bgcolor="'+z+'" style="background:'+z+'"><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+(i+1)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+e(q.t)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+e(q.r)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+e(q.c)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3;font-weight:bold;color:'+(q.ok?ok:bad)+'">'+(q.ok?'Correcta':'Incorrecta')+'</td></tr>'});
+    ta+='<tr bgcolor="'+z+'" style="background:'+z+'"><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+(i+1)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+e(q.t)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+e(q.r)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3">'+e(q.c==null||q.c===''?'—':q.c)+'</td><td style="padding:4px 6px;border-bottom:1px solid #E3EAF3;font-weight:bold;color:'+(q.ok==null?'#5B6B8C':q.ok?ok:bad)+'">'+(q.ok==null?'—':q.ok?'Correcta':'Incorrecta')+'</td></tr>'});
+  }
   ta+='</table>';
   var tb='';
   if(esPP){

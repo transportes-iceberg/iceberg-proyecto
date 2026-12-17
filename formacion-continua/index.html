@@ -85,7 +85,10 @@ body.escuela main{padding:0 0 30px}
 <style>
 .fcard .ic{background:none;width:70px;height:70px}.fcard .ic img{width:70px;height:70px;object-fit:contain}
 .fcard .desc{margin:0 0 10px;font-size:14.5px;color:var(--slate)}
-.fcard .evb{margin:10px 0 0}.fcard .evm{margin:6px 0 0;text-align:center;font-size:13px}
+.fcard .evb{margin:10px 0 0}
+.fcard .ic.emo{display:flex;align-items:center;justify-content:center;font-size:44px;line-height:1}
+.fcard .hasta{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:#ffffff2e;border-radius:99px;padding:2px 8px;vertical-align:1px}
+.band.bf{background:linear-gradient(135deg,#0E7490,#16A34A)}.fcard .evm{margin:6px 0 0;text-align:center;font-size:13px}
 .ecards.c2{align-items:stretch}
 </style>
 <link rel="manifest" href="../app/manifest.webmanifest">
@@ -155,6 +158,7 @@ body.escuela main{padding:0 0 30px}
       </div>
     </section>
   </div>
+  <p class="cap" id="fc-vacio" hidden style="text-align:center;padding:20px 0">Por ahora no hay capacitaciones activas. Vuelve pronto.</p>
 
   <div class="emodal" id="devBox">
     <div class="card" style="position:relative">
@@ -171,7 +175,7 @@ body.escuela main{padding:0 0 30px}
   </div>
 </div>
 </main>
-<script src="../modulo1/assets/escuela.js?v=20261215"></script>
+<script src="../modulo1/assets/escuela.js?v=20261217"></script>
 <script>
 (function(){
   var E=window.Escuela,DEF={"fc_alcohol": 11, "fc_curvas": 16, "fc_descanso": 11, "fc_argus": 15};
@@ -195,6 +199,32 @@ body.escuela main{padding:0 0 30px}
     else msg.textContent='Mira todo el material para habilitarla.';
   });
   if(E.pendientes())E.enviarPendientes();
+
+  // ---- vigencia: lo apagado, vencido o programado no aparece; formularios publicados ----
+  var cont=document.querySelector('.ecards');
+  function aplicarConfig(cfg){
+    var fc=(cfg&&cfg.fc)||{},vis=0;
+    document.querySelectorAll('.fcard[data-key]').forEach(function(card){
+      var x=fc[card.dataset.key],on=E.vigente(x);card.hidden=!on;if(on)vis++;
+      var h2=card.querySelector('h2'),old=h2.querySelector('.hasta');if(old)old.remove();
+      if(on&&x&&x.hasta)h2.insertAdjacentHTML('beforeend',' <span class="hasta">Hasta el '+E.fechaCorta(x.hasta)+'</span>');
+    });
+    [].slice.call(document.querySelectorAll('.fcard[data-form]')).forEach(function(n){n.remove()});
+    ((cfg&&cfg.formularios)||[]).filter(E.vigente).forEach(function(f){
+      vis++;var hecho=load('fc_form_'+f.id+'_v'+(f.version||1),null),nq=(f.preguntas||[]).length;
+      var sec=document.createElement('section');sec.className='mcard fcard'+(hecho&&f.unaVez!==false?' ok':'');sec.dataset.form=f.id;
+      sec.innerHTML='<div class="band bf"><div class="ic emo">'+esc(f.icono||'📝')+'</div><div><div class="mk">'+(f.tipo==='encuesta'?'Encuesta':'Formulario')+
+        (f.hasta?' <span class="hasta">Hasta el '+E.fechaCorta(f.hasta)+'</span>':'')+'</div><h2>'+esc(f.titulo)+'</h2></div></div>'+
+        '<div class="mbody">'+(f.descripcion?'<p class="desc">'+esc(f.descripcion)+'</p>':'')+
+        '<p class="cap" style="margin:0 0 8px;padding:0">'+nq+(nq===1?' pregunta':' preguntas')+(f.firma!==false?' · firma':'')+'</p>'+
+        (hecho&&f.unaVez!==false?'<a class="btn evb" aria-disabled="true">✓ Respondido</a><p class="cap evm">Respondido el '+esc(hecho)+'.</p>':
+          '<a class="btn evb" href="formulario/?id='+encodeURIComponent(f.id)+'">📝 Responder</a>')+'</div>';
+      cont.appendChild(sec);
+    });
+    document.getElementById('fc-vacio').hidden=vis>0;
+  }
+  aplicarConfig(E.configGuardada());
+  E.config(true).then(aplicarConfig);
   // ---- panel del instructor: 5 toques en "FORMACIÓN CONTINUA" ----
   var toques=0,tt=null,dv=document.getElementById('devBox'),resetArm=false;
   document.getElementById('kick').addEventListener('click',function(){
