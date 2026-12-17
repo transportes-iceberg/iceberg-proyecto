@@ -143,7 +143,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
       <label>Curva<select id="f-curva"></select></label>
       <label>Estado del cruce<select id="f-estado"></select></label>
       <label>Severidad<select id="f-sev"></select></label>
-      <label class="chk"><input type="checkbox" id="f-unicos"> Solo excesos únicos</label>
+      <label class="chk"><input type="checkbox" id="f-unicos" checked> Solo excesos únicos</label>
   </div>
   <div class="df"><button id="reset">Quitar filtros</button><button class="pri" id="fil-ok">Ver resultados</button></div>
 </aside>
@@ -282,7 +282,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
       <li>Se unen los reportes del GPS y se quitan los eventos repetidos (misma placa, hora de inicio, regla y curva).</li>
       <li>Correcciones de placa (GPS → manifiesto) editables en "Actualizar datos"; por defecto QJK235 → QJL235 (misma unidad, conductor y tráiler).</li><li>Los manifiestos que llegan solo con fecha (sin hora) se toman a las 00:00 de ese día.</li>
       <li>A cada exceso se le asignó el último manifiesto de su placa expedido antes del evento. Más de 48 h después: si la ruta es de 700 km o más, se deja (viaje largo); si es corta y hay un manifiesto siguiente en menos de 12 h, se asigna ese (posicionamiento); si no, queda "sin manifiesto activo".</li>
-      <li>No se tienen en cuenta los eventos "Safety T1: Exceso velocidad rutograma &gt; 30 km/hr" ni "Zona Fatalidad &gt; 30 km/h" (desde el 17/12/2026). Exceso = velocidad registrada − límite de la geocerca. "Solo excesos únicos" quita los que el GPS marcó como duplicados.</li>
+      <li>No se tienen en cuenta los eventos "Safety T1: Exceso velocidad rutograma &gt; 30 km/hr" ni "Zona Fatalidad &gt; 30 km/h" (desde el 17/12/2026). Exceso = velocidad registrada − límite de la geocerca. Desde el 17/12/2026 el tablero muestra solo los excesos únicos: no cuenta los que el GPS marcó como duplicados. Para verlos, desmarque "Solo excesos únicos" en Filtros.</li>
       <li>Viajes y km salen de los manifiestos del periodo; los filtros de tipo de curva, curva, estado, severidad, hora y duplicados no aplican a los km.</li>
     </ul>
   </details>
@@ -443,7 +443,7 @@ const fI=L.format(',d'), f1=L.format(',.1f'), f2=L.format(',.2f');
 const ESCC = {A:'var(--crit)',B:'var(--warn)',C:'var(--mutedbar)'};
 const esc = p => p<0.5?'A':p<0.8?'B':'C';
 
-const F0 = {mes:'',desde:'',hasta:'',placa:'',conductor:'',desp:'',zona:'',tipo:'',ruta:'',curva:'',estado:'',sev:'',unicos:false,dia:'',hora:'',fdia:''};
+const F0 = {mes:'',desde:'',hasta:'',placa:'',conductor:'',desp:'',zona:'',tipo:'',ruta:'',curva:'',estado:'',sev:'',unicos:true,dia:'',hora:'',fdia:''};
 let F = {...F0};
 const UI = {kmg:'zona', sortKm:['por_km',-1], dz:'eventos', pareto:'eventos', orden:'eventos', tend:'semana', evo:'total', sortSin:['dias',-1], sortCond:['eventos',-1], sortCurva:['eventos',-1], sortDet:['t',-1], qc:'', qv:'', qd:''};
 
@@ -585,9 +585,9 @@ function render(){
   document.querySelectorAll('#evo-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===UI.evo));
   document.querySelectorAll('#tend-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===UI.tend));
   document.querySelectorAll('#dz-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===UI.dz));
-  {const nf=Object.keys(F).filter(k=>F[k]!==''&&F[k]!==false).length;const bd=document.getElementById('nfil');bd.textContent=nf;bd.hidden=!nf;}
-  const ch=document.getElementById('chips');ch.replaceChildren(...Object.keys(F).filter(k=>F[k]!==''&&F[k]!==false).map(k=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='fdia'?F[k].split(',').join(', '):F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
+  {const nf=Object.keys(F).filter(k=>F[k]!==F0[k]).length;const bd=document.getElementById('nfil');bd.textContent=nf;bd.hidden=!nf;}
+  const ch=document.getElementById('chips');ch.replaceChildren(...Object.keys(F).filter(k=>F[k]!==F0[k]).map(k=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=k==='unicos'?'Incluye duplicados del GPS ✕':`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='fdia'?F[k].split(',').join(', '):F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
 
   // agregados
   const km=d3.sum(V,v=>v.kms);
@@ -595,7 +595,7 @@ function render(){
   if(F.desde||F.hasta||F.fdia){dias=new Set(EV.filter(r=>mesOk(r.mes)&&diaOk(r.t)&&(!F.desde||r.fecha>=F.desde)&&(!F.hasta||r.fecha<=F.hasta)).map(r=>r.fecha)).size||1;}
   else dias=F.mes?d3.sum(mesesSel(),m=>DIAS_MES.get(m)||0)||1:d3.sum(DIAS_MES.values());
   const sev=R.filter(r=>r.sev!=='LEVE').length;
-  const kp=[['Eventos',fI(n),`${fI(R.filter(r=>!r.dup).length)} únicos`],['Eventos por día',f1(n/dias),`${fI(dias)} días`],
+  const kp=[['Eventos',fI(n),F.unicos?'únicos (sin duplicados del GPS)':`${fI(R.filter(r=>!r.dup).length)} únicos`],['Eventos por día',f1(n/dias),`${fI(dias)} días`],
     ['Exceso promedio',n?f1(d3.mean(R,r=>r.exc))+' km/h':'—','sobre el límite de la geocerca'],['Velocidad máxima',n?fI(d3.max(R,r=>r.vel))+' km/h':'—',''],
     ['% severos o críticos',n?f1(sev/n*100)+'%':'—',`${fI(sev)} eventos`],['Eventos por 1.000 km',km?f2(n/km*1000):'—',`${fI(km)} km · ${fI(V.length)} viajes`],
     ['Placas',fI(new Set(R.map(r=>r.placa)).size),''],['Conductores',fI(new Set(R.map(r=>r.conductor)).size),'']];
