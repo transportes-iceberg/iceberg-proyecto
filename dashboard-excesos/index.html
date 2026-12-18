@@ -413,6 +413,9 @@ let ER = [], MN = [];
 let GR = [], GPL = new Set(), FUENTE = 'frotcom';
 const GLIM = 66, GCRIT = 71;
 const velB = v => v>GCRIT ? '> 71' : String(v);
+const VELB = ['67','68','69','70','71','> 71'];
+const velSel = () => F.vel ? F.vel.split(',') : [];
+function velMulti(b){const s=velSel(),i=s.indexOf(b); if(i>=0) s.splice(i,1); else s.push(b); set({vel:VELB.filter(x=>s.includes(x)).join(',')});}
 const gKey = g => g.placa+'|'+fmtT(g.t,true)+'|'+g.regla;
 function geoEv(g){return {t:g.t,placa:g.placa,curva:'Recta',tipo:'Recta',evento:'Recta > 66 km/h',vel:g.vel,lim:GLIM,sev:g.vel>GCRIT?'CRITICO':'LEVE',dup:false};}
 // Eventos que no se tienen en cuenta (se omiten al cargar y al actualizar)
@@ -485,7 +488,7 @@ const UI = {kmg:'zona', sortKm:['por_km',-1], dz:'eventos', pareto:'eventos', or
 
 function pasa(r){return mesOk(r.mes)&&diaOk(r.t)&&(!F.desde||r.fecha>=F.desde)&&(!F.hasta||r.fecha<=F.hasta)&&(!F.placa||r.placa===F.placa)&&
   (!F.conductor||r.conductor===F.conductor)&&(!F.desp||r.desp===F.desp)&&(!F.zona||r.zona===F.zona)&&(!F.tipo||r.tipo===F.tipo)&&(!F.ruta||r.ruta===F.ruta)&&(!F.curva||r.curva===F.curva)&&
-  (!F.estado||r.estado===F.estado)&&(!F.sev||r.sev===F.sev)&&(!F.vel||velB(r.vel)===F.vel)&&(!F.dia||r.dia===F.dia)&&(F.hora===''||r.hora===+F.hora);}
+  (!F.estado||r.estado===F.estado)&&(!F.sev||r.sev===F.sev)&&(!F.vel||velSel().includes(velB(r.vel)))&&(!F.dia||r.dia===F.dia)&&(F.hora===''||r.hora===+F.hora);}
 function pasaV(v){return mesOk(v.mes)&&diaOk(v.t)&&(!F.desde||v.fecha>=F.desde)&&(!F.hasta||v.fecha<=F.hasta)&&(!F.placa||v.placa===F.placa)&&
   (!F.conductor||v.conductor===F.conductor)&&(!F.desp||v.desp===F.desp)&&(!F.zona||v.zona===F.zona)&&(!F.ruta||v.ruta===F.ruta);}
 function set(p){Object.assign(F,p);render();}
@@ -642,7 +645,7 @@ function render(){
   document.querySelectorAll('#dz-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===UI.dz));
   {const nf=Object.keys(F).filter(k=>F[k]!==F0[k]).length;const bd=document.getElementById('nfil');bd.textContent=nf;bd.hidden=!nf;}
   const ch=document.getElementById('chips');ch.replaceChildren(...Object.keys(F).filter(k=>F[k]!==F0[k]).map(k=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=k==='unicos'?'Incluye duplicados del GPS ✕':`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='vel'?F[k]+' km/h':k==='fdia'?F[k].split(',').join(', '):F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
+    const b=document.createElement('button');b.className='chip';b.textContent=k==='unicos'?'Incluye duplicados del GPS ✕':`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='vel'?F[k].split(',').join(', ')+' km/h':k==='fdia'?F[k].split(',').join(', '):F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
 
   // agregados
   const km=d3.sum(V,v=>v.kms);
@@ -721,7 +724,7 @@ function render(){
     const Rv=F.vel?EV.filter(r=>{const v0=F.vel;F.vel='';const ok=pasa(r);F.vel=v0;return ok;}):R;
     const cnt=d3.rollup(Rv,g=>g.length,r=>k(r.vel)); const nv=Rv.length;
     hbar(document.getElementById('tipos'),B.map(b=>({b,eventos:cnt.get(b)||0})),{aria:'Excesos en recta por velocidad',label:d=>d.b+' km/h',value:d=>d.eventos,fmt:d=>fI(d)+(nv?` · ${f1(d/nv*100)} %`:''),
-      color:d=>d.b==='> 71'?'var(--crit)':'var(--warn)',sel:d=>!F.vel||F.vel===d.b,tip:d=>[d.b+' km/h',`${fI(d.eventos)} eventos · ${nv?f1(d.eventos/nv*100):0} %`,d.b==='> 71'?'Crítico':'Leve','Clic para filtrar'],click:d=>toggle('vel',d.b)});
+      color:d=>d.b==='> 71'?'var(--crit)':'var(--warn)',sel:d=>!F.vel||velSel().includes(d.b),tip:d=>[d.b+' km/h',`${fI(d.eventos)} eventos · ${nv?f1(d.eventos/nv*100):0} %`,d.b==='> 71'?'Crítico':'Leve',velSel().includes(d.b)?'Clic para quitarla':'Clic para agregarla al filtro (puede elegir varias)'],click:d=>velMulti(d.b)});
   } else
   hbar(document.getElementById('tipos'),d3.rollups(R,g=>g,r=>r.tipo).map(([tipo,g])=>({tipo,eventos:g.length,ex:d3.mean(g,r=>r.exc)})).sort((a,b)=>b.eventos-a.eventos),
     {aria:'Eventos por tipo de curva',label:d=>d.tipo,value:d=>d.eventos,fmt:fI,color:'var(--acc)',sel:d=>!F.tipo||F.tipo===d.tipo,
