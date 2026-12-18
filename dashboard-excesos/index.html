@@ -35,6 +35,8 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--a
 .sub{color:var(--muted);font-size:12px;margin:4px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chips:empty{display:none}
+.lead-ctx{margin:6px 0 2px;font-size:14px;font-weight:700;color:#FFD166;letter-spacing:.2px}
+.lead-ctx span{font-weight:500;color:inherit;opacity:.85}
 .tablero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
 .tablero>.card{margin:0;position:relative}
 .tablero>.card.full{grid-column:1/-1}
@@ -165,6 +167,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
 </aside>
 <div class="hero"><svg class="mnt" viewBox="0 0 520 260" aria-hidden="true"><polygon points="140,260 330,40 520,260" fill="#009CCE" opacity=".55"></polygon><polygon points="330,40 520,260 520,150 410,110" fill="#2F4FD0" opacity=".7"></polygon><polygon points="300,260 420,120 520,240 520,260" fill="#9CCEFF" opacity=".55"></polygon><polygon points="420,120 520,240 520,260 470,260" fill="#E8F3FC" opacity=".5"></polygon><polygon points="330,40 312,70 324,67 332,80 342,66 351,72" fill="#fff"></polygon></svg>
   <h1>Excesos de velocidad en curvas</h1>
+  <p class="lead-ctx" id="lead-ctx"></p>
   <p class="lead" id="lead"></p>
   <p class="sub">Clic en cualquier barra, celda o fila para filtrar todo el tablero · Filtros en el botón de arriba a la izquierda</p>
 </div>
@@ -642,9 +645,25 @@ function render(){
       exceso_prom:d3.mean(g,r=>r.exc),severos:g.filter(r=>r.sev!=='LEVE').length,escalon:esc(p)};});
 
   // texto
+  {const ctx=document.getElementById('lead-ctx'); if(ctx){
+    const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const y=(xs)=>xs.length<2?xs.join(''):xs.slice(0,-1).join(', ')+' y '+xs[xs.length-1];
+    const mi=m=>{const [a,yy]=m.split('-');return [MN[MABR.indexOf(a)],yy];};
+    const ms=MESES.filter(m=>mesesSel().includes(m)), ds=diasSel(), anos=new Set(ms.map(m=>m.split('-')[1]));
+    const mesesTxt=ms.length?(anos.size===1?y(ms.map(m=>mi(m)[0]))+' de '+[...anos][0]:y(ms.map(m=>mi(m).join(' de ')))):'';
+    let per;
+    if(ds.length) per=(ds.length===1?'Día ':'Días ')+y(ds.map(String))+' de '+(ms.length?mesesTxt:'cada mes');
+    else if(ms.length) per=mesesTxt.charAt(0).toUpperCase()+mesesTxt.slice(1);
+    else {const [a,b]=d3.extent(EV,r=>r.t); per='Todo el periodo · '+(a?d3.timeFormat('%d/%m')(a)+' al '+d3.timeFormat('%d/%m/%Y')(b):'');}
+    if(F.desde||F.hasta) per+=` · ${F.desde?'desde '+F.desde.split('-').reverse().join('/'):''}${F.desde&&F.hasta?' ':''}${F.hasta?'hasta '+F.hasta.split('-').reverse().join('/'):''}`;
+    const otros=Object.keys(F).filter(k=>F[k]!==F0[k]&&!['mes','fdia','desde','hasta'].includes(k)).map(k=>`${NOM[k]||k}: ${k==='hora'?F[k]+':00':F[k]}`);
+    const nd=new Set(R.map(r=>r.fecha)).size;
+    ctx.replaceChildren(`${per} · ${fI(nd)} ${nd===1?'día':'días'} con eventos · ${fI(n)} eventos`);
+    if(otros.length){const sp=document.createElement('span');sp.textContent=` (filtro: ${otros.join(' · ')})`;ctx.appendChild(sp);}
+  }}
   const lead=document.getElementById('lead');
   if(!n){lead.textContent='No hay eventos con los filtros elegidos.';}
-  else{const r0=rutas[0],p0=placas[0],c0=conds[0];
+  else{const r0=rutas.find(r=>!r.ruta.startsWith('('))||rutas[0],p0=placas[0],c0=conds[0];
     const rv=rutas.filter(r=>r.viajes>=20&&r.por_viaje!=null).sort((a,b)=>b.por_viaje-a.por_viaje)[0];
     lead.replaceChildren('Ruta con más excesos: ',bold(r0.ruta.replace(/ TEV$/,'')),` (${fI(r0.eventos)} eventos, ${f1(r0.pct)}%). `,
       ...(rv?['Más excesos por viaje: ',bold(rv.ruta.replace(/ TEV$/,'')),` (${f1(rv.por_viaje)} por viaje). `]:[]),
