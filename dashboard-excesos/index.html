@@ -277,7 +277,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
   <div class="grid">
     <div class="card">
       <h2>Estado del cruce con manifiestos</h2>
-      <p class="note">En viaje: manifiesto ≤ 48 h antes · Viaje largo: ruta ≥ 700 km · Posicionamiento: iba al siguiente cargue · Sin manifiesto activo: se movió sin manifiesto cercano.</p>
+      <p class="note">En viaje: manifiesto ≤ 72 h antes · Viaje largo: ruta ≥ 500 km · Posicionamiento: iba al siguiente cargue (≤ 12 h) · Entre viajes: sin manifiesto propio, pero el mismo conductor antes y después · Sin manifiesto activo: ninguna de las anteriores.</p>
       <div class="chart" id="estados"></div>
       <h2 style="margin-top:16px">Cargado vs. vacío</h2>
       <div class="chart" id="cargas"></div>
@@ -302,7 +302,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
     <ul>
       <li>Se unen los reportes del GPS y se quitan los eventos repetidos (misma placa, hora de inicio, regla y curva).</li>
       <li>Correcciones de placa (GPS → manifiesto) editables en "Actualizar datos"; por defecto QJK235 → QJL235 (misma unidad, conductor y tráiler).</li><li>Los manifiestos que llegan solo con fecha (sin hora) se toman a las 00:00 de ese día.</li>
-      <li>A cada exceso se le asignó el último manifiesto de su placa expedido antes del evento. Más de 48 h después: si la ruta es de 700 km o más, se deja (viaje largo); si es corta y hay un manifiesto siguiente en menos de 12 h, se asigna ese (posicionamiento); si no, queda "sin manifiesto activo".</li>
+      <li>A cada exceso se le asignó el último manifiesto de su placa expedido antes del evento. Hasta 72 h después cuenta como en viaje. Más tarde: si la ruta es de 500 km o más, se deja (viaje largo); si es corta y hay un manifiesto siguiente en menos de 12 h, se asigna ese (posicionamiento); si el manifiesto anterior y el siguiente son del mismo conductor, se le asigna a él (entre viajes, sin ruta ni carga); si no, queda "sin manifiesto activo". Reglas desde el 18/12/2026.</li>
       <li>No se tienen en cuenta los eventos "Safety T1: Exceso velocidad rutograma &gt; 30 km/hr" ni "Zona Fatalidad &gt; 30 km/h" (desde el 17/12/2026). Exceso = velocidad registrada − límite de la geocerca. Desde el 18/12/2026 se quitan los eventos repetidos: misma placa, mismo momento (al segundo) y mismo evento cuentan una sola vez. Eventos distintos a la misma hora (por ejemplo curva abierta &gt; 35 y Curva &gt; 45) cuentan por separado. La marca "Duplicados" del GPS no se usa.</li>
       <li>Viajes y km salen de los manifiestos del periodo; los filtros de tipo de curva, curva, estado, severidad y hora no aplican a los km.</li>
     </ul>
@@ -380,7 +380,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MABR = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-const ESTADOS = ['En viaje','Viaje largo','Posicionamiento','Sin manifiesto activo'];
+const ESTADOS = ['En viaje','Viaje largo','Posicionamiento','Entre viajes','Sin manifiesto activo'];
 const fD = d3.timeFormat('%Y-%m-%d');
 const mesDe = t => MABR[t.getMonth()]+'-'+t.getFullYear();
 const mesKey = m => { const [a,y]=m.split('-'); return +y*100+MABR.indexOf(a); };
@@ -448,15 +448,16 @@ function cruzar(er, mn){
     const next = k<L.length ? L[k] : null;
     const gap = prev ? (e.t-prev.t)/36e5 : null, gapn = next ? (next.t-e.t)/36e5 : null;
     let estado, m = prev;
-    if (prev && gap<=48) estado='En viaje';
-    else if (prev && prev.kms>=700) estado='Viaje largo';
+    if (prev && gap<=72) estado='En viaje';
+    else if (prev && prev.kms>=500) estado='Viaje largo';
     else if (next && gapn<=12) { estado='Posicionamiento'; m=next; }
+    else if (prev && next && prev.conductor===next.conductor && prev.conductor!=='Sin dato') estado='Entre viajes';
     else estado='Sin manifiesto activo';
     const t=e.t;
     const [desp,zona]=asigDe(e.placa);
     return {id:i+1,desp,zona,t,fecha:fD(t),mes:mesDe(t),dia:DIAS[(t.getDay()+6)%7],hora:t.getHours(),semana:fD(d3.timeMonday.floor(t)),
-      placa:e.placa,conductor:m?m.conductor:'Sin dato',ruta:estado==='Sin manifiesto activo'?'(Sin manifiesto activo)':(m?m.ruta:'Sin dato'),
-      curva:e.curva,tipo:e.tipo,evento:e.evento,vel:e.vel,lim:e.lim,exc:e.vel-e.lim,sev:e.sev,dup:e.dup,estado,carga:m?m.carga:'Sin dato'};
+      placa:e.placa,conductor:m?m.conductor:'Sin dato',ruta:estado==='Sin manifiesto activo'?'(Sin manifiesto activo)':estado==='Entre viajes'?'(Entre viajes)':(m?m.ruta:'Sin dato'),
+      curva:e.curva,tipo:e.tipo,evento:e.evento,vel:e.vel,lim:e.lim,exc:e.vel-e.lim,sev:e.sev,dup:e.dup,estado,carga:estado==='Entre viajes'?'Sin dato':(m?m.carga:'Sin dato')};
   });
 }
 let EV=[], VJ=[], DIAS_MES=new Map(), MESES=[];
