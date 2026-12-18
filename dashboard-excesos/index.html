@@ -251,7 +251,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
   <div class="card full">
     <h2>Ranking de conductores</h2>
     <p class="note">Conductor del manifiesto activo al momento del exceso. "Por viaje" = eventos ÷ manifiestos del conductor. Clic en una fila para filtrar; clic en un encabezado para ordenar.</p>
-    <div class="row"><input type="search" id="q-cond" placeholder="Buscar conductor o placa…" style="max-width:300px"><button type="button" id="tel-btn" class="tel-btn" hidden="">🔒 Ver teléfonos</button></div>
+    <div class="row"><input type="search" id="q-cond" name="buscar-q-cond" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="Buscar conductor o placa…" style="max-width:300px"><button type="button" id="tel-btn" class="tel-btn" hidden="">🔒 Ver teléfonos</button></div>
     <div class="tw"><table id="t-cond"></table></div>
   </div>
 
@@ -264,7 +264,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
   <div class="grid">
     <div class="card">
       <h2>Top curvas</h2>
-      <div class="row"><input type="search" id="q-curva" placeholder="Buscar curva…" style="max-width:300px"></div>
+      <div class="row"><input type="search" id="q-curva" name="buscar-q-curva" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="Buscar curva…" style="max-width:300px"></div>
       <div class="tw"><table id="t-curva"></table></div>
     </div>
     <div class="card">
@@ -293,7 +293,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
 
   <div class="card full">
     <h2>Detalle de eventos</h2>
-    <div class="row"><input type="search" id="q-det" placeholder="Buscar placa, conductor, ruta o curva…" style="max-width:340px"><span class="note" id="det-n" style="margin:0"></span></div>
+    <div class="row"><input type="search" id="q-det" name="buscar-q-det" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="Buscar placa, conductor, ruta o curva…" style="max-width:340px"><span class="note" id="det-n" style="margin:0"></span></div>
     <div class="tw"><table id="t-det"></table></div>
   </div>
 
@@ -313,7 +313,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
 <dialog id="dlg-tel" style="max-width:380px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);padding:18px">
   <h2 style="margin:0 0 6px">🔒 Ver teléfonos</h2>
   <p class="note">Los celulares de los conductores están protegidos. Escriba la clave para verlos y abrir WhatsApp.</p>
-  <input type="password" id="tel-pw" autocomplete="current-password" placeholder="Clave" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)">
+  <input type="text" name="usuario" autocomplete="username" tabindex="-1" aria-hidden="true" value="telefonos" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="password" id="tel-pw" autocomplete="current-password" placeholder="Clave" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)">
   <label style="display:flex;gap:6px;align-items:center;font-size:13px;margin-top:10px"><input type="checkbox" id="tel-rec"> Recordar en este equipo</label>
   <div id="tel-msg" style="font-size:13px;margin-top:8px;color:var(--crit);min-height:18px"></div>
   <div class="btns" style="margin-top:10px;justify-content:flex-end"><button type="button" id="tel-no">Cancelar</button><button type="button" class="pri" id="tel-si">Ver teléfonos</button></div>
@@ -342,7 +342,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
   <h2 style="font-size:18px;margin:0 0 6px">Publicar en GitHub</h2>
   <p class="note">Sube esta versión del tablero al link público. La clave se guarda solo en este navegador.</p>
   <div style="display:grid;gap:10px;font-size:13px">
-    <label style="display:grid;gap:4px">Clave de acceso de GitHub (token)<input type="password" id="gh-token" autocomplete="off" placeholder="github_pat_…" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)"></label>
+    <label style="display:grid;gap:4px">Clave de acceso de GitHub (token)<input type="text" name="usuario" autocomplete="username" tabindex="-1" aria-hidden="true" value="transportes-iceberg" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="password" id="gh-token" autocomplete="new-password" placeholder="github_pat_…" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)"></label>
     <label style="display:grid;gap:4px">Repositorio<input type="text" id="gh-repo" value="transportes-iceberg/iceberg-proyecto" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)"></label>
     <label style="display:grid;gap:4px">Archivo<input type="text" id="gh-path" value="dashboard-excesos/index.html" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)"></label>
     <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gh-rec" checked=""> Recordar la clave en este computador</label>
@@ -575,7 +575,12 @@ document.querySelectorAll('#evo-tabs button').forEach(b=>b.onclick=()=>{UI.evo=b
 document.querySelectorAll('#tend-tabs button').forEach(b=>b.onclick=()=>{UI.tend=b.dataset.v;render();});
 document.querySelectorAll('#dz-tabs button').forEach(b=>b.onclick=()=>{UI.dz=b.dataset.v;render();});
 document.querySelectorAll('#km-tabs button').forEach(b=>b.onclick=()=>{UI.kmg=b.dataset.v;render();});
-[['q-cond','qc'],['q-curva','qv'],['q-det','qd']].forEach(([id,k])=>document.getElementById(id).oninput=e=>{UI[k]=e.target.value.toLowerCase();render();});
+[['q-cond','qc'],['q-curva','qv'],['q-det','qd']].forEach(([id,k])=>{const el=document.getElementById(id);
+  el.oninput=e=>{UI[k]=e.target.value.toLowerCase();render();};
+  // el navegador a veces escribe aquí un usuario guardado: se borra si la persona no lo tecleó
+  let tecleo=false; el.addEventListener('keydown',()=>{tecleo=true;}); el.addEventListener('paste',()=>{tecleo=true;});
+  const limpiar=()=>{if(!tecleo&&el.value){el.value='';UI[k]='';render();}};
+  [300,1200,3000].forEach(ms=>setTimeout(limpiar,ms)); el.addEventListener('change',()=>{if(!tecleo) limpiar();});});
 const NOM={desp:'Despachador',zona:'Zona',mes:'Mes',desde:'Desde',hasta:'Hasta',placa:'Placa',conductor:'Conductor',tipo:'Tipo',ruta:'Ruta',curva:'Curva',estado:'Cruce',sev:'Severidad',vel:'Velocidad',dia:'Día',hora:'Hora',fdia:'Fecha'};
 
 let FILT=[];
