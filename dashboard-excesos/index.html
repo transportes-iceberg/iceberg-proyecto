@@ -35,6 +35,21 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--a
 .sub{color:var(--muted);font-size:12px;margin:4px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chips:empty{display:none}
+.tablero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.tablero>.card{margin:0;position:relative}
+.tablero>.card.full{grid-column:1/-1}
+@media (max-width:980px){.tablero{grid-template-columns:minmax(0,1fr)}.tablero>.card{grid-column:1/-1}}
+.org-bar{display:none}
+body.organizar .org-bar{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin:-6px -6px 10px;padding:6px 8px;border-radius:10px;background:var(--bg);border:1px dashed var(--acc)}
+.org-bar .org-n{margin-right:auto;font-size:12px;color:var(--muted)}
+.org-bar button{padding:4px 10px;font-size:13px;min-width:34px}
+.org-bar .org-drag{cursor:grab;touch-action:none}
+body.organizar .tablero>.card{outline:2px dashed transparent;transition:outline-color .15s}
+body.organizar .tablero>.card:hover{outline-color:var(--acc)}
+.tablero>.card.org-sobre{outline:3px solid var(--acc)!important}
+.tablero>.card.org-mov{opacity:.45}
+#org-aviso{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:none;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px}
+body.organizar #org-aviso{display:flex}
 a.wa{color:#25D366;font-weight:600;text-decoration:none;white-space:nowrap}
 a.wa::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#25D366;margin-right:6px;vertical-align:middle}
 a.wa:hover{text-decoration:underline}
@@ -124,6 +139,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
   <button class="ib" id="csv" title="Descargar CSV de lo filtrado"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"></path></svg><span class="lbl">CSV</span></button>
   <button class="ib" id="btn-save" hidden=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"></path></svg><span class="lbl">Guardar tablero</span></button>
   <button class="ib" id="btn-pub" title="Publicar esta versión en el link de GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg><span class="lbl">Publicar</span></button>
+  <button class="ib" id="btn-org" hidden title="Organizar tablero (solo con la clave de publicar)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"></path></svg><span class="lbl">Organizar</span></button>
   <button class="pri ib" id="btn-upd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path></svg><span class="lbl">Actualizar datos</span></button>
   <button class="ib" id="btn-theme" title="Cambiar tema claro / oscuro" aria-label="Cambiar tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg></button>
 </header>
@@ -288,6 +304,7 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
   </details>
 </div>
 
+<div id="org-aviso"><span>Modo organizar: arrastre con ✥ o use ▲ ▼ y ⇔ para el ancho.</span><button type="button" id="org-reset">Restablecer</button><button type="button" class="pri" id="org-listo">Listo y publicar</button></div>
 <dialog id="dlg-tel" style="max-width:380px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);padding:18px">
   <h2 style="margin:0 0 6px">🔒 Ver teléfonos</h2>
   <p class="note">Los celulares de los conductores están protegidos. Escriba la clave para verlos y abrir WhatsApp.</p>
@@ -367,7 +384,7 @@ function fmtT(t,sec){const p=n=>String(n).padStart(2,'0');return p(t.getFullYear
 let ALIAS = {QJK235:'QJL235'};
 let ASIG = {};
 let INST = {};
-let TEL = {}, TELC = null, TEL_OK = false;
+let TEL = {}, TELC = null, TEL_OK = false, LAYOUT = null;
 function telNorm(v){for(const t of String(v??'').match(/\d[\d .]*\d/g)||[]){const d=t.replace(/\D/g,'');
   if(d.startsWith('57')&&d.length>=12&&d[2]==='3')return d.slice(0,12);if(d[0]==='3'&&d.length>=10)return '57'+d.slice(0,10);}return '';}
 const telFmt=t=>t?t.slice(2,5)+' '+t.slice(5,8)+' '+t.slice(8):'';
@@ -397,6 +414,7 @@ let OMITIDOS=0;
   if (RAW.asig) ASIG = RAW.asig;
   if (RAW.inst) INST = RAW.inst;
   if (RAW.telc) TELC = RAW.telc;
+  if (RAW.layout) LAYOUT = RAW.layout;
   ER = RAW.e.map(a=>({t:pt(a[0]),placa:D.placa[a[1]],curva:D.curva[a[2]],tipo:D.tipo[a[3]],evento:D.evento[a[4]],vel:a[5],lim:a[6],sev:D.sev[a[7]],dup:a[8]===1})).filter(e=>!evExcluido(e.evento));
   MN = RAW.m.map(a=>({id:a[0],t:pt(a[1]),ht:a[2]===1,placa:D.placa[a[3]],conductor:D.conductor[a[4]],ruta:D.ruta[a[5]],kms:a[6],carga:D.carga[a[7]]}));
 })();
@@ -1034,7 +1052,7 @@ function compactar(){
   const placas=new Set(ER.map(e=>e.placa)); const d0=new Date(d3.min(ER,e=>e.t)-45*864e5);
   const e=ER.map(r=>[fmtT(r.t,true),X('placa',r.placa),X('curva',r.curva),X('tipo',r.tipo),X('evento',r.evento),r.vel,r.lim,X('sev',r.sev),r.dup?1:0]);
   const m=MN.filter(r=>placas.has(r.placa)&&r.t>=d0).map(r=>[r.id,fmtT(r.t),r.ht?1:0,X('placa',r.placa),X('conductor',r.conductor),X('ruta',r.ruta),r.kms,X('carga',r.carga)]);
-  return JSON.stringify({v:2,d:D,e,m,alias:ALIAS,asig:ASIG,inst:INST,...(TELC?{telc:TELC}:{})});
+  return JSON.stringify({v:2,d:D,e,m,alias:ALIAS,asig:ASIG,inst:INST,...(TELC?{telc:TELC}:{}),...(LAYOUT?{layout:LAYOUT}:{})});
 }
 function htmlActual(){
   const tag='<script id="datos" type="application/json">';
@@ -1127,4 +1145,69 @@ document.getElementById('btn-theme').onclick=()=>tema(document.documentElement.d
 try{const t=localStorage.getItem('tema-excesos'); if(t) document.documentElement.dataset.theme=t;}catch(e){}
 
 construir(); initFiltros(); render();
+
+// ---------- organizar tarjetas (solo con la clave de publicar) ----------
+const ORG = {orig:null, cambio:false};
+function cardKey(c){if(!c.dataset.k){const h=c.querySelector('h2');c.dataset.k=(h?h.textContent:'tarjeta').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);}return c.dataset.k;}
+function armarTablero(){
+  let tb=document.getElementById('tablero');
+  if(!tb){
+    const kp=document.getElementById('kpis'); tb=document.createElement('div'); tb.id='tablero'; tb.className='tablero';
+    const sueltos=[]; let n=kp.nextElementSibling;
+    while(n){const sig=n.nextElementSibling;
+      if(n.classList.contains('card')) sueltos.push(n);
+      else if(n.classList.contains('grid')&&n.querySelector(':scope>.card')){[...n.children].forEach(c=>{if(c.classList.contains('card'))sueltos.push(c);}); n.remove();}
+      n=sig;}
+    sueltos.forEach(c=>tb.appendChild(c)); kp.after(tb);
+  }
+  const cards=[...tb.children].filter(c=>c.classList.contains('card'));
+  cards.forEach(cardKey);
+  ORG.orig={orden:cards.map(c=>c.dataset.k),full:cards.filter(c=>c.classList.contains('full')).map(c=>c.dataset.k)};
+  aplicarLayout(LAYOUT);
+}
+function aplicarLayout(L){
+  const tb=document.getElementById('tablero'); if(!tb) return; L=L||ORG.orig;
+  const porK=new Map([...tb.children].map(c=>[c.dataset.k,c]));
+  const orden=[...L.orden.filter(k=>porK.has(k)),...[...porK.keys()].filter(k=>!L.orden.includes(k))];
+  orden.forEach(k=>tb.appendChild(porK.get(k)));
+  porK.forEach((c,k)=>c.classList.toggle('full',L.full.includes(k)||(!L.orden.includes(k)&&ORG.orig.full.includes(k))));
+}
+function leerLayout(){const cs=[...document.getElementById('tablero').children];return {orden:cs.map(c=>c.dataset.k),full:cs.filter(c=>c.classList.contains('full')).map(c=>c.dataset.k)};}
+function orgCambio(){LAYOUT=leerLayout();ORG.cambio=true;orgNumerar();render();}
+function orgNumerar(){[...document.getElementById('tablero').children].forEach((c,i)=>{const n=c.querySelector(':scope>.org-bar .org-n');if(n)n.textContent=`#${i+1} · ${c.classList.contains('full')?'todo el ancho':'media pantalla'}`;});}
+function orgActivar(on){
+  document.body.classList.toggle('organizar',on);
+  const tb=document.getElementById('tablero');
+  [...tb.children].forEach(c=>{
+    let bar=c.querySelector(':scope>.org-bar');
+    if(!on){ if(bar) bar.remove(); return; }
+    if(!bar){
+      bar=document.createElement('div'); bar.className='org-bar';
+      bar.innerHTML='<span class="org-n"></span><button type="button" class="org-drag" title="Arrastrar">✥</button><button type="button" data-a="up" title="Subir">▲</button><button type="button" data-a="down" title="Bajar">▼</button><button type="button" data-a="w" title="Media pantalla / todo el ancho">⇔</button>';
+      c.prepend(bar);
+      bar.onclick=e=>{const a=e.target.dataset.a; if(!a) return;
+        if(a==='up'&&c.previousElementSibling) c.previousElementSibling.before(c);
+        else if(a==='down'&&c.nextElementSibling) c.nextElementSibling.after(c);
+        else if(a==='w') c.classList.toggle('full');
+        orgCambio(); c.scrollIntoView({block:'nearest',behavior:'smooth'});};
+      const h=bar.querySelector('.org-drag');
+      h.onpointerdown=e=>{e.preventDefault(); ORG.mov=c; c.classList.add('org-mov'); try{h.setPointerCapture(e.pointerId);}catch(_){} };
+      h.onpointermove=e=>{if(ORG.mov!==c) return; const el=document.elementFromPoint(e.clientX,e.clientY), d=el&&el.closest('#tablero>.card');
+        tb.querySelectorAll('.org-sobre').forEach(x=>x!==d&&x.classList.remove('org-sobre')); if(d&&d!==c) d.classList.add('org-sobre');
+        if(e.clientY<60) window.scrollBy(0,-18); else if(e.clientY>innerHeight-60) window.scrollBy(0,18);};
+      h.onpointerup=h.onpointercancel=e=>{if(ORG.mov!==c) return; ORG.mov=null; c.classList.remove('org-mov');
+        const el=document.elementFromPoint(e.clientX,e.clientY), d=el&&el.closest('#tablero>.card'); tb.querySelectorAll('.org-sobre').forEach(x=>x.classList.remove('org-sobre'));
+        if(!d||d===c) return; const r=d.getBoundingClientRect(), antes=d.classList.contains('full')?(e.clientY<r.top+r.height/2):(e.clientX<r.left+r.width/2);
+        if(antes) d.before(c); else d.after(c); orgCambio();};
+    }
+  });
+  if(on) orgNumerar();
+}
+function orgPuede(){try{return !!(ghCfg().token);}catch(e){return false;}}
+$('btn-org').hidden=!orgPuede();
+$('btn-org').onclick=()=>{ if(!orgPuede()){ $('btn-org').hidden=true; return; } ORG.cambio=false; orgActivar(!document.body.classList.contains('organizar')); };
+$('org-reset').onclick=()=>{ LAYOUT=null; aplicarLayout(null); ORG.cambio=true; orgNumerar(); render(); };
+$('org-listo').onclick=()=>{ orgActivar(false); if(ORG.cambio&&orgPuede()){ ORG.cambio=false; $('btn-pub').onclick(); publicar(); } };
+armarTablero(); render();
+
 </script></body></html>
