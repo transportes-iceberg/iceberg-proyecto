@@ -35,6 +35,7 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--a
 .sub{color:var(--muted);font-size:12px;margin:4px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chips:empty{display:none}
+.tj-btn{padding:3px 10px;font-size:12px;font-weight:700;border-radius:8px;white-space:nowrap}
 .fuentebar .tabs button{font-weight:700}
 .lead-ctx{margin:6px 0 2px;font-size:14px;font-weight:700;color:#FFD166;letter-spacing:.2px}
 .lead-ctx span{font-weight:500;color:inherit;opacity:.85}
@@ -310,6 +311,25 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
 </div>
 
 <div id="org-aviso"><span>Modo organizar: arrastre con ✥ o use ▲ ▼ y ⇔ para el ancho.</span><button type="button" id="org-reset">Restablecer</button><button type="button" class="pri" id="org-listo">Listo y publicar</button></div>
+<dialog id="dlg-tarjeta" style="max-width:min(96vw,1000px);border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--fg);padding:16px">
+  <h2 style="margin:0 0 4px">Tarjeta del conductor</h2>
+  <p class="note" style="margin:0 0 10px">Se arma con las fechas filtradas en el tablero. Puede editar el mensaje antes de enviarlo.</p>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+    <div id="tj-prev" style="flex:none;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)"></div>
+    <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px">
+      <label style="font-size:13px;font-weight:700">Mensaje para WhatsApp</label>
+      <textarea id="tj-msg" rows="12" style="font:inherit;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical"></textarea>
+      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="pri" id="tj-desc">Descargar imagen</button>
+        <button type="button" class="pri" id="tj-share" hidden>Compartir</button>
+        <button type="button" id="tj-wa" hidden>Abrir WhatsApp con el mensaje</button>
+        <button type="button" id="tj-copiar">Copiar mensaje</button>
+        <button type="button" id="tj-cerrar">Cerrar</button>
+      </div>
+      <div id="tj-estado" class="note" style="min-height:18px"></div>
+    </div>
+  </div>
+</dialog>
 <dialog id="dlg-tel" style="max-width:380px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);padding:18px">
   <h2 style="margin:0 0 6px">🔒 Ver teléfonos</h2>
   <p class="note">Los celulares de los conductores están protegidos. Escriba la clave para verlos y abrir WhatsApp.</p>
@@ -528,11 +548,158 @@ function hbar(el,rows,o){
   g.append('text').attr('class','vl').attr('x',d=>ml+x(o.value(d)||0)+4).attr('y',bh/2).attr('dy','.35em').text(d=>o.value(d)==null?'s/d':o.fmt(o.value(d)));
   g.on('mousemove',(ev,d)=>tp.show(ev,o.tip(d))).on('mouseleave',()=>tp.hide()).on('click',(ev,d)=>o.click&&o.click(d));
 }
+
+// ---------- tarjeta y mensaje por conductor (HSEQ) ----------
+const TJ_CSS = `.tj{width:1080px;height:1350px;background:linear-gradient(170deg,#E9EEFF 0%,#D6DFFA 100%);display:flex;flex-direction:column;overflow:hidden;font-family:'Segoe UI',Roboto,'Noto Sans','DejaVu Sans',Arial,sans-serif;color:#1A1440;box-sizing:border-box}
+.tj *{box-sizing:border-box}
+.tj-top{background:linear-gradient(135deg,#24106E 0%,#2F4FD0 110%);color:#fff;padding:36px 64px 50px;position:relative;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+.tj-marca{font-size:22px;letter-spacing:3px;font-weight:700;opacity:.9}
+.tj-h1{font-size:56px;margin:14px 0 12px;line-height:1.02;font-weight:800;text-shadow:0 3px 0 #1A0C55,0 6px 14px rgba(0,0,0,.35)}
+.tj-per{display:inline-block;font-size:25px;color:#1A1440;font-weight:800;background:linear-gradient(180deg,#FFE27A,#FFC20E);padding:8px 18px;border-radius:14px;box-shadow:0 4px 0 #C98F00,0 8px 16px rgba(0,0,0,.25)}
+.tj-mt{position:absolute;right:56px;top:34px}
+.tj-body{padding:6px 56px 30px;flex:1;display:flex;flex-direction:column;gap:18px}
+.tj-p3{background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FF 100%);border-radius:26px;box-shadow:0 2px 0 #fff inset,0 -3px 0 #DCE3F8 inset,0 6px 0 #C9D3F2,0 16px 30px rgba(36,16,110,.16)}
+.tj-hola{font-size:40px;font-weight:900}.tj-hola span{font-size:24px;font-weight:700;color:#fff;background:#24106E;padding:6px 14px;border-radius:12px;margin-left:12px;vertical-align:middle;box-shadow:0 4px 0 #0E0738}
+.tj-big{display:flex;gap:24px;align-items:stretch}
+.tj-num{flex:1;padding:22px 30px}
+.tj-n{font-size:104px;font-weight:900;line-height:1;color:#3A5BE0;text-shadow:1px 1px 0 #2C49C4,2px 2px 0 #2C49C4,3px 3px 0 #2440B0,4px 4px 0 #2440B0,5px 5px 0 #1E3596,6px 6px 0 #1E3596,8px 12px 16px rgba(36,16,110,.35)}
+.tj-t{font-size:28px;font-weight:800;margin-top:10px}.tj-s{font-size:22px;color:#5A6275;margin-top:8px;line-height:1.35}
+.tj-dias{flex:1.05;padding:16px 18px 6px}.tj-dias .tj-dt{font-size:22px;font-weight:800;color:#5A6275;margin-left:8px}
+.tj-h3{font-size:26px;margin:4px 0 10px 4px;font-weight:800}
+.tj-it{display:flex;justify-content:space-between;align-items:center;font-size:24px;padding:10px 18px 10px 22px;margin-bottom:9px}
+.tj-it b{background:linear-gradient(180deg,#3A2A9A,#24106E);color:#fff;border-radius:16px;padding:4px 16px;font-size:23px;box-shadow:0 3px 0 #0E0738}
+.tj-maxw{display:flex;gap:18px;align-items:center;padding:12px 24px}
+.tj-v{font-size:64px;font-weight:900;color:#E5533D;line-height:1;text-shadow:2px 2px 0 #B83A28,4px 4px 0 #9E2F20,6px 10px 14px rgba(0,0,0,.25)}
+.tj-u{font-size:26px;text-shadow:none;color:#B83A28;font-weight:800}
+.tj-tx{font-size:23px;line-height:1.35}
+.tj-tip{display:flex;gap:18px;align-items:center;padding:16px 24px;font-size:23px;line-height:1.38;background:linear-gradient(180deg,#EFFBF4,#DDF3E6)}
+.tj-ic{flex:none;width:60px;height:60px;border-radius:18px;background:linear-gradient(180deg,#3DBE7A,#1E8F53);color:#fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #146B3D}
+.tj-tip b{color:#14804A}
+.tj-pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 26px}
+.tj-firma{font-size:22px;line-height:1.35}.tj-firma b{font-size:27px}
+.tj-lema{font-size:25px;font-weight:900;color:#fff;text-align:center;background:linear-gradient(135deg,#24106E,#2F4FD0);padding:12px 20px;border-radius:18px;box-shadow:0 5px 0 #120A4A,0 10px 18px rgba(36,16,110,.3)}
+.tj-chips{display:flex;gap:10px;flex-wrap:nowrap}
+.tj-chip{font-size:20px;padding:9px 12px;border-radius:14px;font-weight:800;white-space:nowrap;background:linear-gradient(180deg,#fff,#EEF1FB);box-shadow:0 4px 0 #C9D3F2,0 8px 12px rgba(36,16,110,.12)}
+.tj-chip.on{background:linear-gradient(180deg,#FFE27A,#FFC20E);box-shadow:0 4px 0 #C98F00,0 8px 12px rgba(0,0,0,.15)}
+.tj-chip.crit{background:linear-gradient(180deg,#FF7A63,#E5533D);color:#fff;box-shadow:0 4px 0 #A8321F}`;
+const MESN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const okFecha = r => mesOk(r.mes) && diaOk(r.t) && (!F.desde||r.fecha>=F.desde) && (!F.hasta||r.fecha<=F.hasta);
+function nomPila(c){const t=String(c||'').trim().split(/\s+/);const n=t.length>=3?t[2]:t[t.length-1]||'';return n.charAt(0)+n.slice(1).toLowerCase();}
+function cortoTJ(s,n=46){s=String(s||'').replace(/ TEV$/,'');const m=s.match(/\(\s*Sector\s+(.*?)\)/i);
+  if(m){const t=s.match(/^(Curva(?: y contracurva| abierta| cerrada| "?S"?)?)/i);s=(t?t[1]:'Curva')+' · '+m[1].trim();}
+  return s.length<=n?s:s.slice(0,n-1)+'…';}
+function rangoTxt(a,b){const d=x=>x.getDate(), m=x=>MESN[x.getMonth()];
+  if(+a===+b) return `${d(a)} de ${m(a)}`;
+  if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()) return `${d(a)} al ${d(b)} de ${m(b)}`;
+  return `${d(a)} de ${m(a)} al ${d(b)} de ${m(b)}`;}
+function datosTJ(c){
+  const base=EV.filter(okFecha); if(!base.length) return null;
+  const a=d3.timeDay.floor(d3.min(base,r=>r.t)), b=d3.timeDay.floor(d3.max(base,r=>r.t));
+  const E=base.filter(r=>r.conductor===c).sort((x,y)=>x.t-y.t); if(!E.length) return null;
+  const L=d3.timeDay.count(a,b)+1, pa=d3.timeDay.offset(a,-L);
+  const prev=EV.filter(r=>r.conductor===c&&r.t>=pa&&r.t<a).length, hayPrev=d3.min(EV,r=>r.t)<=pa;
+  let buckets;
+  if(L<=10){buckets=d3.timeDays(a,d3.timeDay.offset(b,1)).map(d=>({l:d.getDate()+' '+MABR[d.getMonth()].toLowerCase(),n:E.filter(r=>+d3.timeDay.floor(r.t)===+d).length}));}
+  else if(L<=70){const ws=d3.timeMondays(d3.timeMonday.floor(a),d3.timeDay.offset(b,1));buckets=ws.map(w=>({l:w.getDate()+' '+MABR[w.getMonth()].toLowerCase(),n:E.filter(r=>+d3.timeMonday.floor(r.t)===+w).length}));}
+  else {const ms=d3.timeMonths(d3.timeMonth.floor(a),d3.timeDay.offset(b,1));buckets=ms.map(m=>({l:MABR[m.getMonth()],n:E.filter(r=>+d3.timeMonth.floor(r.t)===+m).length}));}
+  buckets=buckets.slice(-8);
+  const mx=E.reduce((m,r)=>(r.vel-r.lim)>(m.vel-m.lim)?r:m,E[0]);
+  const top=k=>d3.rollups(E,g=>g.length,r=>r[k]).sort((x,y)=>y[1]-x[1]);
+  return {c,E,n:E.length,prev,hayPrev,L,per:rangoTxt(a,b),buckets,placas:[...new Set(E.map(r=>r.placa))],
+    curvas:top('curva').slice(0,3),rutas:top('ruta').filter(([r])=>!r.startsWith('(')).slice(0,3),
+    vels:d3.rollup(E,g=>g.length,r=>velB(r.vel)),max:mx,exc:d3.mean(E,r=>r.exc),geo:FUENTE==='geotab',
+    agrup:L<=10?'Día a día':L<=70?'Semana a semana':'Mes a mes'};
+}
+function barras3dTJ(bk){
+  const W=420,H=200,base=168,bw=Math.min(64,Math.floor((W-60)/bk.length)-14),dx=Math.round(bw*.34),dy=Math.round(bw*.22),mx=d3.max(bk,b=>b.n)||1;
+  const gap=(W-bk.length*bw-dx)/(bk.length+1);
+  let o=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="tjfr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#F5A800"/></linearGradient><linearGradient id="tjsd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E09A00"/><stop offset="1" stop-color="#B87900"/></linearGradient></defs>`;
+  o+=`<path d="M8 ${base} L${W-dx-8} ${base} L${W-8} ${base-dy} L${8+dx} ${base-dy} Z" fill="#D9E1FA"/>`;
+  bk.forEach((b,i)=>{const x=gap+i*(bw+gap),h=8+100*b.n/mx,y=base-h;
+    o+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="url(#tjfr)"/><path d="M${x+bw} ${y} L${x+bw+dx} ${y-dy} L${x+bw+dx} ${base-dy} L${x+bw} ${base} Z" fill="url(#tjsd)"/><path d="M${x} ${y} L${x+dx} ${y-dy} L${x+bw+dx} ${y-dy} L${x+bw} ${y} Z" fill="#FFE68A"/>`;
+    o+=`<text x="${x+bw/2+dx/2}" y="${y-dy-10}" text-anchor="middle" font-size="${bk.length>5?22:28}" font-weight="900" fill="#1A1440" font-family="Segoe UI,Roboto,Arial,sans-serif">${b.n}</text>`;
+    o+=`<text x="${x+bw/2}" y="${base+28}" text-anchor="middle" font-size="${bk.length>5?16:20}" fill="#5A6275" font-family="Segoe UI,Roboto,Arial,sans-serif">${b.l}</text>`;});
+  return o+'</svg>';
+}
+function velocimetroTJ(vel,lim,vmax=90){
+  const cx=100,cy=100,r=80, ang=v=>Math.PI*(1-Math.min(v,vmax)/vmax), pt=(v,rr)=>[cx+rr*Math.cos(ang(v)),cy-rr*Math.sin(ang(v))];
+  const arco=(a,b,col)=>{const [x1,y1]=pt(a,r),[x2,y2]=pt(b,r);return `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="20" fill="none" stroke-linecap="round"/>`;};
+  const [nx,ny]=pt(vel,r-26); let tk=''; for(let t=0;t<=vmax;t+=15){const [a1,b1]=pt(t,r-22),[a2,b2]=pt(t,r-12);tk+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#9AA3BF" stroke-width="3"/>`;}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="142" viewBox="0 0 200 142">${arco(0,lim,'#3DBE7A')}${arco(lim,vmax,'#E5533D')}${tk}<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#1A1440" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="14" fill="#2F4FD0"/><text x="${cx}" y="138" text-anchor="middle" font-size="18" fill="#5A6275" font-family="Segoe UI,Roboto,Arial,sans-serif">límite ${lim}</text></svg>`;
+}
+const TJ_MONTE='<svg xmlns="http://www.w3.org/2000/svg" width="120" height="92" viewBox="0 0 120 92"><path d="M6 88 L48 14 L48 88 Z" fill="#A9CBFF"/><path d="M48 14 L90 88 L48 88 Z" fill="#3E72DA"/><path d="M48 14 L58 32 L48 38 L38 32 Z" fill="#fff"/><path d="M72 40 L114 88 L84 88 Z" fill="#2A4FB8"/><path d="M72 40 L84 88 L60 88 Z" fill="#6FA0F5"/></svg>';
+const escTJ=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function tarjetaHTML(d){
+  const n=d.n, comp=!d.hayPrev?'':d.prev!==n?`En los ${d.L} ${d.L===1?'día anterior':'días anteriores'} tuviste ${fI(d.prev)}.`:`Igual que en los ${d.L} días anteriores.`;
+  const mx=d.max, prom=f1(d.exc);
+  let medio='',donde,maxtx,tip,sub,que,s,lim;
+  if(d.geo){
+    const chips=VELB.map(b=>{const c=d.vels.get(b)||0;return `<span class="tj-chip${b==='> 71'&&c?' crit':c?' on':''}">${b} km/h · ${c}</span>`;}).join('');
+    medio=`<div><div class="tj-h3">A qué velocidad</div><div class="tj-chips">${chips}</div></div>`;
+    donde=`<div><div class="tj-h3">En qué rutas</div>${d.rutas.slice(0,2).map(([r,c])=>`<div class="tj-it tj-p3"><span>${escTJ(cortoTJ(r))}</span><b>${c}</b></div>`).join('')||'<div class="tj-it tj-p3"><span>Sin ruta de manifiesto</span><b>—</b></div>'}</div>`;
+    maxtx=`Tu registro más alto, en recta<br><b>${escTJ(cortoTJ(mx.ruta,40))}</b> · ${d3.timeFormat('%d/%m %H:%M')(mx.t)}`;
+    tip='<b>Dato para el camino:</b> el limitador está en 66 km/h; si pasas de ahí, casi siempre es en bajada. Apóyate en el freno de motor y el retardador.';
+    sub=`Rectas · GPS Geotab · ${d.per}`; que=`${n===1?'registro':'registros'} por encima de 66 km/h`; s=`Promedio: ${prom} km/h por encima de 66. ${comp}`; lim=66;
+  } else {
+    donde=`<div><div class="tj-h3">Dónde más se repitió</div>${d.curvas.map(([c,v])=>`<div class="tj-it tj-p3"><span>${escTJ(cortoTJ(c))}</span><b>${v}</b></div>`).join('')}</div>`;
+    maxtx=`Tu velocidad más alta; el límite era <b>${mx.lim} km/h</b><br><b>${escTJ(cortoTJ(mx.curva,40))}</b> · ${d3.timeFormat('%d/%m %H:%M')(mx.t)}`;
+    tip='<b>Dato para el camino:</b> suelta el acelerador antes de la curva y deja que el freno de motor haga el trabajo. Entra despacio y sal con fuerza.';
+    sub=`Curvas · GPS Frotcom · ${d.per}`; que=`${n===1?'exceso':'excesos'} de velocidad en curva`; s=`Promedio: ${prom} km/h sobre el límite. ${comp}`; lim=mx.lim;
+  }
+  return `<div class="tj"><div class="tj-top"><div class="tj-marca">TRANSPORTES ICEBERG · HSEQ</div><div class="tj-h1">Tu resumen en carretera</div><div class="tj-per">${escTJ(sub)}</div><div class="tj-mt">${TJ_MONTE}</div></div>
+<div class="tj-body"><div class="tj-hola">¡Hola, ${escTJ(nomPila(d.c))}!<span>${escTJ(d.placas.slice(0,3).join(', '))}</span></div>
+<div class="tj-big"><div class="tj-num tj-p3"><div class="tj-n">${fI(n)}</div><div class="tj-t">${que}</div><div class="tj-s">${s}</div></div>
+<div class="tj-dias tj-p3"><div class="tj-dt">${d.agrup}</div>${barras3dTJ(d.buckets)}</div></div>
+${medio}${donde}
+<div class="tj-maxw tj-p3">${velocimetroTJ(mx.vel,lim)}<div><div class="tj-v">${mx.vel}<span class="tj-u"> km/h</span></div><div class="tj-tx">${maxtx}</div></div></div>
+<div class="tj-tip tj-p3"><div class="tj-ic">!</div><div>${tip}</div></div>
+<div class="tj-pie tj-p3"><div class="tj-firma">Un abrazo,<br><b>Alejandro Morales</b><br>HSEQ · Transportes Iceberg</div><div class="tj-lema">Llegar bien es<br>el mejor viaje</div></div></div></div>`;
+}
+function mensajeTJ(d){
+  const placa=d.placas.join(', '), mx=d.max;
+  let cuerpo;
+  if(d.geo){
+    const v=VELB.map(b=>[b,d.vels.get(b)||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+    const mas=v[0]?`, la mayoría a ${v[0][0]} km/h`:'';
+    const crit=d.vels.get('> 71')||0;
+    const ruta=d.rutas[0]?` Sobre todo en ${cortoTJ(d.rutas[0][0])}.`:'';
+    cuerpo=`vimos ${d.n} ${d.n===1?'registro':'registros'} por encima de 66 km/h en recta con la ${placa}${mas}.${ruta} Tu registro más alto fue ${mx.vel} km/h${crit?` (${crit} por encima de 71)`:''}.`;
+  } else {
+    const cs=d.curvas.slice(0,2).map(([c,n])=>`${cortoTJ(c)} (${n})`).join(' y ');
+    cuerpo=`vimos ${d.n} ${d.n===1?'exceso':'excesos'} de velocidad en curva con la ${placa}. Donde más se repitió fue en ${cs}. Tu velocidad más alta fue ${mx.vel} km/h, donde el límite era ${mx.lim}.`;
+  }
+  return `¡Hola, ${nomPila(d.c)}! ¿Cómo vas en carretera? Te escribe Alejandro Morales, de HSEQ de Transportes Iceberg.\n\nRevisando el GPS del ${d.per}, ${cuerpo}\n\nSabemos que el tiempo apremia, pero en esos tramos bajar unos km/h hace toda la diferencia: tú llegas, la carga llega y todos volvemos a casa. Cualquier cosa que notes en la vía, cuéntanos. ¡Gracias y buen viaje!`;
+}
+async function tarjetaPNG(d){
+  const W=1080,H=1350;
+  const tmp=document.createElement('div'); tmp.innerHTML=`<style>${TJ_CSS}</style>${tarjetaHTML(d)}`;
+  const xh=new XMLSerializer().serializeToString(tmp);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}">${xh}</foreignObject></svg>`;
+  const img=new Image(); img.decoding='sync';
+  await new Promise((ok,mal)=>{img.onload=ok;img.onerror=()=>mal(new Error('No se pudo dibujar la tarjeta'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const cx=cv.getContext('2d'); cx.drawImage(img,0,0);
+  return await new Promise((ok,mal)=>{try{cv.toBlob(b=>b?ok(b):mal(new Error('El navegador no permitió crear la imagen')),'image/png');}catch(e){mal(e);}});
+}
+let TJ_ACT=null;
+function abrirTarjeta(c){
+  const d=datosTJ(c); if(!d){alert('No hay eventos de este conductor en el periodo filtrado.');return;}
+  TJ_ACT=d;
+  const host=$('tj-prev'); host.replaceChildren(); const sh=host.shadowRoot||host.attachShadow({mode:'open'});
+  sh.innerHTML=`<style>${TJ_CSS}:host{display:block}.esc{transform:scale(var(--k));transform-origin:0 0}</style><div class="esc">${tarjetaHTML(d)}</div>`;
+  const k=Math.min(1,(Math.min(window.innerWidth-60,460))/1080); host.style.setProperty('--k',k); host.style.width=(1080*k)+'px'; host.style.height=(1350*k)+'px';
+  $('tj-msg').value=mensajeTJ(d); $('tj-estado').textContent='';
+  const t=telDe(c); $('tj-wa').hidden=!t; $('tj-wa').dataset.tel=t||'';
+  $('tj-share').hidden=!(navigator.canShare&&navigator.share);
+  $('dlg-tarjeta').showModal();
+}
+function nombreArchivoTJ(d){return `Tarjeta ${d.c.replace(/\s+/g,' ').trim()} ${d.per}`.replace(/[^\p{L}\p{N} ._-]/gu,'')+'.png';}
+
 function celdaTel(r,td){
   if(!TEL_OK){const b=document.createElement('button');b.type='button';b.className='tel-lock';b.textContent='🔒';b.title='Ver teléfonos (requiere clave)';
     b.onclick=e=>{e.stopPropagation();abrirTel();};td.appendChild(b);return;}
   const t=telDe(r.conductor); if(!t){td.textContent='—';return;}
-  const a=document.createElement('a');a.href='https://wa.me/'+t;a.target='_blank';a.rel='noopener';a.className='wa';a.textContent=telFmt(t);a.title='Abrir WhatsApp';
+  const a=document.createElement('a');a.href='https://wa.me/'+t;a.target='_blank';a.rel='noopener';a.className='wa';a.textContent=telFmt(t);a.title='Abrir WhatsApp con el mensaje del periodo filtrado';
+  a.addEventListener('click',()=>{const d=datosTJ(r.conductor); if(d) a.href='https://wa.me/'+t+'?text='+encodeURIComponent(mensajeTJ(d));});
   a.onclick=e=>e.stopPropagation();td.appendChild(a);}
 function telBoton(){const b=$('tel-btn');if(!b)return;b.hidden=!hayTel();b.textContent=TEL_OK?'🔓 Ocultar teléfonos':'🔒 Ver teléfonos';}
 function abrirTel(){$('tel-pw').value='';$('tel-msg').textContent='';$('dlg-tel').showModal();setTimeout(()=>$('tel-pw').focus(),50);}
@@ -731,7 +898,7 @@ function render(){
      tip:d=>[d.tipo,`${fI(d.eventos)} eventos`,`Exceso prom.: ${f1(d.ex)} km/h`],click:d=>toggle('tipo',d.tipo)});
   // conductores tabla
   const qc=UI.qc;
-  table('t-cond',[{h:'#',f:(r,i)=>i+1},{h:'Conductor',k:'conductor'},...(hayTel()?[{h:'WhatsApp',cell:celdaTel}]:[]),{h:'Placas',k:'placas'},{h:'Eventos',k:'eventos',n:1,f:r=>fI(r.eventos)},{h:'Viajes',k:'viajes',n:1,f:r=>fI(r.viajes)},
+  table('t-cond',[{h:'#',f:(r,i)=>i+1},{h:'Conductor',k:'conductor'},...(hayTel()?[{h:'WhatsApp',cell:celdaTel}]:[]),{h:'Tarjeta',cell:(r,td)=>{if(r.conductor==='Sin dato'){td.textContent='—';return;}const b=document.createElement('button');b.type='button';b.className='tj-btn';b.textContent='Tarjeta';b.title='Ver la tarjeta de este conductor';b.onclick=e=>{e.stopPropagation();abrirTarjeta(r.conductor);};td.appendChild(b);}},{h:'Placas',k:'placas'},{h:'Eventos',k:'eventos',n:1,f:r=>fI(r.eventos)},{h:'Viajes',k:'viajes',n:1,f:r=>fI(r.viajes)},
     {h:'Por viaje',k:'por_viaje',n:1,f:r=>r.por_viaje==null?'s/d':f2(r.por_viaje)},{h:'Exceso prom.',k:'exceso_prom',n:1,f:r=>f1(r.exceso_prom)},
     {h:'Severos',k:'severos',n:1,f:r=>fI(r.severos)},{h:'Escalón',k:'escalon',esc:1}],
     conds.filter(r=>!qc||r.conductor.toLowerCase().includes(qc)||r.placas.toLowerCase().includes(qc)),
@@ -1162,6 +1329,18 @@ $('dlg-proc').onclick=()=>procesar();
 $('dlg-apply').onclick=aplicar;
 $('tel-btn').onclick=()=>{ if(TEL_OK){ TEL={}; TEL_OK=false; try{localStorage.removeItem(TELK);}catch(e){} render(); } else abrirTel(); };
 $('tel-no').onclick=()=>$('dlg-tel').close();
+$('tj-cerrar').onclick=()=>$('dlg-tarjeta').close();
+$('tj-desc').onclick=async()=>{const d=TJ_ACT;if(!d)return;$('tj-estado').textContent='Creando imagen…';
+  try{const b=await tarjetaPNG(d);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombreArchivoTJ(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('tj-estado').textContent='✓ Imagen descargada.';}
+  catch(e){$('tj-estado').textContent='No se pudo crear la imagen en este navegador. Tome un pantallazo de la vista previa. ('+e.message+')';}};
+$('tj-share').onclick=async()=>{const d=TJ_ACT;if(!d)return;$('tj-estado').textContent='Preparando…';
+  try{const b=await tarjetaPNG(d);const f=new File([b],nombreArchivoTJ(d),{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:$('tj-msg').value});$('tj-estado').textContent='';}
+    else{$('tj-estado').textContent='Este equipo no permite compartir imágenes: use Descargar.';}}
+  catch(e){if(e.name!=='AbortError')$('tj-estado').textContent='No se pudo compartir: '+e.message;else $('tj-estado').textContent='';}};
+$('tj-copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('tj-msg').value);$('tj-estado').textContent='✓ Mensaje copiado.';}catch(e){$('tj-msg').select();$('tj-estado').textContent='Seleccione el texto y cópielo (Ctrl + C).';}};
+$('tj-wa').onclick=()=>{const t=$('tj-wa').dataset.tel;if(t)window.open('https://wa.me/'+t+'?text='+encodeURIComponent($('tj-msg').value),'_blank','noopener');};
+
 $('tel-pw').onkeydown=e=>{ if(e.key==='Enter') $('tel-si').click(); };
 $('tel-si').onclick=async()=>{ const b=$('tel-si'); b.disabled=true; $('tel-msg').textContent='Verificando…';
   const ok=await desbloquear($('tel-pw').value,$('tel-rec').checked); b.disabled=false;
