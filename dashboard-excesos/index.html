@@ -412,6 +412,7 @@ let ER = [], MN = [];
 // Geotab (rectas): solo > 66 km/h; leve 67–71, crítico > 71
 let GR = [], GPL = new Set(), FUENTE = 'frotcom';
 const GLIM = 66, GCRIT = 71;
+const velB = v => v>GCRIT ? '> 71' : String(v);
 const gKey = g => g.placa+'|'+fmtT(g.t,true)+'|'+g.regla;
 function geoEv(g){return {t:g.t,placa:g.placa,curva:'Recta',tipo:'Recta',evento:'Recta > 66 km/h',vel:g.vel,lim:GLIM,sev:g.vel>GCRIT?'CRITICO':'LEVE',dup:false};}
 // Eventos que no se tienen en cuenta (se omiten al cargar y al actualizar)
@@ -478,13 +479,13 @@ const fI=L.format(',d'), f1=L.format(',.1f'), f2=L.format(',.2f');
 const ESCC = {A:'var(--crit)',B:'var(--warn)',C:'var(--mutedbar)'};
 const esc = p => p<0.5?'A':p<0.8?'B':'C';
 
-const F0 = {mes:'',desde:'',hasta:'',placa:'',conductor:'',desp:'',zona:'',tipo:'',ruta:'',curva:'',estado:'',sev:'',dia:'',hora:'',fdia:''};
+const F0 = {mes:'',desde:'',hasta:'',placa:'',conductor:'',desp:'',zona:'',tipo:'',ruta:'',curva:'',estado:'',sev:'',dia:'',hora:'',fdia:'',vel:''};
 let F = {...F0};
 const UI = {kmg:'zona', sortKm:['por_km',-1], dz:'eventos', pareto:'eventos', orden:'eventos', tend:'semana', evo:'total', sortSin:['dias',-1], sortCond:['eventos',-1], sortCurva:['eventos',-1], sortDet:['t',-1], qc:'', qv:'', qd:''};
 
 function pasa(r){return mesOk(r.mes)&&diaOk(r.t)&&(!F.desde||r.fecha>=F.desde)&&(!F.hasta||r.fecha<=F.hasta)&&(!F.placa||r.placa===F.placa)&&
   (!F.conductor||r.conductor===F.conductor)&&(!F.desp||r.desp===F.desp)&&(!F.zona||r.zona===F.zona)&&(!F.tipo||r.tipo===F.tipo)&&(!F.ruta||r.ruta===F.ruta)&&(!F.curva||r.curva===F.curva)&&
-  (!F.estado||r.estado===F.estado)&&(!F.sev||r.sev===F.sev)&&(!F.dia||r.dia===F.dia)&&(F.hora===''||r.hora===+F.hora);}
+  (!F.estado||r.estado===F.estado)&&(!F.sev||r.sev===F.sev)&&(!F.vel||velB(r.vel)===F.vel)&&(!F.dia||r.dia===F.dia)&&(F.hora===''||r.hora===+F.hora);}
 function pasaV(v){return mesOk(v.mes)&&diaOk(v.t)&&(!F.desde||v.fecha>=F.desde)&&(!F.hasta||v.fecha<=F.hasta)&&(!F.placa||v.placa===F.placa)&&
   (!F.conductor||v.conductor===F.conductor)&&(!F.desp||v.desp===F.desp)&&(!F.zona||v.zona===F.zona)&&(!F.ruta||v.ruta===F.ruta);}
 function set(p){Object.assign(F,p);render();}
@@ -575,7 +576,7 @@ document.querySelectorAll('#tend-tabs button').forEach(b=>b.onclick=()=>{UI.tend
 document.querySelectorAll('#dz-tabs button').forEach(b=>b.onclick=()=>{UI.dz=b.dataset.v;render();});
 document.querySelectorAll('#km-tabs button').forEach(b=>b.onclick=()=>{UI.kmg=b.dataset.v;render();});
 [['q-cond','qc'],['q-curva','qv'],['q-det','qd']].forEach(([id,k])=>document.getElementById(id).oninput=e=>{UI[k]=e.target.value.toLowerCase();render();});
-const NOM={desp:'Despachador',zona:'Zona',mes:'Mes',desde:'Desde',hasta:'Hasta',placa:'Placa',conductor:'Conductor',tipo:'Tipo',ruta:'Ruta',curva:'Curva',estado:'Cruce',sev:'Severidad',dia:'Día',hora:'Hora',fdia:'Fecha'};
+const NOM={desp:'Despachador',zona:'Zona',mes:'Mes',desde:'Desde',hasta:'Hasta',placa:'Placa',conductor:'Conductor',tipo:'Tipo',ruta:'Ruta',curva:'Curva',estado:'Cruce',sev:'Severidad',vel:'Velocidad',dia:'Día',hora:'Hora',fdia:'Fecha'};
 
 let FILT=[];
 document.getElementById('csv').onclick=()=>{
@@ -621,7 +622,7 @@ function modoFuente(){
   const sn=document.getElementById('sin-n'); if(sn){const h2=sn.closest('h2'); [h2,h2.nextElementSibling,h2.nextElementSibling&&h2.nextElementSibling.nextElementSibling].forEach(x=>{if(x) x.style.display=geo?'none':'';});}
 }
 document.querySelectorAll('#fuente-tabs button').forEach(b=>b.onclick=()=>{ if(FUENTE===b.dataset.v) return; FUENTE=b.dataset.v;
-  F={...F,curva:'',tipo:'',sev:'',estado:''}; construir(); initFiltros();
+  F={...F,curva:'',tipo:'',sev:'',estado:'',vel:''}; construir(); initFiltros();
   F.mes=F.mes?mesesSel().filter(m=>MESES.includes(m)).join(','):''; render(); });
 function render(){
   modoFuente(); telBoton(); drawMesTabs(); drawDiaTabs();
@@ -636,7 +637,7 @@ function render(){
   document.querySelectorAll('#dz-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===UI.dz));
   {const nf=Object.keys(F).filter(k=>F[k]!==F0[k]).length;const bd=document.getElementById('nfil');bd.textContent=nf;bd.hidden=!nf;}
   const ch=document.getElementById('chips');ch.replaceChildren(...Object.keys(F).filter(k=>F[k]!==F0[k]).map(k=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=k==='unicos'?'Incluye duplicados del GPS ✕':`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='fdia'?F[k].split(',').join(', '):F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
+    const b=document.createElement('button');b.className='chip';b.textContent=k==='unicos'?'Incluye duplicados del GPS ✕':`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='vel'?F[k]+' km/h':k==='fdia'?F[k].split(',').join(', '):F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
 
   // agregados
   const km=d3.sum(V,v=>v.kms);
@@ -680,7 +681,9 @@ function render(){
     if(ds.length) per=(ds.length===1?'Día ':'Días ')+y(ds.map(String))+' de '+(ms.length?mesesTxt:'cada mes');
     else if(ms.length) per=mesesTxt.charAt(0).toUpperCase()+mesesTxt.slice(1);
     else {const [a,b]=d3.extent(EV,r=>r.t); per='Todo el periodo · '+(a?d3.timeFormat('%d/%m')(a)+' al '+d3.timeFormat('%d/%m/%Y')(b):'');}
-    if(F.desde||F.hasta) per+=` · ${F.desde?'desde '+F.desde.split('-').reverse().join('/'):''}${F.desde&&F.hasta?' ':''}${F.hasta?'hasta '+F.hasta.split('-').reverse().join('/'):''}`;
+    {const fx=x=>x.split('-').reverse().join('/');
+     if((F.desde||F.hasta)&&!ms.length&&!ds.length) per=F.desde&&F.desde===F.hasta?'Día '+fx(F.desde):F.desde&&F.hasta?`Del ${fx(F.desde)} al ${fx(F.hasta)}`:F.desde?'Desde el '+fx(F.desde):'Hasta el '+fx(F.hasta);
+     else if(F.desde||F.hasta) per+=` · ${F.desde?'desde '+fx(F.desde):''}${F.desde&&F.hasta?' ':''}${F.hasta?'hasta '+fx(F.hasta):''}`;}
     const otros=Object.keys(F).filter(k=>F[k]!==F0[k]&&!['mes','fdia','desde','hasta'].includes(k)).map(k=>`${NOM[k]||k}: ${k==='hora'?F[k]+':00':F[k]}`);
     const nd=new Set(R.map(r=>r.fecha)).size;
     ctx.replaceChildren(`${per} · ${fI(nd)} ${nd===1?'día':'días'} con eventos · ${fI(n)} eventos`);
@@ -710,9 +713,10 @@ function render(){
   drawPlacas(placas);
   drawTend(R); drawEvo();
   if(FUENTE==='geotab'){const B=['67','68','69','70','71','> 71'], k=v=>v>71?'> 71':String(v);
-    const cnt=d3.rollup(R,g=>g.length,r=>k(r.vel));
-    hbar(document.getElementById('tipos'),B.map(b=>({b,eventos:cnt.get(b)||0})),{aria:'Excesos en recta por velocidad',label:d=>d.b+' km/h',value:d=>d.eventos,fmt:d=>fI(d)+(n?` · ${f1(d/n*100)} %`:''),
-      color:d=>d.b==='> 71'?'var(--crit)':'var(--warn)',sel:()=>true,tip:d=>[d.b+' km/h',`${fI(d.eventos)} eventos · ${n?f1(d.eventos/n*100):0} %`,d.b==='> 71'?'Crítico':'Leve']});
+    const Rv=F.vel?EV.filter(r=>{const v0=F.vel;F.vel='';const ok=pasa(r);F.vel=v0;return ok;}):R;
+    const cnt=d3.rollup(Rv,g=>g.length,r=>k(r.vel)); const nv=Rv.length;
+    hbar(document.getElementById('tipos'),B.map(b=>({b,eventos:cnt.get(b)||0})),{aria:'Excesos en recta por velocidad',label:d=>d.b+' km/h',value:d=>d.eventos,fmt:d=>fI(d)+(nv?` · ${f1(d/nv*100)} %`:''),
+      color:d=>d.b==='> 71'?'var(--crit)':'var(--warn)',sel:d=>!F.vel||F.vel===d.b,tip:d=>[d.b+' km/h',`${fI(d.eventos)} eventos · ${nv?f1(d.eventos/nv*100):0} %`,d.b==='> 71'?'Crítico':'Leve','Clic para filtrar'],click:d=>toggle('vel',d.b)});
   } else
   hbar(document.getElementById('tipos'),d3.rollups(R,g=>g,r=>r.tipo).map(([tipo,g])=>({tipo,eventos:g.length,ex:d3.mean(g,r=>r.exc)})).sort((a,b)=>b.eventos-a.eventos),
     {aria:'Eventos por tipo de curva',label:d=>d.tipo,value:d=>d.eventos,fmt:fI,color:'var(--acc)',sel:d=>!F.tipo||F.tipo===d.tipo,
@@ -928,7 +932,13 @@ function drawTend(R){
   svg.append('path').datum(rows).attr('d',d3.line().x(d=>x(d.d)).y(d=>y(d.c))).style('fill','none').style('stroke','var(--acc)').style('stroke-width',2);
   const tp=tip(el);
   svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx',d=>x(d.d)).attr('cy',d=>y(d.c)).attr('r',k==='semana'?4:2.5).style('fill','var(--acc)')
-    .on('mousemove',(ev,d)=>tp.show(ev,[(k==='semana'?'Semana del ':'')+d3.timeFormat('%d/%m/%Y')(d.d),`${fI(d.c)} eventos`])).on('mouseleave',()=>tp.hide());
+    .style('pointer-events','none');
+  const rango=d=>{const a=fD(d.d), b=k==='semana'?fD(d3.timeDay.offset(d.d,6)):a; return [a,b];};
+  const activo=d=>{const [a,b]=rango(d);return F.desde===a&&F.hasta===b;};
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('class','clk').attr('cx',d=>x(d.d)).attr('cy',d=>y(d.c)).attr('r',11)
+    .style('fill',d=>activo(d)?'var(--acc)':'transparent').style('opacity',d=>activo(d)?.35:1).style('cursor','pointer')
+    .on('mousemove',(ev,d)=>tp.show(ev,[(k==='semana'?'Semana del ':'')+d3.timeFormat('%d/%m/%Y')(d.d),`${fI(d.c)} eventos`,activo(d)?'Clic para quitar el filtro':'Clic para filtrar '+(k==='semana'?'esa semana':'ese día')])).on('mouseleave',()=>tp.hide())
+    .on('click',(ev,d)=>{tp.hide(); const [a,b]=rango(d); if(activo(d)) set({desde:'',hasta:''}); else set({desde:a,hasta:b});});
 }
 function drawHoraDia(R){
   const el=document.getElementById('horadia');clear(el);
