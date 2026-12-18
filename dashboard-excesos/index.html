@@ -36,6 +36,7 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--a
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chips:empty{display:none}
 .tj-btn{padding:3px 10px;font-size:12px;font-weight:700;border-radius:8px;white-space:nowrap}
+.tj-btn.ok{background:#1E8F53;border-color:#1E8F53;color:#fff}
 .fuentebar .tabs button{font-weight:700}
 .lead-ctx{margin:6px 0 2px;font-size:14px;font-weight:700;color:#FFD166;letter-spacing:.2px}
 .lead-ctx span{font-weight:500;color:inherit;opacity:.85}
@@ -681,6 +682,11 @@ async function tarjetaPNG(d){
   return await new Promise((ok,mal)=>{try{cv.toBlob(b=>b?ok(b):mal(new Error('El navegador no permitió crear la imagen')),'image/png');}catch(e){mal(e);}});
 }
 let TJ_ACT=null;
+// registro diario de tarjetas/mensajes enviados (se guarda en este navegador y se reinicia cada día)
+const TJK='tj-enviados';
+function tjReg(){let r=null;try{r=JSON.parse(localStorage.getItem(TJK)||'null');}catch(e){} const hoy=fD(new Date()); if(!r||r.fecha!==hoy) r={fecha:hoy,k:{}}; return r;}
+function tjMarca(c){return tjReg().k[FUENTE+'|'+c]||null;}
+function marcarEnviado(c,via){const r=tjReg(); r.k[FUENTE+'|'+c]={h:d3.timeFormat('%H:%M')(new Date()),via}; try{localStorage.setItem(TJK,JSON.stringify(r));}catch(e){} render();}
 function abrirTarjeta(c){
   const d=datosTJ(c); if(!d){alert('No hay eventos de este conductor en el periodo filtrado.');return;}
   TJ_ACT=d;
@@ -699,7 +705,7 @@ function celdaTel(r,td){
     b.onclick=e=>{e.stopPropagation();abrirTel();};td.appendChild(b);return;}
   const t=telDe(r.conductor); if(!t){td.textContent='—';return;}
   const a=document.createElement('a');a.href='https://wa.me/'+t;a.target='_blank';a.rel='noopener';a.className='wa';a.textContent=telFmt(t);a.title='Abrir WhatsApp con el mensaje del periodo filtrado';
-  a.addEventListener('click',()=>{const d=datosTJ(r.conductor); if(d) a.href='https://wa.me/'+t+'?text='+encodeURIComponent(mensajeTJ(d));});
+  a.addEventListener('click',()=>{const d=datosTJ(r.conductor); if(d) a.href='https://wa.me/'+t+'?text='+encodeURIComponent(mensajeTJ(d)); setTimeout(()=>marcarEnviado(r.conductor,'WhatsApp'),300);});
   a.onclick=e=>e.stopPropagation();td.appendChild(a);}
 function telBoton(){const b=$('tel-btn');if(!b)return;b.hidden=!hayTel();b.textContent=TEL_OK?'🔓 Ocultar teléfonos':'🔒 Ver teléfonos';}
 function abrirTel(){$('tel-pw').value='';$('tel-msg').textContent='';$('dlg-tel').showModal();setTimeout(()=>$('tel-pw').focus(),50);}
@@ -898,7 +904,7 @@ function render(){
      tip:d=>[d.tipo,`${fI(d.eventos)} eventos`,`Exceso prom.: ${f1(d.ex)} km/h`],click:d=>toggle('tipo',d.tipo)});
   // conductores tabla
   const qc=UI.qc;
-  table('t-cond',[{h:'#',f:(r,i)=>i+1},{h:'Conductor',k:'conductor'},...(hayTel()?[{h:'WhatsApp',cell:celdaTel}]:[]),{h:'Tarjeta',cell:(r,td)=>{if(r.conductor==='Sin dato'){td.textContent='—';return;}const b=document.createElement('button');b.type='button';b.className='tj-btn';b.textContent='Tarjeta';b.title='Ver la tarjeta de este conductor';b.onclick=e=>{e.stopPropagation();abrirTarjeta(r.conductor);};td.appendChild(b);}},{h:'Placas',k:'placas'},{h:'Eventos',k:'eventos',n:1,f:r=>fI(r.eventos)},{h:'Viajes',k:'viajes',n:1,f:r=>fI(r.viajes)},
+  table('t-cond',[{h:'#',f:(r,i)=>i+1},{h:'Conductor',k:'conductor'},...(hayTel()?[{h:'WhatsApp',cell:celdaTel}]:[]),{h:'Tarjeta',cell:(r,td)=>{if(r.conductor==='Sin dato'){td.textContent='—';return;}const b=document.createElement('button');b.type='button';const mk=tjMarca(r.conductor);b.className='tj-btn'+(mk?' ok':'');b.textContent=mk?'✓ Enviada '+mk.h:'Tarjeta';b.title=mk?`Enviada hoy a las ${mk.h} (${mk.via}). Clic para abrirla de nuevo`:'Ver la tarjeta de este conductor';b.onclick=e=>{e.stopPropagation();abrirTarjeta(r.conductor);};td.appendChild(b);}},{h:'Placas',k:'placas'},{h:'Eventos',k:'eventos',n:1,f:r=>fI(r.eventos)},{h:'Viajes',k:'viajes',n:1,f:r=>fI(r.viajes)},
     {h:'Por viaje',k:'por_viaje',n:1,f:r=>r.por_viaje==null?'s/d':f2(r.por_viaje)},{h:'Exceso prom.',k:'exceso_prom',n:1,f:r=>f1(r.exceso_prom)},
     {h:'Severos',k:'severos',n:1,f:r=>fI(r.severos)},{h:'Escalón',k:'escalon',esc:1}],
     conds.filter(r=>!qc||r.conductor.toLowerCase().includes(qc)||r.placas.toLowerCase().includes(qc)),
@@ -1331,15 +1337,15 @@ $('tel-btn').onclick=()=>{ if(TEL_OK){ TEL={}; TEL_OK=false; try{localStorage.re
 $('tel-no').onclick=()=>$('dlg-tel').close();
 $('tj-cerrar').onclick=()=>$('dlg-tarjeta').close();
 $('tj-desc').onclick=async()=>{const d=TJ_ACT;if(!d)return;$('tj-estado').textContent='Creando imagen…';
-  try{const b=await tarjetaPNG(d);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombreArchivoTJ(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('tj-estado').textContent='✓ Imagen descargada.';}
+  try{const b=await tarjetaPNG(d);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombreArchivoTJ(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('tj-estado').textContent='✓ Imagen descargada.';marcarEnviado(d.c,'imagen descargada');}
   catch(e){$('tj-estado').textContent='No se pudo crear la imagen en este navegador. Tome un pantallazo de la vista previa. ('+e.message+')';}};
 $('tj-share').onclick=async()=>{const d=TJ_ACT;if(!d)return;$('tj-estado').textContent='Preparando…';
   try{const b=await tarjetaPNG(d);const f=new File([b],nombreArchivoTJ(d),{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:$('tj-msg').value});$('tj-estado').textContent='';}
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:$('tj-msg').value});$('tj-estado').textContent='✓ Compartida.';marcarEnviado(d.c,'compartida');}
     else{$('tj-estado').textContent='Este equipo no permite compartir imágenes: use Descargar.';}}
   catch(e){if(e.name!=='AbortError')$('tj-estado').textContent='No se pudo compartir: '+e.message;else $('tj-estado').textContent='';}};
-$('tj-copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('tj-msg').value);$('tj-estado').textContent='✓ Mensaje copiado.';}catch(e){$('tj-msg').select();$('tj-estado').textContent='Seleccione el texto y cópielo (Ctrl + C).';}};
-$('tj-wa').onclick=()=>{const t=$('tj-wa').dataset.tel;if(t)window.open('https://wa.me/'+t+'?text='+encodeURIComponent($('tj-msg').value),'_blank','noopener');};
+$('tj-copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('tj-msg').value);$('tj-estado').textContent='✓ Mensaje copiado.';if(TJ_ACT)marcarEnviado(TJ_ACT.c,'mensaje copiado');}catch(e){$('tj-msg').select();$('tj-estado').textContent='Seleccione el texto y cópielo (Ctrl + C).';}};
+$('tj-wa').onclick=()=>{const t=$('tj-wa').dataset.tel;if(t){window.open('https://wa.me/'+t+'?text='+encodeURIComponent($('tj-msg').value),'_blank','noopener');if(TJ_ACT)marcarEnviado(TJ_ACT.c,'WhatsApp');}};
 
 $('tel-pw').onkeydown=e=>{ if(e.key==='Enter') $('tel-si').click(); };
 $('tel-si').onclick=async()=>{ const b=$('tel-si'); b.disabled=true; $('tel-msg').textContent='Verificando…';
