@@ -642,10 +642,10 @@ const TJ_CSS = `.tj{width:1080px;height:1080px;background:linear-gradient(170deg
 .tj-body{padding:22px 40px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .tj-p3{background:linear-gradient(180deg,#fff,#F5F7FF);border-radius:28px;box-shadow:0 2px 0 #fff inset,0 6px 0 #C9D3F2,0 16px 30px rgba(36,16,110,.16)}
 .tj-sem{display:flex;align-items:center;gap:26px;padding:12px 34px}.tj-w{font-size:84px;font-weight:900;line-height:1}.tj-ss{font-size:34px;font-weight:800;margin-top:10px;color:#1A1440}
-.tj-tiles{display:flex;gap:18px}.tj-tile{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px 16px}
+.tj-tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tj-tile{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px 16px}
 .tj-cu{font-size:22px;font-weight:800;color:#1B1F3B;margin-top:8px;text-align:center}.tj-do{font-size:21px;font-weight:700;color:#5A6275;margin-top:4px;text-align:center;line-height:1.15}.tj-n{font-size:76px;font-weight:900;line-height:1;margin-top:4px}.tj-l{font-size:28px;font-weight:800;color:#5A6275;margin-top:4px;text-align:center;line-height:1.1}
-.tj-row2{display:flex;gap:18px}.tj-bar{flex:1.1;display:flex;justify-content:center;padding:10px}
-.tj-rts{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 20px}
+.tj-row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tj-bar{flex:1;min-width:0;display:flex;justify-content:center;padding:10px}
+.tj-rts{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 20px}
 .tj-rt{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;line-height:1.1}.tj-rt b{margin-left:auto;background:#24106E;color:#fff;border-radius:16px;padding:2px 14px;font-size:30px;box-shadow:0 3px 0 #0E0738}
 .tj-tips{display:flex;justify-content:space-around;padding:14px 10px 16px;background:linear-gradient(180deg,#EFFBF4,#DDF3E6)}.tj-tp{display:flex;flex-direction:column;align-items:center;font-size:28px;font-weight:900;text-align:center;line-height:1.1;color:#14532D}
 .tj-pie{display:flex;justify-content:space-between;align-items:center;font-size:26px;padding:0 6px}.tj-pie b{font-size:28px}
@@ -757,8 +757,7 @@ function tarjetaHTML(d){
   return `<div class="tj"><div class="tj-top"><div><div class="tj-a">ICEBERG · HSEQ</div><div class="tj-h">¡${saludoTJ()}, ${escTJ(nomPila(d.c))}!<span class="tj-pl">${escTJ(d.placas.slice(0,2).join(', '))}</span></div></div><div class="tj-cal"><div class="tj-cm">${cm}</div><div class="tj-cd">${cdd}</div></div></div>
 <div class="tj-body">
 <div class="tj-sem tj-p3" style="background:linear-gradient(90deg,${c}22,#fff 60%)">${posteTJ(e)}${caraTJ(e)}<div><div class="tj-w" style="color:${cd}">${pal}</div><div class="tj-ss">${TJ_FRASE[e][geo?1:0]}</div></div></div>
-<div class="tj-tiles"><div class="tj-tile tj-p3">${senalTJ(geo)}<div class="tj-n">${fI(d.n)}</div><div class="tj-l">${geo?'registros<br>de exceso':'excesos<br>en curva'}</div></div>
-<div class="tj-tile tj-p3"><div class="tj-l" style="color:#5A6275;font-size:24px">tu registro<br>más alto</div><div class="tj-n" style="color:#E5533D;margin-top:6px">${d.max.vel}<span style="font-size:30px"> km/h</span></div><div class="tj-cu">${cuandoTJ(d.max.t)}</div><div class="tj-do">${dondeTJ(d.max,geo)}</div></div>${tile3}</div>
+<div class="tj-tiles"><div class="tj-tile tj-p3">${senalTJ(geo)}<div class="tj-n">${fI(d.n)}</div><div class="tj-l">${geo?'registros<br>de exceso':'excesos<br>en curva'}</div></div> ${tile3}</div>
 <div class="tj-row2"><div class="tj-bar tj-p3">${barrasTJ(d.buckets)}</div><div class="tj-rts tj-p3">${rts}</div></div>
 <div class="tj-pie"><div>HSEQ · <b>Alejandro Morales</b></div><div class="tj-lema">Llega bien ✓</div></div></div></div>`;
 }
