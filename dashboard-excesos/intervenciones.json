@@ -272,5 +272,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|geotab|AREVALO  SAYO JAIRO ALFONSO",
+  "fh": "2026-12-21 10:05",
+  "f": "geotab",
+  "c": "AREVALO  SAYO JAIRO ALFONSO",
+  "p": "NHQ230",
+  "a": "2026-12-14",
+  "b": "2026-12-20",
+  "per": "14 al 20 de diciembre",
+  "L": 7,
+  "n": 4,
+  "prev": 1,
+  "max": 70,
+  "lim": 66,
+  "sem": "rojo",
+  "ruta": "Itagüí → Yumbo",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
