@@ -238,6 +238,21 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
     <div class="tw" style="max-height:360px"><table id="t-sin"></table></div>
   </div>
 
+  <div class="card full" id="sec-int" style="display:none">
+    <h2>Registro de intervenciones</h2>
+    <p class="note">Cada tarjeta o mensaje enviado (WhatsApp, imagen descargada o compartida, mensaje copiado) queda guardado aquí: un registro por conductor y por día. Solo lo ve quien tiene la clave de publicar. Muestra la fuente elegida arriba. <b>Efecto</b>: compara los eventos del periodo revisado con los mismos días siguientes a la intervención, por día para que sea comparable.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+      <input id="int-q" name="int-buscar" type="search" placeholder="Buscar conductor o placa" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" style="width:260px;flex:none;align-self:flex-end">
+      <label class="note">Desde <input id="int-desde" type="date"></label>
+      <label class="note">Hasta <input id="int-hasta" type="date"></label>
+      <button type="button" id="int-recargar">Actualizar</button>
+      <button type="button" class="pri" id="int-xlsx">Descargar Excel</button>
+      <span id="int-estado" class="note"></span>
+    </div>
+    <div id="int-kpis" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"></div>
+    <div class="tw" style="max-height:480px"><table id="t-int"></table></div>
+  </div>
+
   <div class="card full" id="sec-disp">
     <h2>Excesos por dispositivo y por kilómetro</h2>
     <p class="note">Dispositivos Frotcom activos según su fecha de instalación (días-dispositivo: un equipo instalado a mitad de mes cuenta solo los días que estuvo). Km de los manifiestos. Respeta los filtros.</p>
@@ -704,9 +719,13 @@ async function tarjetaPNG(d){
 let TJ_ACT=null;
 // registro diario de tarjetas/mensajes enviados (se guarda en este navegador y se reinicia cada día)
 const TJK='tj-enviados';
+let INTV=[], INT_SHA=null, INT_OK=false, INT_COLA=Promise.resolve();
+const INT_UI={q:'',desde:'',hasta:''};
 function tjReg(){let r=null;try{r=JSON.parse(localStorage.getItem(TJK)||'null');}catch(e){} const hoy=fD(new Date()); if(!r||r.fecha!==hoy) r={fecha:hoy,k:{}}; return r;}
-function tjMarca(c){return tjReg().k[FUENTE+'|'+c]||null;}
-function marcarEnviado(c,via){const r=tjReg(); r.k[FUENTE+'|'+c]={h:d3.timeFormat('%H:%M')(new Date()),via}; try{localStorage.setItem(TJK,JSON.stringify(r));}catch(e){} render();}
+function tjMarca(c){const l=tjReg().k[FUENTE+'|'+c]; if(l) return l; const r=INTV.find(x=>x.id===fD(new Date())+'|'+FUENTE+'|'+c); return r?{h:r.fh.slice(11),via:(r.via||[]).join(', ')}:null;}
+function marcarEnviado(c,via){const r=tjReg(); r.k[FUENTE+'|'+c]={h:d3.timeFormat('%H:%M')(new Date()),via}; try{localStorage.setItem(TJK,JSON.stringify(r));}catch(e){}
+  if(orgPuede()){const d=(TJ_ACT&&TJ_ACT.c===c)?TJ_ACT:datosTJ(c); if(d){const fila=intFila(d,via); intFusionar(fila); intEstado('Guardando en el registro…'); INT_COLA=INT_COLA.then(()=>intGuardar(fila));}}
+  render();}
 function abrirTarjeta(c){
   const d=datosTJ(c); if(!d){alert('No hay eventos de este conductor en el periodo filtrado.');return;}
   TJ_ACT=d;
@@ -826,7 +845,7 @@ document.querySelectorAll('#fuente-tabs button').forEach(b=>b.onclick=()=>{ if(F
   F={...F,curva:'',tipo:'',sev:'',estado:'',vel:''}; construir(); initFiltros();
   F.mes=F.mes?mesesSel().filter(m=>MESES.includes(m)).join(','):''; render(); });
 function render(){
-  modoFuente(); telBoton(); drawMesTabs(); drawDiaTabs();
+  modoFuente(); telBoton(); drawMesTabs(); drawDiaTabs(); try{drawIntv();}catch(e){console.error(e);}
   const R=EV.filter(pasa), V=VJ.filter(pasaV); FILT=R;
   const n=R.length, tot=n||1;
   // controles
@@ -1504,6 +1523,89 @@ $('btn-org').hidden=!orgPuede();
 $('btn-org').onclick=()=>{ if(!orgPuede()){ $('btn-org').hidden=true; return; } ORG.cambio=false; orgActivar(!document.body.classList.contains('organizar')); };
 $('org-reset').onclick=()=>{ LAYOUT=null; aplicarLayout(null); ORG.cambio=true; orgNumerar(); render(); };
 $('org-listo').onclick=()=>{ orgActivar(false); if(ORG.cambio&&orgPuede()){ ORG.cambio=false; $('btn-pub').onclick(); publicar(); } };
-armarTablero(); render();
+// ---------- registro de intervenciones (intervenciones.json en el repositorio; solo con la clave de publicar) ----------
+const SEM_COL={rojo:'#E5533D',amarillo:'#E0A800',verde:'#2EB872'};
+function intRuta(){const c=ghCfg();const p=(c.path||'dashboard-excesos/index.html').replace(/^\//,'');return {repo:c.repo,token:c.token,path:(p.includes('/')?p.slice(0,p.lastIndexOf('/')+1):'')+'intervenciones.json'};}
+function deB64(b){const x=atob(String(b).replace(/\s/g,''));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return new TextDecoder().decode(u);}
+async function intLeer(){const g=intRuta(); if(!g.token||!g.repo) return false;
+  const r=await fetch(`https://api.github.com/repos/${g.repo}/contents/${g.path}?ref=main`,{headers:{'Authorization':'Bearer '+g.token,'Accept':'application/vnd.github+json'},cache:'no-store'});
+  if(r.status===404){INTV=[];INT_SHA=null;return true;}
+  if(r.status===401) throw new Error('la clave no es válida o ya venció');
+  if(!r.ok) throw new Error('GitHub respondió '+r.status);
+  const j=await r.json(); INT_SHA=j.sha; let a=[]; try{a=JSON.parse(deB64(j.content||'')||'[]');}catch(e){} INTV=Array.isArray(a)?a:[]; return true;}
+function intFusionar(x){const i=INTV.findIndex(r=>r.id===x.id); if(i<0){INTV.push(x);return;} const o=INTV[i]; INTV[i]={...x,fh:o.fh,via:[...new Set([...(o.via||[]),...(x.via||[])])]};}
+function intEstado(t){const e=$('int-estado'); if(e) e.textContent=t; const k=$('tj-estado'); if(k&&$('dlg-tarjeta')&&$('dlg-tarjeta').open&&!k.textContent.includes(t)) k.textContent=(k.textContent?k.textContent+' · ':'')+t;}
+async function intGuardar(fila){
+  const g=intRuta(); if(!g.token||!g.repo) return;
+  for(let intento=0;intento<3;intento++){
+    try{
+      if(!INT_OK||intento>0){await intLeer(); INT_OK=true;}
+      intFusionar(fila);
+      const body={message:`Intervención: ${fila.c} (${fila.f==='geotab'?'Geotab':'Frotcom'}, ${fila.fh})`,content:b64utf8(JSON.stringify(INTV,null,1)),branch:'main'}; if(INT_SHA) body.sha=INT_SHA;
+      const r=await fetch(`https://api.github.com/repos/${g.repo}/contents/${g.path}`,{method:'PUT',headers:{'Authorization':'Bearer '+g.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(r.status===409||r.status===422) continue;
+      if(r.status===401) throw new Error('la clave no es válida o ya venció');
+      if(!r.ok) throw new Error('GitHub respondió '+r.status);
+      const j=await r.json(); INT_SHA=j.content&&j.content.sha; intEstado('✓ Guardado en el registro'); drawIntv(); return;
+    }catch(e){ intEstado('⚠ No se guardó en el registro: '+e.message); return; }
+  }
+  intEstado('⚠ No se guardó en el registro (hubo otro cambio al mismo tiempo). Vuelva a enviarla.');
+}
+function intFila(d,via){const now=new Date();
+  return {id:fD(now)+'|'+FUENTE+'|'+d.c, fh:d3.timeFormat('%Y-%m-%d %H:%M')(now), f:FUENTE, c:d.c, p:d.placas.join(', '),
+    a:fD(d.a), b:fD(d.b), per:d.per, L:d.L, n:d.n, prev:d.hayPrev?d.prev:null, max:d.max.vel, lim:d.geo?66:d.max.lim,
+    sem:semaforoTJ(d), ruta:d.rutas[0]?rutaTJ(d.rutas[0][0]).join(' → '):'', via:[via]};}
+function intEfecto(r){
+  if(r.f!==FUENTE) return null; const t1=d3.max(EV,e=>e.t); if(!t1) return null;
+  const L=r.L||1, d0=d3.timeDay.offset(new Date(r.fh.slice(0,10)+'T00:00:00'),1), fin=d3.timeDay.offset(d3.timeDay.floor(t1),1);
+  const dias=Math.max(0,Math.min(L,d3.timeDay.count(d0,fin)));
+  if(!dias) return {pend:true};
+  const hasta=d3.timeDay.offset(d0,dias), n=EV.filter(e=>e.conductor===r.c&&e.t>=d0&&e.t<hasta).length;
+  const pct=r.n?(n/dias)/(r.n/L)-1:null;
+  return {n,dias,L,pct,completo:dias>=L};
+}
+function intEfectoTxt(r,ef){ if(!ef) return ''; if(ef.pend) return 'Pendiente (aún no hay datos después)';
+  const p=ef.pct==null?'':` (${ef.pct>0?'+':ef.pct<0?'−':''}${Math.abs(Math.round(ef.pct*100))} %)`;
+  return ef.completo?`${r.n} → ${ef.n}${p}`:`${ef.n} en ${ef.dias} de ${ef.L} días${p}`;}
+function intFiltradas(){const q=INT_UI.q.trim().toUpperCase();
+  return INTV.filter(r=>r.f===FUENTE&&(!q||String(r.c).toUpperCase().includes(q)||String(r.p).toUpperCase().includes(q))
+    &&(!INT_UI.desde||r.fh.slice(0,10)>=INT_UI.desde)&&(!INT_UI.hasta||r.fh.slice(0,10)<=INT_UI.hasta)).sort((a,b)=>a.fh<b.fh?1:-1);}
+function drawIntv(){
+  const card=$('sec-int'); if(!card) return; const ok=orgPuede(); card.style.display=ok?'':'none'; if(!ok) return;
+  const rows=intFiltradas(), efs=rows.map(intEfecto), comp=efs.filter(e=>e&&!e.pend&&e.completo&&e.pct!=null);
+  const mej=comp.filter(e=>e.pct<0).length, prom=comp.length?d3.mean(comp,e=>e.pct):null;
+  const kp=(t,v,c)=>`<div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:130px"><div class="note" style="margin:0">${t}</div><div style="font-size:22px;font-weight:800;${c?'color:'+c:''}">${v}</div></div>`;
+  $('int-kpis').innerHTML=kp('Intervenciones',fI(rows.length))+kp('Conductores',fI(new Set(rows.map(r=>r.c)).size))
+    +kp('Rojo / amarillo / verde',['rojo','amarillo','verde'].map(k=>`<span style="color:${SEM_COL[k]}">${rows.filter(r=>r.sem===k).length}</span>`).join(' / '))
+    +kp('Bajaron después',comp.length?`${mej} de ${comp.length}`:'—',comp.length?'var(--ok)':'')
+    +kp('Cambio promedio',prom==null?'—':`${prom>0?'+':prom<0?'−':''}${Math.abs(Math.round(prom*100))} %`,prom==null?'':prom<0?'#1E8F53':'#E5533D');
+  const t=$('t-int'); const esc_=x=>String(x==null?'':x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const head=['Fecha','Conductor','Placa','Periodo revisado','Eventos','Máx. (límite)','Semáforo','Ruta principal','Medio','Efecto después'];
+  let h='<thead><tr>'+head.map((x,i)=>`<th${[4,5].includes(i)?' class="n"':''}>${x}</th>`).join('')+'</tr></thead><tbody>';
+  rows.forEach((r,i)=>{const ef=efs[i], col=ef&&!ef.pend&&ef.pct!=null?(ef.pct<0?'#1E8F53':ef.pct>0?'#E5533D':''):'';
+    h+=`<tr><td>${esc_(r.fh)}</td><td>${esc_(r.c)}</td><td>${esc_(r.p)}</td><td>${esc_(r.per)}</td><td class="n">${fI(r.n)}${r.prev!=null?` <span class="note">(antes ${fI(r.prev)})</span>`:''}</td><td class="n">${r.max} (${r.lim})</td>`
+      +`<td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${SEM_COL[r.sem]||'#999'};vertical-align:-1px"></span> ${esc_(r.sem)}</td><td>${esc_(r.ruta)}</td><td>${esc_((r.via||[]).join(', '))}</td><td style="font-weight:700;${col?'color:'+col:''}">${esc_(intEfectoTxt(r,ef))}</td></tr>`;});
+  if(!rows.length) h+=`<tr><td colspan="10" class="note">Aún no hay intervenciones${INTV.length?' con estos filtros':''}.</td></tr>`;
+  t.innerHTML=h+'</tbody>';
+}
+function intExcel(){
+  const rows=intFiltradas(); if(!rows.length){alert('No hay intervenciones para descargar.');return;}
+  const datos=rows.map(r=>{const ef=intEfecto(r);return {'Fecha y hora':r.fh,'Fuente':r.f==='geotab'?'Geotab (rectas)':'Frotcom (curvas)','Conductor':r.c,'Placa':r.p,
+    'Periodo revisado':r.per,'Días del periodo':r.L,'Eventos en el periodo':r.n,'Eventos periodo anterior':r.prev,'Velocidad máx. (km/h)':r.max,'Límite (km/h)':r.lim,
+    'Semáforo':r.sem,'Ruta principal':r.ruta,'Medio':(r.via||[]).join(', '),
+    'Días medidos después':ef&&!ef.pend?ef.dias:0,'Eventos después':ef&&!ef.pend?ef.n:null,'Cambio por día (%)':ef&&!ef.pend&&ef.pct!=null?Math.round(ef.pct*100):null,
+    'Efecto':intEfectoTxt(r,ef)};});
+  const ws=XLSX.utils.json_to_sheet(datos); ws['!cols']=Object.keys(datos[0]).map(k=>({wch:Math.max(12,Math.min(40,k.length+2))}));
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Intervenciones');
+  XLSX.writeFile(wb,`Registro de intervenciones ${FUENTE==='geotab'?'Geotab':'Frotcom'} ${fD(new Date())}.xlsx`);
+}
+async function intIniciar(){ if(!orgPuede()) return; intEstado('Cargando registro…');
+  try{await intLeer(); INT_OK=true; intEstado(`${INTV.length} ${INTV.length===1?'registro':'registros'} en total`);}catch(e){intEstado('⚠ No se pudo leer el registro: '+e.message);} render();}
+$('int-q').oninput=e=>{INT_UI.q=e.target.value;drawIntv();};
+$('int-desde').onchange=e=>{INT_UI.desde=e.target.value;drawIntv();};
+$('int-hasta').onchange=e=>{INT_UI.hasta=e.target.value;drawIntv();};
+$('int-recargar').onclick=()=>{INT_OK=false;intIniciar();};
+$('int-xlsx').onclick=intExcel;
+armarTablero(); render(); intIniciar();
 
 </script></body></html>
