@@ -38,6 +38,48 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--a
 .tj-btn{padding:3px 10px;font-size:12px;font-weight:700;border-radius:8px;white-space:nowrap}
 .tj-btn.ok{background:#1E8F53;border-color:#1E8F53;color:#fff}
 .fuentebar .tabs button{font-weight:700}
+:root{--seg-track:rgba(255,255,255,.07);--seg-thumb:#3A3492;--seg-thumb-sh:0 3px 10px rgba(0,0,0,.35);--pop-bg:rgba(30,23,87,.95);--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{--seg-track:rgba(118,118,128,.12);--seg-thumb:#fff;--seg-thumb-sh:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);--pop-bg:rgba(255,255,255,.95)}
+.fbar{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:0 0 16px;box-shadow:var(--shadow);z-index:20}
+.fsep{width:1px;height:24px;background:var(--line)}
+.seg{position:relative;display:inline-flex;background:var(--seg-track);border-radius:10px;padding:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg .thumb{position:absolute;top:2px;bottom:2px;left:0;width:0;border-radius:8px;background:var(--seg-thumb);box-shadow:var(--seg-thumb-sh);opacity:0;pointer-events:none}
+.seg.ready .thumb{transition:transform .32s var(--ease),width .32s var(--ease),opacity .2s}
+.seg .tabs{position:relative;z-index:1;display:flex;gap:0;padding:0;border:0;background:transparent;border-radius:0;flex-wrap:nowrap}
+.seg .tabs button{border:0;background:transparent;color:var(--fg);padding:6px 14px;border-radius:8px;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
+.seg .tabs button:hover{background:rgba(127,127,140,.10)}
+.seg .tabs button.on{background:transparent;color:var(--fg);font-weight:650}
+.seg .tabs.multi button.on{background:var(--seg-thumb);box-shadow:var(--seg-thumb-sh)}
+.fpill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:0;background:var(--seg-track);color:var(--fg);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s}
+.fpill:active{transform:scale(.97)}
+.fpill.act{background:var(--acc);color:#fff}
+.fpill .chev{opacity:.55;font-size:10px;transition:transform .25s var(--ease)}
+.fpill[aria-expanded=true] .chev{transform:rotate(180deg)}
+.fpill .x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.25);font-size:11px;margin-right:-6px}
+.fcount{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.fpop{position:absolute;top:calc(100% + 10px);left:0;background:var(--pop-bg);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 60px rgba(10,20,60,.28),0 2px 8px rgba(0,0,0,.08);
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top left;transition:opacity .22s var(--ease),transform .32s var(--ease),visibility 0s .32s;z-index:30}
+.fpop.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s var(--ease),transform .32s var(--ease),visibility 0s}
+#sem-pop{width:min(640px,calc(100vw - 40px))}#dia-pop{width:340px}
+.fpop-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.fpop-h b{font-size:16px}.fpop-h .note{margin:0;font-size:12px}
+.fpop-f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.fpop-f .note{margin:0}.fpop-b{display:flex;gap:8px}
+.semgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-height:330px;overflow:auto}
+.semgrid button{border:0;border-radius:12px;padding:8px 4px;background:rgba(127,127,140,.10);color:var(--fg);cursor:pointer;font:inherit;transition:background .2s,transform .15s,color .2s}
+.semgrid button:hover{background:rgba(127,127,140,.18)}.semgrid button:active{transform:scale(.96)}
+.semgrid button b{display:block;font-size:15px}.semgrid button small{display:block;font-size:11px;opacity:.6;margin-top:2px;white-space:nowrap}
+.semgrid button.on{background:var(--acc);color:#fff}.semgrid button.on small{opacity:.9}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calgrid .dw{text-align:center;font-size:11px;color:var(--muted);font-weight:600;padding-bottom:4px}
+.calgrid button{height:36px;border:0;border-radius:18px;background:transparent;color:var(--fg);font:inherit;font-size:14px;cursor:pointer;transition:background .2s,transform .15s}
+.calgrid button:hover{background:rgba(127,127,140,.14)}.calgrid button:active{transform:scale(.92)}
+.calgrid button.on{background:var(--acc);color:#fff;font-weight:700}
+.calgrid button:disabled{color:var(--muted);opacity:.45;cursor:default;background:transparent}
+@media (max-width:760px){.fbar{gap:8px;padding:8px}.fsep{display:none}.fcount{width:100%;margin:0}
+  .fpop{position:fixed;left:0!important;right:0;top:auto;bottom:0;width:auto!important;border-radius:20px 20px 0 0;transform:translateY(30px);max-height:75vh;overflow:auto}
+  .semgrid{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.seg.ready .thumb,.fpop,.fpop.open{transition:none}}
+
 .lead-ctx{margin:6px 0 2px;font-size:14px;font-weight:700;color:#FFD166;letter-spacing:.2px}
 .lead-ctx span{font-weight:500;color:inherit;opacity:.85}
 .tablero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -177,10 +219,25 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
 </div>
 <div class="wrap">
   <div class="chips" id="chips"></div>
-  <div class="mesbar fuentebar"><span class="note" style="margin:0">GPS</span><div class="tabs" id="fuente-tabs" role="group" aria-label="Fuente de datos"><button type="button" data-v="frotcom" class="on">Frotcom · Curvas</button><button type="button" data-v="geotab">Geotab · Rectas</button></div></div>
- <div class="mesbar"><span class="note" style="margin:0" title="Puede elegir varios meses">Meses</span><div class="tabs" id="mes-tabs" role="group" aria-label="Filtrar por mes"></div></div>
- <div class="mesbar"><span class="note" style="margin:0" title="Semana ISO (lunes a domingo), como ISO.NUM.DE.SEMANA en Excel. Puede elegir varias">Semanas</span><div class="tabs" id="sem-tabs" role="group" aria-label="Filtrar por semana ISO"></div></div>
-<div class="mesbar"><span class="note" style="margin:0" title="Puede elegir varias fechas">Días</span><div class="tabs" id="dia-tabs" role="group" aria-label="Filtrar por día del mes"></div></div>
+  <div class="fbar" id="fbar">
+    <div class="seg" id="seg-fuente"><i class="thumb"></i><div class="tabs" id="fuente-tabs" role="group" aria-label="Fuente de datos"><button type="button" data-v="frotcom" class="on">Frotcom · Curvas</button><button type="button" data-v="geotab">Geotab · Rectas</button></div></div>
+    <span class="fsep"></span>
+    <div class="seg" id="seg-mes" title="Puede elegir varios meses"><i class="thumb"></i><div class="tabs" id="mes-tabs" role="group" aria-label="Filtrar por mes"></div></div>
+    <span class="fsep"></span>
+    <button type="button" class="fpill" id="sem-pill" aria-haspopup="true" aria-expanded="false"></button>
+    <button type="button" class="fpill" id="dia-pill" aria-haspopup="true" aria-expanded="false"></button>
+    <span class="fcount" id="f-count"></span>
+    <div class="fpop" id="sem-pop" role="dialog" aria-label="Semanas">
+      <div class="fpop-h"><b>Semanas</b><span class="note">Lunes a domingo · ISO, como ISO.NUM.DE.SEMANA de Excel</span></div>
+      <div class="semgrid" id="sem-tabs" role="group" aria-label="Filtrar por semana ISO"></div>
+      <div class="fpop-f"><span class="note" id="sem-res"></span><span class="fpop-b"><button type="button" class="fpill" data-limpiar="sem">Limpiar</button><button type="button" class="fpill act" data-cerrar>Listo</button></span></div>
+    </div>
+    <div class="fpop" id="dia-pop" role="dialog" aria-label="Días">
+      <div class="fpop-h"><b id="dia-tit">Días</b><span class="note" id="dia-sub"></span></div>
+      <div class="calgrid" id="dia-tabs" role="group" aria-label="Filtrar por día"></div>
+      <div class="fpop-f"><span class="note" id="dia-res">Gris = días sin datos</span><span class="fpop-b"><button type="button" class="fpill" data-limpiar="fdia">Limpiar</button><button type="button" class="fpill act" data-cerrar>Listo</button></span></div>
+    </div>
+  </div>
  <div class="kpis" id="kpis"></div>
 
   <div class="card full">
@@ -836,18 +893,45 @@ function drawSemTabs(){
   const el=document.getElementById('sem-tabs'); if(!el) return;
   const sel=semSel(), hay=new Set(EV.filter(r=>mesOk(r.mes)).map(r=>semKey(r.t))); sel.forEach(k=>hay.add(k));
   const varios=new Set([...hay].map(k=>k.slice(0,4))).size>1;
-  const mk=(v,txt,title)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.title=title;const on=v?sel.includes(v):!F.sem;b.className=on?'on':'';
-    b.setAttribute('aria-pressed',on);b.onclick=()=>v?semMulti(v):set({sem:''});return b;};
-  el.replaceChildren(mk('','Todas','Todas las semanas'),...[...hay].sort().map(k=>mk(k,'S'+semNum(k)+(varios?' '+k.slice(2,4):''),'Semana '+semNum(k)+' de '+k.slice(0,4)+' · '+semRango(k))));
-  if(!drawSemTabs.ya&&hay.size){drawSemTabs.ya=true; const bar=el.parentElement; requestAnimationFrame(()=>{bar.scrollLeft=bar.scrollWidth;});}
+  el.replaceChildren(...[...hay].sort().map(k=>{const b=document.createElement('button');b.type='button';const on=sel.includes(k);b.className=on?'on':'';
+    b.setAttribute('aria-pressed',on);b.title='Semana '+semNum(k)+' de '+k.slice(0,4)+' · '+semRango(k);
+    b.innerHTML=`<b>S${semNum(k)}${varios?' <span style="font-weight:500;opacity:.6">'+k.slice(2,4)+'</span>':''}</b><small>${semRango(k).replace(' al ','–')}</small>`;
+    b.onclick=()=>semMulti(k);return b;}));
+  const r=$('sem-res'); if(r){ if(!sel.length) r.textContent='Todas las semanas · puede elegir varias';
+    else {const ks=sel.slice().sort(),ini=semRango(ks[0]).split(' al ')[0],fin=semRango(ks[ks.length-1]).split(' al ')[1];
+      const mf=fin.split(' ')[1], i2=!/\s/.test(ini)?ini:(ini.split(' ')[1]===mf?ini.split(' ')[0]:ini); r.textContent=`${sel.length} ${sel.length===1?'seleccionada':'seleccionadas'} · ${i2} al ${fin}`;}}
+  const p=$('sem-pill'); if(p){p.classList.toggle('act',!!sel.length);
+    p.innerHTML=sel.length?`${sel.length===1?'Semana':'Semanas'} ${semTxt()} <span class="x" data-x="sem" title="Quitar">✕</span>`:'Semana: Todas <span class="chev">▼</span>';}
 }
 function drawDiaTabs(){
   const el=document.getElementById('dia-tabs'); if(!el) return;
-  const sel=diasSel(), hay=new Set(EV.filter(r=>mesOk(r.mes)&&semOk(r.t)).map(r=>r.t.getDate())); sel.forEach(d=>hay.add(d));
-  const mk=(v,txt,title)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.title=title;const on=v?sel.includes(v):!F.fdia;b.className=on?'on':'';
-    b.setAttribute('aria-pressed',on);b.onclick=()=>v?diaMulti(v):set({fdia:''});return b;};
-  el.replaceChildren(mk(0,'Todos','Todos los días'),...[...hay].sort((a,b)=>a-b).map(d=>mk(d,String(d),'Día '+d+' del mes')));
+  const sel=diasSel(), base=EV.filter(r=>mesOk(r.mes)&&semOk(r.t));
+  const meses=[...new Set(base.map(r=>r.mes))], uno=meses.length===1?meses[0]:(mesesSel().length===1?mesesSel()[0]:null);
+  const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const hay=new Set(base.map(r=>r.t.getDate())); sel.forEach(d=>hay.add(d));
+  const mk=d=>{const b=document.createElement('button');b.type='button';b.textContent=d;const on=sel.includes(d);b.className=on?'on':'';b.setAttribute('aria-pressed',on);
+    if(!hay.has(d)) b.disabled=true; b.onclick=()=>diaMulti(d); return b;};
+  const out=[];
+  if(uno){const [a,y]=uno.split('-'), mi=MABR.indexOf(a), fin=new Date(+y,mi+1,0).getDate(), off=(new Date(+y,mi,1).getDay()+6)%7;
+    $('dia-tit').textContent=MN[mi]+' '+y; $('dia-sub').textContent='';
+    'LMXJVSD'.split('').forEach(h=>{const x=document.createElement('div');x.className='dw';x.textContent=h;out.push(x);});
+    for(let i=0;i<off;i++) out.push(document.createElement('div'));
+    for(let d=1;d<=fin;d++) out.push(mk(d));}
+  else {$('dia-tit').textContent='Día del mes'; $('dia-sub').textContent=meses.length?'aplica a '+(mesesSel().length?'los meses elegidos':'todos los meses'):'';
+    for(let d=1;d<=31;d++) out.push(mk(d));}
+  el.replaceChildren(...out);
+  const p=$('dia-pill'); if(p){p.classList.toggle('act',!!sel.length);
+    p.innerHTML=sel.length?`${sel.length===1?'Día':'Días'} ${sel.join(', ')} <span class="x" data-x="fdia" title="Quitar">✕</span>`:'Días: Todos <span class="chev">▼</span>';}
 }
+function segThumb(id){const w=document.getElementById(id); if(!w) return; const tabs=w.querySelector('.tabs'), th=w.querySelector('.thumb');
+  const ons=[...tabs.querySelectorAll('button.on')]; tabs.classList.toggle('multi',ons.length!==1);
+  if(ons.length===1){const b=ons[0]; th.style.width=b.offsetWidth+'px'; th.style.transform=`translateX(${b.offsetLeft+2}px)`; th.style.opacity=1;} else th.style.opacity=0;
+  if(!w.classList.contains('ready')) requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('ready')));}
+function fbarUpd(n){segThumb('seg-fuente'); segThumb('seg-mes'); const c=$('f-count'); if(c) c.textContent=fI(n)+' eventos';}
+function popAbrir(id,pill){const pop=$(id), abierto=pop.classList.contains('open'); popCerrar();
+  if(abierto) return; const bar=$('fbar'), pr=pill.getBoundingClientRect(), br=bar.getBoundingClientRect();
+  pop.style.left=Math.max(0,Math.min(pr.left-br.left,br.width-pop.offsetWidth))+'px'; pop.classList.add('open'); pill.setAttribute('aria-expanded','true');}
+function popCerrar(){document.querySelectorAll('.fpop.open').forEach(p=>p.classList.remove('open')); ['sem-pill','dia-pill'].forEach(i=>{const p=$(i); if(p) p.setAttribute('aria-expanded','false');});}
 function cardTitulo(t){return [...document.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h2');return h&&h.textContent.trim().startsWith(t);});}
 function modoFuente(){
   const geo=FUENTE==='geotab';
@@ -864,7 +948,7 @@ document.querySelectorAll('#fuente-tabs button').forEach(b=>b.onclick=()=>{ if(F
   F.mes=F.mes?mesesSel().filter(m=>MESES.includes(m)).join(','):''; render(); });
 function render(){
   modoFuente(); telBoton(); drawMesTabs(); drawSemTabs(); drawDiaTabs(); try{drawIntv();}catch(e){console.error(e);}
-  const R=EV.filter(pasa), V=VJ.filter(pasaV); FILT=R;
+  const R=EV.filter(pasa), V=VJ.filter(pasaV); FILT=R; fbarUpd(R.length);
   const n=R.length, tot=n||1;
   // controles
   ['mes','placa','conductor','desp','zona','tipo','ruta','curva','estado','sev'].forEach(k=>{document.getElementById('f-'+k).value=F[k];});
@@ -1625,6 +1709,12 @@ $('int-desde').onchange=e=>{INT_UI.desde=e.target.value;drawIntv();};
 $('int-hasta').onchange=e=>{INT_UI.hasta=e.target.value;drawIntv();};
 $('int-recargar').onclick=()=>{INT_OK=false;intIniciar();};
 $('int-xlsx').onclick=intExcel;
+['sem','dia'].forEach(k=>{$(k+'-pill').onclick=e=>{const x=e.target.closest('[data-x]'); if(x){e.stopPropagation(); popCerrar(); set({[x.dataset.x]:''}); return;} popAbrir(k+'-pop',$(k+'-pill'));};});
+document.querySelectorAll('[data-limpiar]').forEach(b=>b.onclick=()=>set({[b.dataset.limpiar]:''}));
+document.querySelectorAll('.fpop [data-cerrar]').forEach(b=>b.onclick=popCerrar);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.fpop,#sem-pill,#dia-pill')) popCerrar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') popCerrar();});
+window.addEventListener('resize',()=>{segThumb('seg-fuente');segThumb('seg-mes');});
 armarTablero(); render(); intIniciar();
 
 </script></body></html>
