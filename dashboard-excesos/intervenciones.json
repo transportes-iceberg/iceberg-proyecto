@@ -314,5 +314,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|geotab|RODRIGUEZ CABALLERO NELSON RICARDO",
+  "fh": "2026-12-21 10:07",
+  "f": "geotab",
+  "c": "RODRIGUEZ CABALLERO NELSON RICARDO",
+  "p": "GUU990",
+  "a": "2026-12-14",
+  "b": "2026-12-20",
+  "per": "14 al 20 de diciembre",
+  "L": 7,
+  "n": 3,
+  "prev": 6,
+  "max": 70,
+  "lim": 66,
+  "sem": "verde",
+  "ruta": "Cali → Tocancipá",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
