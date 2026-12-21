@@ -188,5 +188,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|geotab|OCHOA RAMIREZ YERSON LEANDRO",
+  "fh": "2026-12-21 10:03",
+  "f": "geotab",
+  "c": "OCHOA RAMIREZ YERSON LEANDRO",
+  "p": "NUV513",
+  "a": "2026-12-14",
+  "b": "2026-12-20",
+  "per": "14 al 20 de diciembre",
+  "L": 7,
+  "n": 9,
+  "prev": 1,
+  "max": 68,
+  "lim": 66,
+  "sem": "rojo",
+  "ruta": "Itagüí → Yumbo",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
