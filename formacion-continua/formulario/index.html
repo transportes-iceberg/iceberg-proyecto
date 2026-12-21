@@ -46,7 +46,8 @@
   .sent{height:2px}
   .vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
   .vbox video,.vbox iframe,.vbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .vsin{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:16px;background:#1A1440}
+  .vsin{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:16px;background:#1A1440}
+  .vre{border:0;border-radius:10px;background:#fff;color:#1A1440;font:inherit;font-weight:800;padding:8px 14px;cursor:pointer}
   .mst{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;margin-top:9px;color:var(--slate)}.mst.ok{color:#166534}
   .mst .ck{width:24px;height:24px;border-radius:50%;background:#16A34A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}.mst .ck.p{background:#CBD5E1}
   .lockq{background:#F1F5F9;border:1.5px dashed #AEB8CC;border-radius:14px;padding:18px;text-align:center;color:var(--slate);font-weight:700;margin-bottom:12px}
@@ -157,11 +158,11 @@
       var k='MATERIAL '+(i+1)+' DE '+MAT.length+' · '+(m.tipo==='imagen'?'INFOGRAFÍA':'VIDEO');
       h+='<div class="fcard2 mcard2" data-i="'+i+'"><div class="kick">'+k+'</div>'+(m.titulo?'<div class="mtit2">'+esc(m.titulo)+'</div>':'');
       if(m.tipo==='imagen')h+='<button type="button" class="minfo" data-zoom="'+i+'" aria-label="Ampliar infografía"><img src="'+driveImg(m.id,1600)+'" alt="'+esc(m.titulo)+'" loading="lazy"><span class="z">🔍 Toca para ampliar</span></button><div class="sent" data-sent="'+i+'"></div>';
-      else h+='<div class="vbox" id="vb'+i+'">'+(navigator.onLine===false?'<div class="vsin">📵 Necesitas señal para ver este video.</div>':'')+'</div>';
+      else h+='<div class="vbox" id="vb'+i+'">'+(navigator.onLine===false&&m.tipo==='youtube'?'<div class="vsin">📵 Necesitas señal para ver este video.</div>':'')+'</div>';
       h+='<div class="mst" data-i="'+i+'"></div></div>';
     });
     $('f-mat').innerHTML=h;
-    MAT.forEach(function(m,i){estadoMat(i);if(navigator.onLine===false&&m.tipo!=='imagen')return;
+    MAT.forEach(function(m,i){estadoMat(i);if(navigator.onLine===false&&m.tipo==='youtube')return;
       if(m.tipo==='youtube')youtube(i);if(m.tipo==='video')videoDrive(i)});
     // infografía: vista al llegar al final
     // (se empieza a vigilar el final solo cuando la imagen ya cargó)
@@ -190,23 +191,36 @@
       events:{onStateChange:function(e){clearInterval(tm);
         if(e.data===YT.PlayerState.PLAYING)tm=setInterval(function(){seg(p.getCurrentTime(),p.getDuration())},700);
         if(e.data===YT.PlayerState.ENDED)seg(p.getDuration(),p.getDuration())}}})})(ytCola.shift())}}
+  // Video subido: se descarga una vez por la app (queda guardado para ver sin señal) y se reproduce aquí,
+  // así se controla que lo vean completo sin adelantar.
+  function cacheVideo(){return ('caches' in window)?caches.open('material-academia'):Promise.reject()}
+  function traerVideo(m,aviso){
+    var k='https://academia.local/video/'+m.id;
+    return cacheVideo().then(function(c){return c.match(k).then(function(r){if(r)return r.blob();return bajar().then(function(b){c.put(k,new Response(b,{headers:{'Content-Type':b.type}})).catch(function(){});return b})})},function(){return bajar()});
+    function bajar(){
+      if(navigator.onLine===false)return Promise.reject(new Error('sin'));
+      aviso('Descargando el video… (queda guardado en el celular)');
+      return fetch(E.endpoint,{method:'POST',body:JSON.stringify({accion:'material',id:m.id})}).then(function(r){return r.json()}).then(function(j){
+        if(!j.ok)throw new Error(j.mensaje||'no');var bin=atob(j.b64),u8=new Uint8Array(bin.length);for(var x=0;x<bin.length;x++)u8[x]=bin.charCodeAt(x);
+        return new Blob([u8],{type:j.mime||'video/mp4'})});
+    }
+  }
   function videoDrive(i){
     var m=MAT[i],box=$('vb'+i);
-    box.innerHTML='<video controls playsinline preload="metadata"'+(m.mini?' poster="'+driveImg(m.mini,960)+'"':'')+' src="https://drive.google.com/uc?export=download&id='+encodeURIComponent(m.id)+'"></video>';
-    var v=box.querySelector('video'),seg=seguidor(i,m.dur),max=0;
-    v.addEventListener('timeupdate',function(){if(v.currentTime<=max+2.5)max=Math.max(max,v.currentTime);seg(v.currentTime,v.duration||m.dur)});
-    v.addEventListener('seeking',function(){if(v.currentTime>max+1.5){v.currentTime=max}});
-    v.addEventListener('ended',function(){seg(v.duration,v.duration)});
-    v.addEventListener('error',function(){drivePreview(i)},{once:true});
-  }
-  // respaldo: reproductor de Drive; cuenta el tiempo con la pantalla visible
-  function drivePreview(i){
-    var m=MAT[i],box=$('vb'+i),dur=m.dur||60,seg=0,visible=true;
-    box.innerHTML='<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(m.id)+'/preview" allow="autoplay" allowfullscreen title="'+esc(m.titulo)+'"></iframe>';
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.6}).observe(box);
-    estadoMat(i,'Dale ▶ y déjalo reproducir completo ('+dtxt(dur)+')');
-    var t=setInterval(function(){if(VISTO[i])return clearInterval(t);if(document.visibilityState==='visible'&&visible){seg++;
-      if(seg>=dur)marcarVisto(i);else estadoMat(i,'Déjalo reproducir completo ('+dtxt(seg)+' de '+dtxt(dur)+')')}},1000);
+    box.innerHTML='<div class="vsin">⏳ Cargando video…</div>';
+    traerVideo(m,function(t){box.innerHTML='<div class="vsin">⏳ '+esc(t)+'</div>'}).then(function(b){
+      box.innerHTML='<video controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture'+(m.mini?' poster="'+driveImg(m.mini,960)+'"':'')+'></video>';
+      var v=box.querySelector('video'),seg=seguidor(i,m.dur),max=0;v.src=URL.createObjectURL(b);
+      v.addEventListener('timeupdate',function(){if(v.currentTime<=max+2.5)max=Math.max(max,v.currentTime);seg(v.currentTime,v.duration||m.dur)});
+      v.addEventListener('seeking',function(){if(v.currentTime>max+1.5)v.currentTime=max});
+      v.addEventListener('ratechange',function(){if(v.playbackRate>1)v.playbackRate=1});
+      v.addEventListener('ended',function(){seg(v.duration,v.duration)});
+      v.addEventListener('error',function(){box.innerHTML='<div class="vsin">Este video no se puede reproducir en este celular. Avísale a tu instructor.</div>'});
+    }).catch(function(e){
+      box.innerHTML='<div class="vsin">'+(e&&e.message==='sin'?'📵 Necesitas señal la primera vez para descargar este video.':'No se pudo cargar el video.')+
+        '<br><button type="button" class="vre">Reintentar</button></div>';
+      box.querySelector('.vre').onclick=function(){videoDrive(i)};
+    });
   }
   // zoom de la infografía
   $('f-mat').addEventListener('click',function(e){var b=e.target.closest('[data-zoom]');if(!b)return;var m=MAT[+b.dataset.zoom];
