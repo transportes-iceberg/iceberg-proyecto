@@ -209,5 +209,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|geotab|ALVAREZ NARANJO CRISTIAN DAVID",
+  "fh": "2026-12-21 10:03",
+  "f": "geotab",
+  "c": "ALVAREZ NARANJO CRISTIAN DAVID",
+  "p": "LUW750",
+  "a": "2026-12-14",
+  "b": "2026-12-20",
+  "per": "14 al 20 de diciembre",
+  "L": 7,
+  "n": 9,
+  "prev": 0,
+  "max": 74,
+  "lim": 66,
+  "sem": "rojo",
+  "ruta": "Cali → Tocancipá",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
