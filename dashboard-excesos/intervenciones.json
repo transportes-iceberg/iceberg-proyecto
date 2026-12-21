@@ -167,5 +167,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|geotab|MORALES  VERA ANDRES FELIPE",
+  "fh": "2026-12-21 10:02",
+  "f": "geotab",
+  "c": "MORALES  VERA ANDRES FELIPE",
+  "p": "NUV625",
+  "a": "2026-12-14",
+  "b": "2026-12-20",
+  "per": "14 al 20 de diciembre",
+  "L": 7,
+  "n": 18,
+  "prev": 20,
+  "max": 70,
+  "lim": 66,
+  "sem": "amarillo",
+  "ruta": "Tocancipá → Yumbo",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
