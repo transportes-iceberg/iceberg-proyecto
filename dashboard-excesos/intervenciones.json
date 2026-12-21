@@ -41,5 +41,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|frotcom|RAMIREZ ANGEL PEDRO PABLO",
+  "fh": "2026-12-21 09:30",
+  "f": "frotcom",
+  "c": "RAMIREZ ANGEL PEDRO PABLO",
+  "p": "LRN599",
+  "a": "2026-12-19",
+  "b": "2026-12-21",
+  "per": "19 al 21 de diciembre",
+  "L": 3,
+  "n": 8,
+  "prev": 0,
+  "max": 57,
+  "lim": 36,
+  "sem": "rojo",
+  "ruta": "Itagüí → Barranquilla",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
