@@ -62,6 +62,7 @@ a.wa:hover{text-decoration:underline}
 .tel-btn{margin-left:8px;white-space:nowrap}
 .mesbar{display:flex;align-items:center;gap:10px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
 .mesbar .tabs{flex-wrap:nowrap}
+.mesbar>.note{flex:none}
 .mesbar .tabs button{white-space:nowrap;font-weight:600}
 .chip{border-radius:999px;padding:4px 12px;background:var(--hover);border:1px solid var(--acc);color:var(--fg);font-size:12px;cursor:pointer;animation:pop .25s ease}
 .drawer{position:fixed;top:0;left:0;bottom:0;width:320px;max-width:88vw;z-index:60;background:var(--panel);border-right:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -178,7 +179,8 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
   <div class="chips" id="chips"></div>
   <div class="mesbar fuentebar"><span class="note" style="margin:0">GPS</span><div class="tabs" id="fuente-tabs" role="group" aria-label="Fuente de datos"><button type="button" data-v="frotcom" class="on">Frotcom · Curvas</button><button type="button" data-v="geotab">Geotab · Rectas</button></div></div>
  <div class="mesbar"><span class="note" style="margin:0" title="Puede elegir varios meses">Meses</span><div class="tabs" id="mes-tabs" role="group" aria-label="Filtrar por mes"></div></div>
- <div class="mesbar"><span class="note" style="margin:0" title="Puede elegir varias fechas">Días</span><div class="tabs" id="dia-tabs" role="group" aria-label="Filtrar por día del mes"></div></div>
+ <div class="mesbar"><span class="note" style="margin:0" title="Semana ISO (lunes a domingo), como ISO.NUM.DE.SEMANA en Excel. Puede elegir varias">Semanas</span><div class="tabs" id="sem-tabs" role="group" aria-label="Filtrar por semana ISO"></div></div>
+<div class="mesbar"><span class="note" style="margin:0" title="Puede elegir varias fechas">Días</span><div class="tabs" id="dia-tabs" role="group" aria-label="Filtrar por día del mes"></div></div>
  <div class="kpis" id="kpis"></div>
 
   <div class="card full">
@@ -518,7 +520,7 @@ const fI=L.format(',d'), f1=L.format(',.1f'), f2=L.format(',.2f');
 const ESCC = {A:'var(--crit)',B:'var(--warn)',C:'var(--mutedbar)'};
 const esc = p => p<0.5?'A':p<0.8?'B':'C';
 
-const F0 = {mes:'',desde:'',hasta:'',placa:'',conductor:'',desp:'',zona:'',tipo:'',ruta:'',curva:'',estado:'',sev:'',dia:'',hora:'',fdia:'',vel:''};
+const F0 = {mes:'',desde:'',hasta:'',placa:'',conductor:'',desp:'',zona:'',tipo:'',ruta:'',curva:'',estado:'',sev:'',dia:'',hora:'',fdia:'',vel:'',sem:''};
 let F = {...F0};
 const UI = {kmg:'zona', sortKm:['por_km',-1], dz:'eventos', pareto:'eventos', orden:'eventos', tend:'semana', evo:'total', sortSin:['dias',-1], sortCond:['eventos',-1], sortCurva:['eventos',-1], sortDet:['t',-1], qc:'', qv:'', qd:''};
 
@@ -531,8 +533,15 @@ function set(p){Object.assign(F,p);render();}
 const mesesSel=()=>F.mes?F.mes.split(','):[];
 const mesOk=m=>!F.mes||mesesSel().includes(m);
 const diasSel=()=>F.fdia?F.fdia.split(',').map(Number):[];
-const diaOk=t=>!F.fdia||diasSel().includes(t.getDate());
-const diasDatos=m=>F.fdia?new Set(EV.filter(r=>r.mes===m&&diaOk(r.t)).map(r=>r.fecha)).size:DIAS_MES.get(m);
+const semKey=d3.timeFormat('%G-W%V');
+const semSel=()=>F.sem?F.sem.split(','):[];
+const semOk=t=>!F.sem||semSel().includes(semKey(t));
+const semNum=k=>+k.split('-W')[1];
+function semRango(k){const [y,w]=k.split('-W').map(Number);const j4=new Date(y,0,4);const l=d3.timeMonday.floor(j4);const a=d3.timeWeek.offset(l,w-1),b=d3.timeDay.offset(a,6);const f=d=>d.getDate()+' '+MABR[d.getMonth()].toLowerCase();return a.getMonth()===b.getMonth()?a.getDate()+' al '+f(b):f(a)+' al '+f(b);}
+function semMulti(k){const sel=semSel(),i=sel.indexOf(k);if(i>=0)sel.splice(i,1);else sel.push(k);set({sem:sel.sort().join(',')});}
+function semTxt(){const ss=semSel(),varios=new Set(ss.map(k=>k.slice(0,4))).size>1;return ss.map(k=>varios?semNum(k)+' ('+k.slice(0,4)+')':String(semNum(k))).join(', ');}
+const diaOk=t=>(!F.fdia||diasSel().includes(t.getDate()))&&semOk(t);
+const diasDatos=m=>(F.fdia||F.sem)?new Set(EV.filter(r=>r.mes===m&&diaOk(r.t)).map(r=>r.fecha)).size:DIAS_MES.get(m);
 function diaMulti(d){const sel=diasSel(),i=sel.indexOf(d);if(i>=0)sel.splice(i,1);else sel.push(d);set({fdia:sel.sort((a,b)=>a-b).join(',')});}
 function mesTxt(){const ms=mesesSel(),varios=new Set(ms.map(m=>m.split('-')[1])).size>1;return ms.map(m=>varios?m:m.split('-')[0]).join(', ');}
 function mesMulti(m){const sel=mesesSel(),i=sel.indexOf(m);if(i>=0)sel.splice(i,1);else sel.push(m);set({mes:MESES.filter(x=>sel.includes(x)).join(',')});}
@@ -796,7 +805,7 @@ document.querySelectorAll('#km-tabs button').forEach(b=>b.onclick=()=>{UI.kmg=b.
   let tecleo=false; el.addEventListener('keydown',()=>{tecleo=true;}); el.addEventListener('paste',()=>{tecleo=true;});
   const limpiar=()=>{if(!tecleo&&el.value){el.value='';UI[k]='';render();}};
   [300,1200,3000].forEach(ms=>setTimeout(limpiar,ms)); el.addEventListener('change',()=>{if(!tecleo) limpiar();});});
-const NOM={desp:'Despachador',zona:'Zona',mes:'Mes',desde:'Desde',hasta:'Hasta',placa:'Placa',conductor:'Conductor',tipo:'Tipo',ruta:'Ruta',curva:'Curva',estado:'Cruce',sev:'Severidad',vel:'Velocidad',dia:'Día',hora:'Hora',fdia:'Fecha'};
+const NOM={desp:'Despachador',zona:'Zona',mes:'Mes',desde:'Desde',hasta:'Hasta',placa:'Placa',conductor:'Conductor',tipo:'Tipo',ruta:'Ruta',curva:'Curva',estado:'Cruce',sev:'Severidad',vel:'Velocidad',dia:'Día',hora:'Hora',fdia:'Fecha',sem:'Semana'};
 
 let FILT=[];
 document.getElementById('csv').onclick=()=>{
@@ -823,9 +832,18 @@ function drawMesTabs(){
   el.replaceChildren(mk('','Todos','Todos los meses'),...MESES.map(m=>{const [a,y]=m.split('-'),pc=mesParcial(m);
     return mk(m,a+(varios?' '+y.slice(2):'')+(pc?'*':''),m+(pc?' (mes parcial)':''));}));
 }
+function drawSemTabs(){
+  const el=document.getElementById('sem-tabs'); if(!el) return;
+  const sel=semSel(), hay=new Set(EV.filter(r=>mesOk(r.mes)).map(r=>semKey(r.t))); sel.forEach(k=>hay.add(k));
+  const varios=new Set([...hay].map(k=>k.slice(0,4))).size>1;
+  const mk=(v,txt,title)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.title=title;const on=v?sel.includes(v):!F.sem;b.className=on?'on':'';
+    b.setAttribute('aria-pressed',on);b.onclick=()=>v?semMulti(v):set({sem:''});return b;};
+  el.replaceChildren(mk('','Todas','Todas las semanas'),...[...hay].sort().map(k=>mk(k,'S'+semNum(k)+(varios?' '+k.slice(2,4):''),'Semana '+semNum(k)+' de '+k.slice(0,4)+' · '+semRango(k))));
+  if(!drawSemTabs.ya&&hay.size){drawSemTabs.ya=true; const bar=el.parentElement; requestAnimationFrame(()=>{bar.scrollLeft=bar.scrollWidth;});}
+}
 function drawDiaTabs(){
   const el=document.getElementById('dia-tabs'); if(!el) return;
-  const sel=diasSel(), hay=new Set(EV.filter(r=>mesOk(r.mes)).map(r=>r.t.getDate())); sel.forEach(d=>hay.add(d));
+  const sel=diasSel(), hay=new Set(EV.filter(r=>mesOk(r.mes)&&semOk(r.t)).map(r=>r.t.getDate())); sel.forEach(d=>hay.add(d));
   const mk=(v,txt,title)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.title=title;const on=v?sel.includes(v):!F.fdia;b.className=on?'on':'';
     b.setAttribute('aria-pressed',on);b.onclick=()=>v?diaMulti(v):set({fdia:''});return b;};
   el.replaceChildren(mk(0,'Todos','Todos los días'),...[...hay].sort((a,b)=>a-b).map(d=>mk(d,String(d),'Día '+d+' del mes')));
@@ -845,7 +863,7 @@ document.querySelectorAll('#fuente-tabs button').forEach(b=>b.onclick=()=>{ if(F
   F={...F,curva:'',tipo:'',sev:'',estado:'',vel:''}; construir(); initFiltros();
   F.mes=F.mes?mesesSel().filter(m=>MESES.includes(m)).join(','):''; render(); });
 function render(){
-  modoFuente(); telBoton(); drawMesTabs(); drawDiaTabs(); try{drawIntv();}catch(e){console.error(e);}
+  modoFuente(); telBoton(); drawMesTabs(); drawSemTabs(); drawDiaTabs(); try{drawIntv();}catch(e){console.error(e);}
   const R=EV.filter(pasa), V=VJ.filter(pasaV); FILT=R;
   const n=R.length, tot=n||1;
   // controles
@@ -857,12 +875,12 @@ function render(){
   document.querySelectorAll('#dz-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===UI.dz));
   {const nf=Object.keys(F).filter(k=>F[k]!==F0[k]).length;const bd=document.getElementById('nfil');bd.textContent=nf;bd.hidden=!nf;}
   const ch=document.getElementById('chips');ch.replaceChildren(...Object.keys(F).filter(k=>F[k]!==F0[k]).map(k=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=k==='unicos'?'Incluye duplicados del GPS ✕':`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='vel'?F[k].split(',').join(', ')+' km/h':k==='fdia'?F[k].split(',').join(', '):F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
+    const b=document.createElement('button');b.className='chip';b.textContent=k==='unicos'?'Incluye duplicados del GPS ✕':`${NOM[k]}: ${k==='unicos'?'sí':k==='hora'?F[k]+':00':k==='mes'?mesTxt():k==='vel'?F[k].split(',').join(', ')+' km/h':k==='fdia'?F[k].split(',').join(', '):k==='sem'?semTxt():F[k]} ✕`;b.onclick=()=>set({[k]:F0[k]});return b;}));
 
   // agregados
   const km=d3.sum(V,v=>v.kms);
   let dias;
-  if(F.desde||F.hasta||F.fdia){dias=new Set(EV.filter(r=>mesOk(r.mes)&&diaOk(r.t)&&(!F.desde||r.fecha>=F.desde)&&(!F.hasta||r.fecha<=F.hasta)).map(r=>r.fecha)).size||1;}
+  if(F.desde||F.hasta||F.fdia||F.sem){dias=new Set(EV.filter(r=>mesOk(r.mes)&&diaOk(r.t)&&(!F.desde||r.fecha>=F.desde)&&(!F.hasta||r.fecha<=F.hasta)).map(r=>r.fecha)).size||1;}
   else dias=F.mes?d3.sum(mesesSel(),m=>DIAS_MES.get(m)||0)||1:d3.sum(DIAS_MES.values());
   const sev=R.filter(r=>r.sev!=='LEVE').length;
   const kp=[['Eventos',fI(n),''],['Eventos por día',f1(n/dias),`${fI(dias)} días`],
@@ -897,14 +915,15 @@ function render(){
     const mi=m=>{const [a,yy]=m.split('-');return [MN[MABR.indexOf(a)],yy];};
     const ms=MESES.filter(m=>mesesSel().includes(m)), ds=diasSel(), anos=new Set(ms.map(m=>m.split('-')[1]));
     const mesesTxt=ms.length?(anos.size===1?y(ms.map(m=>mi(m)[0]))+' de '+[...anos][0]:y(ms.map(m=>mi(m).join(' de ')))):'';
-    let per;
-    if(ds.length) per=(ds.length===1?'Día ':'Días ')+y(ds.map(String))+' de '+(ms.length?mesesTxt:'cada mes');
+    let per; const ss=semSel();
+    if(ss.length){per=(ss.length===1?'Semana '+semTxt()+' ('+semRango(ss[0])+')':'Semanas '+y(semTxt().split(', '))); if(ms.length) per+=' · '+mesesTxt; if(ds.length) per+=' · '+(ds.length===1?'día ':'días ')+y(ds.map(String));}
+    else if(ds.length) per=(ds.length===1?'Día ':'Días ')+y(ds.map(String))+' de '+(ms.length?mesesTxt:'cada mes');
     else if(ms.length) per=mesesTxt.charAt(0).toUpperCase()+mesesTxt.slice(1);
     else {const [a,b]=d3.extent(EV,r=>r.t); per='Todo el periodo · '+(a?d3.timeFormat('%d/%m')(a)+' al '+d3.timeFormat('%d/%m/%Y')(b):'');}
     {const fx=x=>x.split('-').reverse().join('/');
-     if((F.desde||F.hasta)&&!ms.length&&!ds.length) per=F.desde&&F.desde===F.hasta?'Día '+fx(F.desde):F.desde&&F.hasta?`Del ${fx(F.desde)} al ${fx(F.hasta)}`:F.desde?'Desde el '+fx(F.desde):'Hasta el '+fx(F.hasta);
+     if((F.desde||F.hasta)&&!ms.length&&!ds.length&&!ss.length) per=F.desde&&F.desde===F.hasta?'Día '+fx(F.desde):F.desde&&F.hasta?`Del ${fx(F.desde)} al ${fx(F.hasta)}`:F.desde?'Desde el '+fx(F.desde):'Hasta el '+fx(F.hasta);
      else if(F.desde||F.hasta) per+=` · ${F.desde?'desde '+fx(F.desde):''}${F.desde&&F.hasta?' ':''}${F.hasta?'hasta '+fx(F.hasta):''}`;}
-    const otros=Object.keys(F).filter(k=>F[k]!==F0[k]&&!['mes','fdia','desde','hasta'].includes(k)).map(k=>`${NOM[k]||k}: ${k==='hora'?F[k]+':00':F[k]}`);
+    const otros=Object.keys(F).filter(k=>F[k]!==F0[k]&&!['mes','fdia','desde','hasta','sem'].includes(k)).map(k=>`${NOM[k]||k}: ${k==='hora'?F[k]+':00':F[k]}`);
     const nd=new Set(R.map(r=>r.fecha)).size;
     ctx.replaceChildren(`${per} · ${fI(nd)} ${nd===1?'día':'días'} con eventos · ${fI(n)} eventos`);
     if(otros.length){const sp=document.createElement('span');sp.textContent=` (filtro: ${otros.join(' · ')})`;ctx.appendChild(sp);}
@@ -1068,7 +1087,7 @@ function drawPlacas(all){
       d.kms?`${fI(d.kms)} km · ${f2(d.por_1000km)} por 1.000 km`:'Sin km en manifiestos','Clic para filtrar'],click:d=>toggle('placa',d.placa)});
 }
 function evoDatos(){
-  const keep=F; F={...F,mes:'',desde:'',hasta:'',fdia:''}; const R=EV.filter(pasa); F=keep;
+  const keep=F; F={...F,mes:'',desde:'',hasta:'',fdia:'',sem:''}; const R=EV.filter(pasa); F=keep;
   const [t0,t1]=d3.extent(EV,r=>r.t);
   const by=d3.group(R,r=>r.mes), primero=new Map();
   R.forEach(r=>{const k=mesKey(r.mes),p=primero.get(r.placa); if(p==null||k<p) primero.set(r.placa,k);});
