@@ -453,17 +453,20 @@
   function ytId(u){u=String(u||'').trim();var m=u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([-\w]{11})/);return m?m[1]:(/^[-\w]{11}$/.test(u)?u:null)}
   function miniDe(m){return m.tipo==='youtube'?'https://i.ytimg.com/vi/'+m.yt+'/mqdefault.jpg':m.mini?driveImg(m.mini,240):m.id&&m.tipo==='imagen'?driveImg(m.id,240):''}
   function durTxt(s){s=Math.round(s||0);return s?Math.floor(s/60)+':'+('0'+s%60).slice(-2):''}
+  // Subida con fetch simple (sin aviso previo del navegador, que Google no acepta).
+  // El avance se estima por tiempo, porque fetch no informa cuánto ha enviado.
   function subir(blob,nombre,prog){
     return new Promise(function(ok,mal){
       var fr=new FileReader();fr.onerror=function(){mal(new Error('No se pudo leer el archivo.'))};
       fr.onload=function(){
-        var b64=String(fr.result).split(',')[1],x=new XMLHttpRequest();
-        x.open('POST',Escuela.endpoint);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
-        x.upload.onprogress=function(e){if(e.lengthComputable&&prog)prog(Math.round(e.loaded*100/e.total))};
-        x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.error==='sesion'){salir(j.mensaje);return mal(new Error(j.mensaje))}
-          if(!j.ok)return mal(new Error(j.mensaje||j.error||'No se pudo subir.'));ok(j.id)}catch(e){mal(new Error('Respuesta no válida al subir.'))}};
-        x.onerror=function(){mal(new Error('Sin conexión al subir el archivo.'))};
-        x.send(JSON.stringify({accion:'panel_material_subir',token:ses(TK),mime:blob.type,nombre:nombre,b64:b64}));
+        var b64=String(fr.result).split(',')[1],t0=Date.now(),mb=blob.size/1048576,est=Math.max(2,mb*2.5+2);
+        var tm=prog?setInterval(function(){prog(Math.min(92,Math.round((Date.now()-t0)/1000/est*92)))},400):null;
+        fetch(Escuela.endpoint,{method:'POST',body:JSON.stringify({accion:'panel_material_subir',token:ses(TK),mime:blob.type,nombre:nombre,b64:b64})})
+          .then(function(r){return r.json()}).then(function(j){clearInterval(tm);
+            if(j.error==='sesion'){salir(j.mensaje);return mal(new Error(j.mensaje))}
+            if(!j.ok)return mal(new Error(j.mensaje||(j.error==='acción desconocida'?'Falta actualizar el código de Apps Script (versión 11).':j.error)||'No se pudo subir.'));
+            if(prog)prog(100);ok(j.id)})
+          .catch(function(){clearInterval(tm);mal(new Error(navigator.onLine===false?'Sin señal: conéctate para subir el archivo.':'No se pudo subir el archivo. Revisa la conexión e intenta de nuevo.'))});
       };
       fr.readAsDataURL(blob);
     });
