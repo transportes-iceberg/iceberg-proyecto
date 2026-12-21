@@ -293,5 +293,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|geotab|DAZA TELLEZ YOLMAN SANTIAGO",
+  "fh": "2026-12-21 10:06",
+  "f": "geotab",
+  "c": "DAZA TELLEZ YOLMAN SANTIAGO",
+  "p": "JOU934",
+  "a": "2026-12-14",
+  "b": "2026-12-20",
+  "per": "14 al 20 de diciembre",
+  "L": 7,
+  "n": 4,
+  "prev": 4,
+  "max": 68,
+  "lim": 66,
+  "sem": "amarillo",
+  "ruta": "Tocancipá → Bogotá 3 Ejes",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
