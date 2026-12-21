@@ -632,18 +632,18 @@ function hbar(el,rows,o){
 }
 
 // ---------- tarjeta y mensaje por conductor (HSEQ) ----------
-const TJ_CSS = `.tj{width:1080px;height:1350px;background:linear-gradient(170deg,#E9EEFF,#D6DFFA);display:flex;flex-direction:column;overflow:hidden;font-family:'Segoe UI',Roboto,'Noto Sans','DejaVu Sans',Arial,sans-serif;color:#1A1440;box-sizing:border-box}
+const TJ_CSS = `.tj{width:1080px;height:1080px;background:linear-gradient(170deg,#E9EEFF,#D6DFFA);display:flex;flex-direction:column;overflow:hidden;font-family:'Segoe UI',Roboto,'Noto Sans','DejaVu Sans',Arial,sans-serif;color:#1A1440;box-sizing:border-box}
 .tj *{box-sizing:border-box}
-.tj-top{background:linear-gradient(135deg,#24106E,#2F4FD0 110%);color:#fff;padding:30px 56px 26px;display:flex;align-items:center;justify-content:space-between}
-.tj-a{font-size:22px;letter-spacing:3px;font-weight:800;opacity:.85}.tj-h{font-size:58px;font-weight:900;line-height:1.05;margin-top:6px}
+.tj-top{background:linear-gradient(135deg,#24106E,#2F4FD0 110%);color:#fff;padding:26px 48px 24px;display:flex;align-items:center;justify-content:space-between}
+.tj-a{font-size:22px;letter-spacing:3px;font-weight:800;opacity:.85}.tj-h{font-size:66px;font-weight:900;line-height:1.05;margin-top:6px}
 .tj-pl{display:inline-block;font-size:30px;background:#FFC20E;color:#1A1440;padding:4px 16px;border-radius:12px;margin-left:12px;vertical-align:middle;box-shadow:0 4px 0 #C98F00}
 .tj-cal{display:flex;flex-direction:column;align-items:center;background:#fff;color:#1A1440;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 #120A4A;min-width:170px;flex:none}
 .tj-cm{background:#E5533D;color:#fff;width:100%;text-align:center;font-size:22px;font-weight:900;padding:4px 10px;letter-spacing:2px}.tj-cd{font-size:44px;font-weight:900;padding:4px 14px 8px;white-space:nowrap}
-.tj-body{padding:26px 48px 30px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.tj-body{padding:22px 40px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .tj-p3{background:linear-gradient(180deg,#fff,#F5F7FF);border-radius:28px;box-shadow:0 2px 0 #fff inset,0 6px 0 #C9D3F2,0 16px 30px rgba(36,16,110,.16)}
-.tj-sem{display:flex;align-items:center;gap:28px;padding:18px 34px}.tj-w{font-size:84px;font-weight:900;line-height:1}.tj-ss{font-size:34px;font-weight:800;margin-top:10px;color:#1A1440}
-.tj-tiles{display:flex;gap:18px}.tj-tile{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 10px 18px}
-.tj-n{font-size:76px;font-weight:900;line-height:1;margin-top:4px}.tj-l{font-size:28px;font-weight:800;color:#5A6275;margin-top:4px;text-align:center;line-height:1.1}
+.tj-sem{display:flex;align-items:center;gap:26px;padding:12px 34px}.tj-w{font-size:84px;font-weight:900;line-height:1}.tj-ss{font-size:34px;font-weight:800;margin-top:10px;color:#1A1440}
+.tj-tiles{display:flex;gap:18px}.tj-tile{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px 16px}
+.tj-cu{font-size:22px;font-weight:800;color:#1B1F3B;margin-top:8px;text-align:center}.tj-do{font-size:21px;font-weight:700;color:#5A6275;margin-top:4px;text-align:center;line-height:1.15}.tj-n{font-size:76px;font-weight:900;line-height:1;margin-top:4px}.tj-l{font-size:28px;font-weight:800;color:#5A6275;margin-top:4px;text-align:center;line-height:1.1}
 .tj-row2{display:flex;gap:18px}.tj-bar{flex:1.1;display:flex;justify-content:center;padding:10px}
 .tj-rts{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 20px}
 .tj-rt{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;line-height:1.1}.tj-rt b{margin-left:auto;background:#24106E;color:#fff;border-radius:16px;padding:2px 14px;font-size:30px;box-shadow:0 3px 0 #0E0738}
@@ -698,7 +698,7 @@ function velocimetroTJ(vel,lim,vmax=90){
 const TJ_MONTE='<svg xmlns="http://www.w3.org/2000/svg" width="120" height="92" viewBox="0 0 120 92"><path d="M6 88 L48 14 L48 88 Z" fill="#A9CBFF"/><path d="M48 14 L90 88 L48 88 Z" fill="#3E72DA"/><path d="M48 14 L58 32 L48 38 L38 32 Z" fill="#fff"/><path d="M72 40 L114 88 L84 88 Z" fill="#2A4FB8"/><path d="M72 40 L84 88 L60 88 Z" fill="#6FA0F5"/></svg>';
 const escTJ=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const TJ_COL={rojo:['#E5533D','#B83A28','¡OJO!'],amarillo:['#FFC20E','#C98F00','CUIDADO'],verde:['#2EB872','#1E8F53','¡VAS BIEN!']};
-const TJ_FRASE={rojo:['Baja la velocidad<br>en las curvas','No pases<br>de 66 km/h'],amarillo:['Vas cerca del límite<br>en las curvas','Vas cerca<br>del tope'],verde:['Sigue así<br>en las curvas','Sigue así<br>en carretera']};
+const TJ_FRASE={rojo:['Baja la velocidad<br>en las curvas','No pases<br>de 65 km/h'],amarillo:['Vas cerca del límite<br>en las curvas','Vas cerca<br>del tope'],verde:['Sigue así<br>en las curvas','Sigue así<br>en carretera']};
 const TJ_TILDES={Tocancipa:'Tocancipá',Itagui:'Itagüí',Bogota:'Bogotá',Ibague:'Ibagué',Medellin:'Medellín',Monteria:'Montería',Cucuta:'Cúcuta',Chiquinquira:'Chiquinquirá',Simijaca:'Simijacá',Sibate:'Sibaté',Fusagasuga:'Fusagasugá',Bucaramanga:'Bucaramanga',Giron:'Girón',Cienaga:'Ciénaga',Malambo:'Malambo'};
 function rutaTJ(r){return String(r||'').replace(/ TEV$/,'').trim().split(/\s+-\s+/).map(p=>p.toLowerCase().split(/\s+/).map((w,i)=>{if(i&&/^(de|del|la|las|los|el|y)$/.test(w))return w;const t=w.charAt(0).toUpperCase()+w.slice(1);return TJ_TILDES[t]||t;}).join(' '));}
 function semaforoTJ(d){
@@ -741,20 +741,25 @@ function barrasTJ(bk){const W=430,H=190,base=150,k=bk.length,bw=Math.max(26,Math
     o+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#FFC20E"/><path d="M${x+bw} ${y} L${x+bw+dx} ${y-dy} L${x+bw+dx} ${base-dy} L${x+bw} ${base} Z" fill="#C98F00"/><path d="M${x} ${y} L${x+dx} ${y-dy} L${x+bw+dx} ${y-dy} L${x+bw} ${y} Z" fill="#FFE68A"/>`+
       `<text x="${x+bw/2+dx/2}" y="${y-dy-10}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#1A1440" font-family="${TJF}">${b.n}</text><text x="${x+bw/2}" y="${base+32}" text-anchor="middle" font-size="${fl}" font-weight="700" fill="#5A6275" font-family="${TJF}">${b.l}</text>`;});
   return o+'</svg>';}
+// Saludo según la hora en que se genera la tarjeta
+function saludoTJ(){const h=new Date().getHours();return h<12?'Buenos días':h<18?'Buenas tardes':'Buenas noches';}
+// Límite que se muestra al conductor (política del cliente). Los registros se cuentan con la tolerancia interna (> 66).
+const TJ_DIA=['dom','lun','mar','mié','jue','vie','sáb'],TJ_MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function cuandoTJ(t){let h=t.getHours(),m=String(t.getMinutes()).padStart(2,'0'),ap=h<12?'a. m.':'p. m.';h=h%12||12;return `${TJ_DIA[t.getDay()]} ${t.getDate()} ${TJ_MES[t.getMonth()]} · ${h}:${m} ${ap}`;}
+function dondeTJ(r,geo){let x=geo?(r.ruta||''):(r.curva||'');if(!x||x.startsWith('(')||x==='Sin dato')return '';if(geo)x=rutaTJ(x).map(y=>y.replace(/\s+(Urbanero\s+)?\d+\s*Ejes.*$/i,'')).join(' → ');return '📍 '+escTJ(x);}
+function curvaPolTJ(tipo){const t=String(tipo||'').toLowerCase();return /contracurva/.test(t)?[25,'contracurva']:/cerrada/.test(t)?[25,'curva cerrada']:/volcamiento/.test(t)?[25,'zona de volcamiento']:/abierta/.test(t)?[35,'curva abierta']:[35,'la curva'];}
+const TJ_LIM_POLITICA=65;
+function topeTJ(n){return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="#fff" stroke="#E5533D" stroke-width="14"/><text x="64" y="${n>99?80:82}" text-anchor="middle" font-size="${n>99?44:54}" font-weight="900" fill="#1A1440" font-family="${TJF}">${n}</text></svg>`;}
 function tarjetaHTML(d){
-  const e=semaforoTJ(d),[c,cd,pal]=TJ_COL[e],geo=d.geo,dif=d.hayPrev?d.n-d.prev:null,lim=geo?66:d.max.lim,[cm,cdd]=calTJ(d);
+  const e=semaforoTJ(d),[c,cd,pal]=TJ_COL[e],geo=d.geo,[limC,nomC]=curvaPolTJ(d.max.tipo),lim=geo?TJ_LIM_POLITICA:limC,[cm,cdd]=calTJ(d);
   const rts=d.rutas.slice(0,2).map(([r,v])=>`<div class="tj-rt">${TJ_CAMION}<span>${rutaTJ(r).map(escTJ).join('<br>→ ')}</span><b>${v}</b></div>`).join('')||`<div class="tj-rt">${TJ_CAMION}<span>Sin ruta<br>registrada</span></div>`;
-  const tips=(geo?[['tope','66 es<br>el tope'],['bajada','En bajada,<br>freno motor'],['escudo','Sin<br>afán']]:[['pie','Suelta<br>antes'],['motor','Freno de<br>motor'],['tortuga','Entra<br>despacio']]).map(([k,t])=>`<div class="tj-tp">${pictTJ(k)}<div>${t}</div></div>`).join('');
-  const difCol=dif==null?'#5A6275':dif>0?'#E5533D':dif<0?'#1E8F53':'#C98F00';
-  const tile3=dif==null?`<div class="tj-tile tj-p3">${flechaTJ(0)}<div class="tj-n" style="color:#5A6275">—</div><div class="tj-l">sin datos<br>anteriores</div></div>`
-    :`<div class="tj-tile tj-p3">${flechaTJ(dif)}<div class="tj-n" style="color:${difCol}">${dif>0?'+':''}${fI(dif)}</div><div class="tj-l">vs. ${d.L===1?'día':'días'}<br>anteriores</div></div>`;
-  return `<div class="tj"><div class="tj-top"><div><div class="tj-a">ICEBERG · HSEQ</div><div class="tj-h">¡Hola, ${escTJ(nomPila(d.c))}!<span class="tj-pl">${escTJ(d.placas.slice(0,2).join(', '))}</span></div></div><div class="tj-cal"><div class="tj-cm">${cm}</div><div class="tj-cd">${cdd}</div></div></div>
+  const tile3=`<div class="tj-tile tj-p3">${topeTJ(lim)}<div class="tj-l" style="color:#B83A28;margin-top:10px">${geo?lim+' km/h<br>es el tope':'tope en<br>'+nomC}</div></div>`;
+  return `<div class="tj"><div class="tj-top"><div><div class="tj-a">ICEBERG · HSEQ</div><div class="tj-h">¡${saludoTJ()}, ${escTJ(nomPila(d.c))}!<span class="tj-pl">${escTJ(d.placas.slice(0,2).join(', '))}</span></div></div><div class="tj-cal"><div class="tj-cm">${cm}</div><div class="tj-cd">${cdd}</div></div></div>
 <div class="tj-body">
 <div class="tj-sem tj-p3" style="background:linear-gradient(90deg,${c}22,#fff 60%)">${posteTJ(e)}${caraTJ(e)}<div><div class="tj-w" style="color:${cd}">${pal}</div><div class="tj-ss">${TJ_FRASE[e][geo?1:0]}</div></div></div>
-<div class="tj-tiles"><div class="tj-tile tj-p3">${senalTJ(geo)}<div class="tj-n">${fI(d.n)}</div><div class="tj-l">${geo?'registros<br>sobre 66':'excesos<br>en curva'}</div></div>
-<div class="tj-tile tj-p3">${velTJ(d.max.vel,lim)}<div class="tj-n" style="color:#E5533D">${d.max.vel}</div><div class="tj-l">km/h máx.<br><span style="color:#1E8F53">límite ${lim}</span></div></div>${tile3}</div>
+<div class="tj-tiles"><div class="tj-tile tj-p3">${senalTJ(geo)}<div class="tj-n">${fI(d.n)}</div><div class="tj-l">${geo?'registros<br>de exceso':'excesos<br>en curva'}</div></div>
+<div class="tj-tile tj-p3"><div class="tj-l" style="color:#5A6275;font-size:24px">tu registro<br>más alto</div><div class="tj-n" style="color:#E5533D;margin-top:6px">${d.max.vel}<span style="font-size:30px"> km/h</span></div><div class="tj-cu">${cuandoTJ(d.max.t)}</div><div class="tj-do">${dondeTJ(d.max,geo)}</div></div>${tile3}</div>
 <div class="tj-row2"><div class="tj-bar tj-p3">${barrasTJ(d.buckets)}</div><div class="tj-rts tj-p3">${rts}</div></div>
-<div class="tj-tips tj-p3">${tips}</div>
 <div class="tj-pie"><div>HSEQ · <b>Alejandro Morales</b></div><div class="tj-lema">Llega bien ✓</div></div></div></div>`;
 }
 function mensajeTJ(d){
@@ -765,15 +770,15 @@ function mensajeTJ(d){
     const mas=v[0]?`, la mayoría a ${v[0][0]} km/h`:'';
     const crit=d.vels.get('> 71')||0;
     const ruta=d.rutas[0]?` Sobre todo en la ruta ${rutaTJ(d.rutas[0][0]).join(' → ')}.`:'';
-    cuerpo=`vimos ${d.n} ${d.n===1?'registro':'registros'} por encima de 66 km/h en recta con la ${placa}${mas}.${ruta} Tu registro más alto fue ${mx.vel} km/h${crit?` (${crit} por encima de 71)`:''}.`;
+    cuerpo=`vimos ${d.n} ${d.n===1?'registro':'registros'} por encima del límite de ${TJ_LIM_POLITICA} km/h en recta con la ${placa}${mas}.${ruta} Tu registro más alto fue ${mx.vel} km/h, el ${cuandoTJ(mx.t).replace(' · ',' a las ')}${crit?` (${crit} por encima de 71)`:''}.`.replace('m..','m.');
   } else {
     const rr=d.rutas[0]?` Donde más se repitió fue en la ruta ${rutaTJ(d.rutas[0][0]).join(' → ')} (${d.rutas[0][1]}).`:'';
-    cuerpo=`vimos ${d.n} ${d.n===1?'exceso':'excesos'} de velocidad en curva con la ${placa}.${rr} Tu velocidad más alta fue ${mx.vel} km/h, donde el límite era ${mx.lim}.`;
+    cuerpo=`vimos ${d.n} ${d.n===1?'exceso':'excesos'} de velocidad en curva con la ${placa}.${rr} Tu velocidad más alta fue ${mx.vel} km/h, en una ${curvaPolTJ(mx.tipo)[1].replace('la curva','curva').replace('zona de volcamiento','zona de volcamiento')} donde el tope es ${curvaPolTJ(mx.tipo)[0]} km/h.`;
   }
-  return `¡Hola, ${nomPila(d.c)}! ¿Cómo vas en carretera? Te escribe Alejandro Morales, de HSEQ de Transportes Iceberg.\n\nRevisando el GPS del ${d.per}, ${cuerpo}\n\nSabemos que el tiempo apremia, pero en esos tramos bajar unos km/h hace toda la diferencia: tú llegas, la carga llega y todos volvemos a casa. Cualquier cosa que notes en la vía, cuéntanos. ¡Gracias y buen viaje!`;
+  return `¡${saludoTJ()}, ${nomPila(d.c)}! ¿Cómo vas en carretera? Te escribe Alejandro Morales, de HSEQ de Transportes Iceberg.\n\nRevisando el GPS del ${d.per}, ${cuerpo}\n\nSabemos que el tiempo apremia, pero en esos tramos bajar unos km/h hace toda la diferencia: tú llegas, la carga llega y todos volvemos a casa. Cualquier cosa que notes en la vía, cuéntanos. ¡Gracias y buen viaje!`;
 }
 async function tarjetaPNG(d){
-  const W=1080,H=1350;
+  const W=1080,H=1080;
   const tmp=document.createElement('div'); tmp.innerHTML=`<style>${TJ_CSS}</style>${tarjetaHTML(d)}`;
   const xh=new XMLSerializer().serializeToString(tmp);
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}">${xh}</foreignObject></svg>`;
