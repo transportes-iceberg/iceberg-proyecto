@@ -222,6 +222,9 @@ body.escuela main{padding:0 0 30px}
       cont.appendChild(sec);
     });
     document.getElementById('fc-vacio').hidden=vis>0;
+    // precarga las infografías para que se vean sin señal
+    if(navigator.onLine!==false)((cfg&&cfg.formularios)||[]).filter(E.vigente).forEach(function(f){(f.material||[]).forEach(function(m){
+      if(m.tipo==='imagen'){new Image().src='https://lh3.googleusercontent.com/d/'+m.id+'=w1600'}})});
   }
   aplicarConfig(E.configGuardada());
   E.config(true).then(aplicarConfig);

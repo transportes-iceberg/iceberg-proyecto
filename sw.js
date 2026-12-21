@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-17-f00934';
+const VERSION = '2026-12-21-135cc2';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -12,7 +12,7 @@ const FILES = {
 "formacion-continua/assets/fc.css": "27247212c9",
 "formacion-continua/curvas-costa/index.html": "cf932ee5f0",
 "formacion-continua/descanso/index.html": "5302ce5a78",
-"formacion-continua/formulario/index.html": "9bb7d49aed",
+"formacion-continua/formulario/index.html": "a0d18b0a0c",
 "formacion-continua/img/a_acompanante.png": "4cf1acf204",
 "formacion-continua/img/a_celular.png": "8e77e9ba06",
 "formacion-continua/img/a_cinturon.png": "606dbcb7f4",
@@ -64,13 +64,13 @@ const FILES = {
 "formacion-continua/img/tinto.png": "05c863fad5",
 "formacion-continua/img/trabajo.png": "4c84c12595",
 "formacion-continua/img/tracto.png": "f141655243",
-"formacion-continua/index.html": "2f0b856023",
+"formacion-continua/index.html": "4c5733e31b",
 "img/logo.png": "532a976e66",
 "img/portada.jpg": "d704631e91",
 "index.html": "2358e0d428",
 "modulo1/assets/app.css": "6b2585e347",
 "modulo1/assets/app.js": "906957eff7",
-"modulo1/assets/constancia.js": "485a5e1b71",
+"modulo1/assets/constancia.js": "479ab3aea3",
 "modulo1/assets/escuela.js": "4a8c19e8e6",
 "modulo1/assets/evaluaciones.js": "41ebd88777",
 "modulo1/evaluacion/index.html": "4452463faa",
@@ -349,7 +349,7 @@ const FILES = {
 "modulo3/video/acople.mp4": "3c556f185d",
 "modulo3/video/ejes_elevables.jpg": "9f7939eb20",
 "modulo3/video/ejes_elevables.mp4": "77468bac19",
-"panel/index.html": "a1f4677983",
+"panel/index.html": "41cd298acd",
 "panel/lib/qrcode.js": "4c79be1679",
 "plan-padrino/assets/padrino.css": "319f818e31",
 "plan-padrino/compromiso/index.html": "9ac001612e",
@@ -474,6 +474,18 @@ async function conRango(req, res) {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // Material de formularios (infografías en Drive y portadas de YouTube): se guarda al verlo para usar sin señal
+  const h = new URL(req.url).hostname;
+  if (h === 'lh3.googleusercontent.com' || h === 'i.ytimg.com') {
+    e.respondWith((async () => {
+      const c = await caches.open('material-academia');
+      const r = await c.match(req.url);
+      if (r) return r;
+      try { const n = await fetch(req); if (n.ok || n.type === 'opaque') c.put(req.url, n.clone()); return n; }
+      catch (err) { return new Response('', { status: 504 }); }
+    })());
+    return;
+  }
   const p = rutaDe(req.url);
   if (!p) return;                                     // fuera de la Academia: red normal
   e.respondWith((async () => {

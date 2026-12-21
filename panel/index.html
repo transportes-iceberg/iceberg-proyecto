@@ -107,6 +107,15 @@
   .dist{margin:8px 0 2px;font-size:13.5px}.dist .b{display:flex;align-items:center;gap:8px;margin:4px 0}.dist .b span:first-child{flex:0 0 44%;overflow:hidden;text-overflow:ellipsis}
   .dist .b i{display:block;height:12px;border-radius:6px;background:var(--teal);min-width:2px}.dist .b em{font-style:normal;font-weight:800;font-size:12.5px;white-space:nowrap}
   .dist .b.ok i{background:#16A34A}
+  .mat{display:flex;gap:10px;align-items:center;border:1.5px solid #E3EAF3;border-radius:12px;padding:8px;margin-bottom:8px}
+  .mat img,.mat .mph{width:84px;height:60px;object-fit:cover;border-radius:8px;flex:none;background:#EEF2F8;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .mat .i{flex:1;min-width:0}.mat small{display:block;color:var(--slate);font-size:12px}.mat b{display:block;font-size:14px}
+  .mat .mtit{width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid #E3EAF3;padding:3px 0;font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:transparent}
+  .tagm{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:#E8F3FC;color:#24106E}
+  .macs{display:flex;flex-direction:column;gap:2px}.macs button{border:0;background:#F3F6FB;border-radius:7px;padding:4px 8px;cursor:pointer;font-size:13px}
+  .prog{height:7px;background:#E6ECF5;border-radius:9px;overflow:hidden;margin-top:5px}.prog i{display:block;height:100%;background:var(--teal);transition:width .2s}
+  .madd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.madd button{border:1.5px dashed var(--teal);background:#fff;color:var(--teal);border-radius:10px;padding:10px 4px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .ytbox{border:1.5px solid var(--teal);border-radius:12px;padding:11px;margin-top:8px;background:#F4FBFE}
   [hidden]{display:none!important}
   @media (max-width:520px){.g2{grid-template-columns:1fr}.kpi .n{font-size:26px}}
 </style>
@@ -439,10 +448,90 @@
     return h;
   }
 
+  // ---------------- material (infografías y videos) ----------------
+  function driveImg(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+(w||400)}
+  function ytId(u){u=String(u||'').trim();var m=u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([-\w]{11})/);return m?m[1]:(/^[-\w]{11}$/.test(u)?u:null)}
+  function miniDe(m){return m.tipo==='youtube'?'https://i.ytimg.com/vi/'+m.yt+'/mqdefault.jpg':m.mini?driveImg(m.mini,240):m.id&&m.tipo==='imagen'?driveImg(m.id,240):''}
+  function durTxt(s){s=Math.round(s||0);return s?Math.floor(s/60)+':'+('0'+s%60).slice(-2):''}
+  function subir(blob,nombre,prog){
+    return new Promise(function(ok,mal){
+      var fr=new FileReader();fr.onerror=function(){mal(new Error('No se pudo leer el archivo.'))};
+      fr.onload=function(){
+        var b64=String(fr.result).split(',')[1],x=new XMLHttpRequest();
+        x.open('POST',Escuela.endpoint);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+        x.upload.onprogress=function(e){if(e.lengthComputable&&prog)prog(Math.round(e.loaded*100/e.total))};
+        x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.error==='sesion'){salir(j.mensaje);return mal(new Error(j.mensaje))}
+          if(!j.ok)return mal(new Error(j.mensaje||j.error||'No se pudo subir.'));ok(j.id)}catch(e){mal(new Error('Respuesta no válida al subir.'))}};
+        x.onerror=function(){mal(new Error('Sin conexión al subir el archivo.'))};
+        x.send(JSON.stringify({accion:'panel_material_subir',token:ses(TK),mime:blob.type,nombre:nombre,b64:b64}));
+      };
+      fr.readAsDataURL(blob);
+    });
+  }
+  function aJPEG(src,max,q){return new Promise(function(ok,mal){
+    var img=new Image();img.onload=function(){var s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      g.drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){b?ok(b):mal(new Error('No se pudo procesar la imagen.'))},'image/jpeg',q||0.85)};
+    img.onerror=function(){mal(new Error('No se pudo abrir la imagen.'))};img.src=src})}
+  function portadaVideo(file){return new Promise(function(ok,mal){
+    var v=document.createElement('video'),u=URL.createObjectURL(file);v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
+    var t=setTimeout(function(){mal(new Error('No se pudo leer el video. Usa MP4 o YouTube.'))},20000);
+    v.onloadedmetadata=function(){v.currentTime=Math.min(1.5,(v.duration||3)/3)};
+    v.onseeked=function(){clearTimeout(t);var c=document.createElement('canvas'),s=Math.min(1,640/(v.videoWidth||640));c.width=Math.round((v.videoWidth||640)*s);c.height=Math.round((v.videoHeight||360)*s);
+      c.getContext('2d').drawImage(v,0,0,c.width,c.height);var dur=v.duration;URL.revokeObjectURL(u);
+      c.toBlob(function(b){ok({portada:b,dur:dur})},'image/jpeg',0.8)};
+    v.onerror=function(){clearTimeout(t);mal(new Error('Este video no se puede leer aquí. Conviértelo a MP4 o súbelo a YouTube.'))}})}
+  function matHTML(){var L=ED.material||[];
+    var h='<div class="pcard"><h2 style="margin-bottom:2px">📎 Material antes de las preguntas</h2><p class="note" style="margin:0 0 10px">El conductor lo ve primero. Puedes poner varios y ordenarlos.</p>';
+    L.forEach(function(m,i){var mi=miniDe(m);
+      h+='<div class="mat" data-m="'+i+'">'+(mi?'<img src="'+mi+'" alt="">':'<span class="mph">'+(m.tipo==='imagen'?'🖼️':'🎬')+'</span>')+
+        '<div class="i"><span class="tagm">'+(m.tipo==='imagen'?'INFOGRAFÍA':m.tipo==='youtube'?'VIDEO · YOUTUBE':'VIDEO · ARCHIVO')+'</span>'+
+        (m.subiendo!=null?'<b>'+esc(m.titulo)+'</b><small>Subiendo… '+m.subiendo+' %</small><div class="prog"><i style="width:'+m.subiendo+'%"></i></div>':
+          '<input class="mtit" data-mt="'+i+'" value="'+esc(m.titulo)+'" maxlength="120" aria-label="Título del material"><small>'+
+          (m.tipo==='youtube'?'youtu.be/'+esc(m.yt):(m.kb?(m.kb>1024?(m.kb/1024).toFixed(1)+' MB':m.kb+' KB'):'listo'))+(m.dur?' · '+durTxt(m.dur):'')+'</small>')+'</div>'+
+        (m.subiendo!=null?'':'<div class="macs"><button type="button" data-mmv="-1" aria-label="Subir">↑</button><button type="button" data-mmv="1" aria-label="Bajar">↓</button><button type="button" data-mdel="1" aria-label="Quitar">🗑</button></div>')+'</div>'});
+    if(L.length<8)h+='<div class="madd"><button type="button" data-madd="img">🖼️ Infografía</button><button type="button" data-madd="yt">▶️ Enlace YouTube</button><button type="button" data-madd="vid">🎬 Subir video</button></div>'+
+      '<input type="file" id="f-img" accept="image/jpeg,image/png" hidden><input type="file" id="f-vid" accept="video/mp4,video/quicktime,video/webm" hidden>'+
+      '<div class="ytbox" id="ytbox" hidden><label class="lb">ENLACE DE YOUTUBE (PUEDE SER NO LISTADO)</label><input class="fld" id="yt-url" placeholder="https://youtu.be/…" inputmode="url">'+
+      '<label class="lb">TÍTULO PARA MOSTRAR</label><input class="fld" id="yt-tit" maxlength="120" placeholder="Ej. Distracciones al volante">'+
+      '<div class="g2"><button type="button" class="pbtn sec" id="yt-x">Cancelar</button><button type="button" class="pbtn" id="yt-ok">Agregar</button></div></div>';
+    if(L.length)h+='<div class="opcion" style="border:0;padding-bottom:0"><span>Debe ver el material antes de responder<small>Videos completos sin adelantar; infografía hasta el final</small></span><button type="button" class="sw" data-op="verMaterial" role="switch" aria-checked="'+(ED.verMaterial!==false)+'"></button></div>';
+    h+='<p class="note" style="margin:8px 0 0">Videos subidos: hasta 25 MB (1–2 minutos). Para videos largos usa YouTube.</p><p class="msg" id="m-msg" role="alert" style="min-height:0"></p></div>';
+    return h;
+  }
+  function errMat(t){var m=$('m-msg');if(m)m.textContent=t;else alert(t)}
+  function agregarImagen(file){
+    if(!/^image\/(jpeg|png)$/.test(file.type))return errMat('Usa una imagen JPG o PNG.');
+    leerPaso1();var u=URL.createObjectURL(file),item={tipo:'imagen',titulo:file.name.replace(/\.[^.]+$/,'').slice(0,120),subiendo:0};
+    ED.material.push(item);pintarEditor();
+    Promise.all([aJPEG(u,1600,0.85),aJPEG(u,480,0.8)]).then(function(b){URL.revokeObjectURL(u);item.kb=Math.round(b[0].size/1024);
+      return subir(b[0],item.titulo+'.jpg',function(p){item.subiendo=Math.round(p*0.85);progreso(item)}).then(function(id){item.id=id;
+        return subir(b[1],item.titulo+' (mini).jpg')}).then(function(mid){item.mini=mid;delete item.subiendo;pintarSiPaso1()})})
+      .catch(function(e){ED.material.splice(ED.material.indexOf(item),1);pintarSiPaso1();errMat(e.message)});
+  }
+  function agregarVideo(file){
+    if(file.size>25*1024*1024)return errMat('El video pesa '+(file.size/1048576).toFixed(1)+' MB. El máximo es 25 MB: súbelo a YouTube (puede ser no listado) y pega el enlace.');
+    leerPaso1();var item={tipo:'video',titulo:file.name.replace(/\.[^.]+$/,'').slice(0,120),subiendo:0,kb:Math.round(file.size/1024)};
+    ED.material.push(item);pintarEditor();
+    portadaVideo(file).then(function(pv){item.dur=Math.round(pv.dur||0);
+      return subir(file,file.name,function(p){item.subiendo=Math.round(p*0.95);progreso(item)}).then(function(id){item.id=id;return subir(pv.portada,item.titulo+' (portada).jpg')})})
+      .then(function(mid){item.mini=mid;delete item.subiendo;pintarSiPaso1()})
+      .catch(function(e){ED.material.splice(ED.material.indexOf(item),1);pintarSiPaso1();errMat(e.message)});
+  }
+  // avance sin volver a dibujar todo (para no perder lo que se está escribiendo)
+  function progreso(item){if(!ED||PASO!==1)return;var i=ED.material.indexOf(item),box=document.querySelector('.mat[data-m="'+i+'"]');if(!box)return;
+    var sm=box.querySelector('small'),bar=box.querySelector('.prog i');if(sm)sm.textContent='Subiendo… '+item.subiendo+' %';if(bar)bar.style.width=item.subiendo+'%'}
+  function pintarSiPaso1(){if(!ED||PASO!==1)return;var y=window.scrollY,a=document.activeElement,id=a&&a.id;leerPaso1();pintarEditor();window.scrollTo(0,y);if(id&&$(id))$(id).focus()}
+  $('t-form').addEventListener('change',function(e){
+    if(e.target.id==='f-img'&&e.target.files[0])agregarImagen(e.target.files[0]);
+    if(e.target.id==='f-vid'&&e.target.files[0])agregarVideo(e.target.files[0]);
+  });
+
   // ---------------- editor (3 pasos) ----------------
   function nuevoId(){return 'p'+Math.random().toString(36).slice(2,8)}
   function abrirEditor(f){
-    ED=f?JSON.parse(JSON.stringify(f)):{titulo:'',descripcion:'',icono:'📝',tipo:'puntaje',firma:true,minimo:0,unaVez:true,activo:true,desde:'',hasta:'',preguntas:[]};
+    ED=f?JSON.parse(JSON.stringify(f)):{titulo:'',descripcion:'',icono:'📝',tipo:'puntaje',firma:true,minimo:0,unaVez:true,activo:true,desde:'',hasta:'',preguntas:[],material:[],verMaterial:true};
+    ED.material=ED.material||[];if(ED.verMaterial==null)ED.verMaterial=true;
     ED.preguntas.forEach(function(q){q.id=q.id||nuevoId()});
     PASO=1;QA=-1;$('filtros').hidden=true;$('t-cfg').hidden=true;$('t-form').hidden=false;pintarEditor();
   }
@@ -469,7 +558,7 @@
       '<div class="opcion"><span>Una sola vez por conductor<small>Si ya respondió en ese equipo, no lo deja repetir</small></span><button type="button" class="sw" data-op="unaVez" role="switch" aria-checked="'+(e.unaVez!==false)+'"></button></div></div>'+
       '<div class="pcard"><span class="lb">VIGENCIA</span><div class="fechas" style="margin:0"><label>DESDE<input type="date" id="e-desde" value="'+esc(e.desde)+'"></label><label>HASTA<input type="date" id="e-hasta" value="'+esc(e.hasta)+'"></label></div>'+
       '<p class="note" style="margin:8px 0 0">Sin fechas = queda vigente hasta que lo apagues.</p></div>'+
-      '<button class="pbtn" type="button" data-ir="2">Siguiente: preguntas →</button>';
+      matHTML()+'<button class="pbtn" type="button" data-ir="2">Siguiente: preguntas →</button>';
   }
   function leerPaso1(){if(PASO!==1)return;ED.titulo=$('e-tit').value.trim();ED.descripcion=$('e-desc').value.trim();
     ED.desde=$('e-desde').value;ED.hasta=$('e-hasta').value;if($('e-min'))ED.minimo=Math.max(0,Math.min(100,+$('e-min').value||0))}
@@ -509,6 +598,7 @@
       if(q.tipo==='vf'&&ED.tipo!=='encuesta'&&typeof q.correcta!=='boolean')p.push('Marca Verdadero o Falso como correcta en la pregunta '+n+'.')});
     return p}
   function limpioParaGuardar(){var f=JSON.parse(JSON.stringify(ED));
+    f.material=(f.material||[]).filter(function(m){return m.subiendo==null});
     f.preguntas.forEach(function(q){if(q.ops){var map=[],ops=[];q.ops.forEach(function(o,k){if(String(o).trim()){map[k]=ops.length;ops.push(String(o).trim())}});
       q.ops=ops;if(typeof q.correcta==='number')q.correcta=map[q.correcta]!=null?map[q.correcta]:null;
       if(Array.isArray(q.correcta))q.correcta=q.correcta.map(function(k){return map[k]}).filter(function(k){return k!=null})}
@@ -524,6 +614,7 @@
       '<button type="button" class="pbtn sec" id="ed-prueba" style="margin-top:10px">👁 Probar el formulario completo</button><p class="note" style="margin:6px 0 0">La prueba se abre en otra pestaña y no envía nada.</p></div>'+
       '<div class="pcard"><h2>Resumen</h2><div class="row"><span>Preguntas</span><b>'+ED.preguntas.length+(ED.tipo!=='encuesta'?' ('+gr+' con respuesta correcta)':'')+'</b></div>'+
       '<div class="row"><span>Tipo</span><b>'+(ED.tipo==='encuesta'?'Encuesta sin puntaje':'Con puntaje'+(ED.minimo?' · aprueba con '+ED.minimo+' %':''))+'</b></div>'+
+      '<div class="row"><span>Material</span><b>'+((ED.material||[]).length?ED.material.length+(ED.verMaterial!==false?' · debe verlo antes':''):'Ninguno')+'</b></div>'+
       '<div class="row"><span>Firma</span><b>'+(ED.firma!==false?'Sí':'No')+'</b></div><div class="row"><span>Una vez por conductor</span><b>'+(ED.unaVez!==false?'Sí':'No')+'</b></div>'+
       '<div class="row"><span>Vigencia</span><b>'+(ED.desde||ED.hasta?fcorta(ED.desde)+' → '+fcorta(ED.hasta):'Sin fechas')+'</b></div><div class="row"><span>Al publicar</span><b><span class="st '+st[0]+'">'+st[1]+'</span></b></div></div>'+
       (p.length?'<div class="pcard" style="border:2px solid var(--red)"><h2 style="color:var(--red)">Falta corregir</h2>'+p.map(function(x){return '<div class="row">'+esc(x)+'</div>'}).join('')+'</div>':'')+
@@ -541,11 +632,20 @@
   $('t-form').addEventListener('click',function(e){
     var t=e.target,b;
     if((b=t.closest('[data-paso]'))||(b=t.closest('[data-ir]'))){var n=+(b.dataset.paso||b.dataset.ir);leerPaso1();
-      if(n>1&&!ED.titulo){$('ed-msg').textContent='Escribe el título del formulario.';return}PASO=n;QA=-1;pintarEditor();window.scrollTo(0,0);return}
+      if(n>1&&!ED.titulo){$('ed-msg').textContent='Escribe el título del formulario.';return}
+      if(n>1&&(ED.material||[]).some(function(m){return m.subiendo!=null})){$('ed-msg').textContent='Espera a que termine de subir el material.';return}PASO=n;QA=-1;pintarEditor();window.scrollTo(0,0);return}
     if(PASO===1){
       if((b=t.closest('[data-ic]'))){ED.icono=b.dataset.ic;leerPaso1();pintarEditor();return}
       if((b=t.closest('[data-tipo]'))){leerPaso1();ED.tipo=b.dataset.tipo;pintarEditor();return}
       if((b=t.closest('[data-op]'))&&b.classList.contains('sw')){var on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',String(on));ED[b.dataset.op]=on;return}
+      if((b=t.closest('[data-madd]'))){var w=b.dataset.madd;$('m-msg').textContent='';
+        if(w==='img')$('f-img').click();if(w==='vid')$('f-vid').click();if(w==='yt'){$('ytbox').hidden=false;$('yt-url').focus()}return}
+      if(t.id==='yt-x'){$('ytbox').hidden=true;return}
+      if(t.id==='yt-ok'){var id=ytId($('yt-url').value);if(!id){errMat('Ese enlace no parece de YouTube. Cópialo desde el botón Compartir del video.');return}
+        leerPaso1();ED.material.push({tipo:'youtube',yt:id,titulo:$('yt-tit').value.trim()||'Video'});pintarEditor();return}
+      var mb=t.closest('.mat');
+      if(mb&&(b=t.closest('[data-mmv]'))){var i0=+mb.dataset.m,j0=i0+(+b.dataset.mmv);if(j0<0||j0>=ED.material.length)return;leerPaso1();ED.material.splice(j0,0,ED.material.splice(i0,1)[0]);pintarEditor();return}
+      if(mb&&t.closest('[data-mdel]')){if(!confirm('¿Quitar este material del formulario? (El archivo queda en tu Drive.)'))return;leerPaso1();ED.material.splice(+mb.dataset.m,1);pintarEditor();return}
     }
     if(PASO===2){
       if((b=t.closest('[data-abre]'))){QA=+b.dataset.abre;pintarEditor();return}
@@ -575,6 +675,7 @@
     }
   });
   $('t-form').addEventListener('input',function(e){
+    if(e.target.dataset.mt!=null){ED.material[+e.target.dataset.mt].titulo=e.target.value;return}
     var box=e.target.closest('.qed');if(!box)return;var q=ED.preguntas[+box.dataset.q];
     if(e.target.dataset.campo==='t'||e.target.dataset.campo==='r')q[e.target.dataset.campo]=e.target.value;
     if(e.target.dataset.op!=null&&e.target.tagName==='INPUT')q.ops[+e.target.dataset.op]=e.target.value;

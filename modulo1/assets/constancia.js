@@ -22,6 +22,18 @@ function htmlEvaluacion_(d, LOGO_B64, CONF) {
   var datos=fila('Operador',d.nombre)+fila('Cédula',d.cedula)+(d.placa?fila('Placa',d.placa):'')+fila('Fecha y hora',fecha)+
     fila('Programa',d.programa)+fila('Instructor',CONF.instructor)+fila('Cliente',CONF.cliente)+(d.madrina?fila('Madrina',d.madrina):'')+fila('Código de envío',d.id);
   var th='background:#E8F1FA;color:'+navy+';padding:6px;font-size:10pt;text-align:left;border-bottom:2px solid '+navy;
+  // Material que el conductor vio antes de responder (infografía en miniatura o portada del video)
+  var mv='';
+  if(d.material&&d.material.length){
+    mv='<p style="margin:10px 0 4px;font-weight:bold;font-size:10pt;color:'+navy+'">Material visto</p><table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr>';
+    d.material.slice(0,4).forEach(function(m){
+      var ic=m.tipo==='imagen'?'Infografía':'Video',dur=m.dur?' ('+Math.floor(m.dur/60)+':'+('0'+(m.dur%60)).slice(-2)+')':'';
+      mv+='<td width="'+Math.floor(100/Math.min(4,d.material.length))+'%" style="vertical-align:top;padding:0 8px 0 0;font-size:8.5pt;color:#5B6B8C">'+
+        (m.src?'<img src="'+m.src+'" width="150" style="width:150px;max-height:110px;border:1px solid #DDE3EE;display:block;margin-bottom:3px">':'')+
+        e(ic+' · '+m.titulo+dur)+'</td>';
+    });
+    mv+='</tr></table>';
+  }
   var ta;
   if(d.encuesta){
     ta='<table style="width:100%;border-collapse:collapse;font-size:10pt"><tr><th bgcolor="#E8F1FA" style="'+th+';width:6%">#</th><th bgcolor="#E8F1FA" style="'+th+';width:52%">Pregunta</th><th bgcolor="#E8F1FA" style="'+th+'">Respuesta</th></tr>';
@@ -70,7 +82,7 @@ function htmlEvaluacion_(d, LOGO_B64, CONF) {
       '<div style="font-size:9pt;letter-spacing:1.5px;color:'+teal+';font-weight:bold">CONSTANCIA DE EVALUACIÓN</div>'+
       '<div style="font-size:16pt;font-weight:bold;margin:2px 0 8px">'+e(d.titulo)+'</div>'+
       '<table style="width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:10px">'+datos+'</table>'+
-      (res?'<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:6px 0 12px"><tr><td bgcolor="'+res[1]+'" width="5" style="width:5px;background:'+res[1]+'"></td><td bgcolor="'+res[0]+'" style="background:'+res[0]+';color:'+res[1]+';font-weight:bold;font-size:12pt;padding:10px 12px">'+e(res[2])+'</td></tr></table>':'')+
+      mv+(res?'<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:6px 0 12px"><tr><td bgcolor="'+res[1]+'" width="5" style="width:5px;background:'+res[1]+'"></td><td bgcolor="'+res[0]+'" style="background:'+res[0]+';color:'+res[1]+';font-weight:bold;font-size:12pt;padding:10px 12px">'+e(res[2])+'</td></tr></table>':'')+
       ta+tb+
       '<p style="font-size:8.5pt;color:#5B6B8C;margin:14px 0 4px"><b>Autorización de datos:</b> al firmar y enviar, el operador autorizó a Transportes Iceberg a tratar sus datos personales (nombre, cédula, placa y firma) para registrar su capacitación en '+e(d.programa)+', conforme a la Ley 1581 de 2012.</p>'+
       firmas+final+

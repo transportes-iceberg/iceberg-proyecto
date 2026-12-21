@@ -69,6 +69,18 @@ async function conRango(req, res) {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // Material de formularios (infografías en Drive y portadas de YouTube): se guarda al verlo para usar sin señal
+  const h = new URL(req.url).hostname;
+  if (h === 'lh3.googleusercontent.com' || h === 'i.ytimg.com') {
+    e.respondWith((async () => {
+      const c = await caches.open('material-academia');
+      const r = await c.match(req.url);
+      if (r) return r;
+      try { const n = await fetch(req); if (n.ok || n.type === 'opaque') c.put(req.url, n.clone()); return n; }
+      catch (err) { return new Response('', { status: 504 }); }
+    })());
+    return;
+  }
   const p = rutaDe(req.url);
   if (!p) return;                                     // fuera de la Academia: red normal
   e.respondWith((async () => {
