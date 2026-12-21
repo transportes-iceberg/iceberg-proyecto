@@ -199,7 +199,7 @@
     return cacheVideo().then(function(c){return c.match(k).then(function(r){if(r)return r.blob();return bajar().then(function(b){c.put(k,new Response(b,{headers:{'Content-Type':b.type}})).catch(function(){});return b})})},function(){return bajar()});
     function bajar(){
       if(navigator.onLine===false)return Promise.reject(new Error('sin'));
-      aviso('Descargando el video… (queda guardado en el celular)');
+      aviso('Cargando video…');
       return fetch(E.endpoint,{method:'POST',body:JSON.stringify({accion:'material',id:m.id})}).then(function(r){return r.json()}).then(function(j){
         if(!j.ok)throw new Error(j.mensaje||'no');var bin=atob(j.b64),u8=new Uint8Array(bin.length);for(var x=0;x<bin.length;x++)u8[x]=bin.charCodeAt(x);
         return new Blob([u8],{type:j.mime||'video/mp4'})});
