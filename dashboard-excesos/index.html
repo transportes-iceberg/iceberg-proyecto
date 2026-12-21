@@ -772,7 +772,7 @@ function mensajeTJ(d){
     cuerpo=`vimos ${d.n} ${d.n===1?'registro':'registros'} por encima del límite de ${TJ_LIM_POLITICA} km/h en recta con la ${placa}${mas}.${ruta} Tu registro más alto fue ${mx.vel} km/h, el ${cuandoTJ(mx.t).replace(' · ',' a las ')}${crit?` (${crit} por encima de 71)`:''}.`.replace('m..','m.');
   } else {
     const rr=d.rutas[0]?` Donde más se repitió fue en la ruta ${rutaTJ(d.rutas[0][0]).join(' → ')} (${d.rutas[0][1]}).`:'';
-    cuerpo=`vimos ${d.n} ${d.n===1?'exceso':'excesos'} de velocidad en curva con la ${placa}.${rr} Tu velocidad más alta fue ${mx.vel} km/h, en una ${curvaPolTJ(mx.tipo)[1].replace('la curva','curva').replace('zona de volcamiento','zona de volcamiento')} donde el tope es ${curvaPolTJ(mx.tipo)[0]} km/h.`;
+    cuerpo=`vimos ${d.n} ${d.n===1?'exceso':'excesos'} de velocidad en curva con la ${placa}.${rr} Tu velocidad más alta fue ${mx.vel} km/h, el ${cuandoTJ(mx.t).replace(' · ',' a las ')}, en una ${curvaPolTJ(mx.tipo)[1].replace('la curva','curva').replace('zona de volcamiento','zona de volcamiento')} donde el tope es ${curvaPolTJ(mx.tipo)[0]} km/h.`;
   }
   return `¡${saludoTJ()}, ${nomPila(d.c)}! ¿Cómo vas en carretera? Te escribe Alejandro Morales, de HSEQ de Transportes Iceberg.\n\nRevisando el GPS del ${d.per}, ${cuerpo}\n\nSabemos que el tiempo apremia, pero en esos tramos bajar unos km/h hace toda la diferencia: tú llegas, la carga llega y todos volvemos a casa. Cualquier cosa que notes en la vía, cuéntanos. ¡Gracias y buen viaje!`;
 }
