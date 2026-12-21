@@ -230,5 +230,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-21|geotab|CACERES GUATIBONZA GERMAN HERNANDO",
+  "fh": "2026-12-21 10:04",
+  "f": "geotab",
+  "c": "CACERES GUATIBONZA GERMAN HERNANDO",
+  "p": "PPK404",
+  "a": "2026-12-14",
+  "b": "2026-12-20",
+  "per": "14 al 20 de diciembre",
+  "L": 7,
+  "n": 6,
+  "prev": 8,
+  "max": 70,
+  "lim": 66,
+  "sem": "verde",
+  "ruta": "San Gil → Bucaramanga",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
