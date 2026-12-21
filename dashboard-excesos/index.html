@@ -551,38 +551,24 @@ function hbar(el,rows,o){
 }
 
 // ---------- tarjeta y mensaje por conductor (HSEQ) ----------
-const TJ_CSS = `.tj{width:1080px;height:1350px;background:linear-gradient(170deg,#E9EEFF 0%,#D6DFFA 100%);display:flex;flex-direction:column;overflow:hidden;font-family:'Segoe UI',Roboto,'Noto Sans','DejaVu Sans',Arial,sans-serif;color:#1A1440;box-sizing:border-box}
+const TJ_CSS = `.tj{width:1080px;height:1350px;background:linear-gradient(170deg,#E9EEFF,#D6DFFA);display:flex;flex-direction:column;overflow:hidden;font-family:'Segoe UI',Roboto,'Noto Sans','DejaVu Sans',Arial,sans-serif;color:#1A1440;box-sizing:border-box}
 .tj *{box-sizing:border-box}
-.tj-top{background:linear-gradient(135deg,#24106E 0%,#2F4FD0 110%);color:#fff;padding:36px 64px 50px;position:relative;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
-.tj-marca{font-size:22px;letter-spacing:3px;font-weight:700;opacity:.9}
-.tj-h1{font-size:56px;margin:14px 0 12px;line-height:1.02;font-weight:800;text-shadow:0 3px 0 #1A0C55,0 6px 14px rgba(0,0,0,.35)}
-.tj-per{display:inline-block;font-size:25px;color:#1A1440;font-weight:800;background:linear-gradient(180deg,#FFE27A,#FFC20E);padding:8px 18px;border-radius:14px;box-shadow:0 4px 0 #C98F00,0 8px 16px rgba(0,0,0,.25)}
-.tj-mt{position:absolute;right:56px;top:34px}
-.tj-body{padding:6px 56px 30px;flex:1;display:flex;flex-direction:column;gap:18px}
-.tj-p3{background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FF 100%);border-radius:26px;box-shadow:0 2px 0 #fff inset,0 -3px 0 #DCE3F8 inset,0 6px 0 #C9D3F2,0 16px 30px rgba(36,16,110,.16)}
-.tj-hola{font-size:40px;font-weight:900}.tj-hola span{font-size:24px;font-weight:700;color:#fff;background:#24106E;padding:6px 14px;border-radius:12px;margin-left:12px;vertical-align:middle;box-shadow:0 4px 0 #0E0738}
-.tj-big{display:flex;gap:24px;align-items:stretch}
-.tj-num{flex:1;padding:22px 30px}
-.tj-n{font-size:104px;font-weight:900;line-height:1;color:#3A5BE0;text-shadow:1px 1px 0 #2C49C4,2px 2px 0 #2C49C4,3px 3px 0 #2440B0,4px 4px 0 #2440B0,5px 5px 0 #1E3596,6px 6px 0 #1E3596,8px 12px 16px rgba(36,16,110,.35)}
-.tj-t{font-size:28px;font-weight:800;margin-top:10px}.tj-s{font-size:22px;color:#5A6275;margin-top:8px;line-height:1.35}
-.tj-dias{flex:1.05;padding:16px 18px 6px}.tj-dias .tj-dt{font-size:22px;font-weight:800;color:#5A6275;margin-left:8px}
-.tj-h3{font-size:26px;margin:4px 0 10px 4px;font-weight:800}
-.tj-it{display:flex;justify-content:space-between;align-items:center;font-size:24px;padding:10px 18px 10px 22px;margin-bottom:9px}
-.tj-it b{background:linear-gradient(180deg,#3A2A9A,#24106E);color:#fff;border-radius:16px;padding:4px 16px;font-size:23px;box-shadow:0 3px 0 #0E0738}
-.tj-maxw{display:flex;gap:18px;align-items:center;padding:12px 24px}
-.tj-v{font-size:64px;font-weight:900;color:#E5533D;line-height:1;text-shadow:2px 2px 0 #B83A28,4px 4px 0 #9E2F20,6px 10px 14px rgba(0,0,0,.25)}
-.tj-u{font-size:26px;text-shadow:none;color:#B83A28;font-weight:800}
-.tj-tx{font-size:23px;line-height:1.35}
-.tj-tip{display:flex;gap:18px;align-items:center;padding:16px 24px;font-size:23px;line-height:1.38;background:linear-gradient(180deg,#EFFBF4,#DDF3E6)}
-.tj-ic{flex:none;width:60px;height:60px;border-radius:18px;background:linear-gradient(180deg,#3DBE7A,#1E8F53);color:#fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #146B3D}
-.tj-tip b{color:#14804A}
-.tj-pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 26px}
-.tj-firma{font-size:22px;line-height:1.35}.tj-firma b{font-size:27px}
-.tj-lema{font-size:25px;font-weight:900;color:#fff;text-align:center;background:linear-gradient(135deg,#24106E,#2F4FD0);padding:12px 20px;border-radius:18px;box-shadow:0 5px 0 #120A4A,0 10px 18px rgba(36,16,110,.3)}
-.tj-chips{display:flex;gap:10px;flex-wrap:nowrap}
-.tj-chip{font-size:20px;padding:9px 12px;border-radius:14px;font-weight:800;white-space:nowrap;background:linear-gradient(180deg,#fff,#EEF1FB);box-shadow:0 4px 0 #C9D3F2,0 8px 12px rgba(36,16,110,.12)}
-.tj-chip.on{background:linear-gradient(180deg,#FFE27A,#FFC20E);box-shadow:0 4px 0 #C98F00,0 8px 12px rgba(0,0,0,.15)}
-.tj-chip.crit{background:linear-gradient(180deg,#FF7A63,#E5533D);color:#fff;box-shadow:0 4px 0 #A8321F}`;
+.tj-top{background:linear-gradient(135deg,#24106E,#2F4FD0 110%);color:#fff;padding:30px 56px 26px;display:flex;align-items:center;justify-content:space-between}
+.tj-a{font-size:22px;letter-spacing:3px;font-weight:800;opacity:.85}.tj-h{font-size:58px;font-weight:900;line-height:1.05;margin-top:6px}
+.tj-pl{display:inline-block;font-size:30px;background:#FFC20E;color:#1A1440;padding:4px 16px;border-radius:12px;margin-left:12px;vertical-align:middle;box-shadow:0 4px 0 #C98F00}
+.tj-cal{display:flex;flex-direction:column;align-items:center;background:#fff;color:#1A1440;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 #120A4A;min-width:170px;flex:none}
+.tj-cm{background:#E5533D;color:#fff;width:100%;text-align:center;font-size:22px;font-weight:900;padding:4px 10px;letter-spacing:2px}.tj-cd{font-size:44px;font-weight:900;padding:4px 14px 8px;white-space:nowrap}
+.tj-body{padding:26px 48px 30px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.tj-p3{background:linear-gradient(180deg,#fff,#F5F7FF);border-radius:28px;box-shadow:0 2px 0 #fff inset,0 6px 0 #C9D3F2,0 16px 30px rgba(36,16,110,.16)}
+.tj-sem{display:flex;align-items:center;gap:28px;padding:18px 34px}.tj-w{font-size:84px;font-weight:900;line-height:1}.tj-ss{font-size:34px;font-weight:800;margin-top:10px;color:#1A1440}
+.tj-tiles{display:flex;gap:18px}.tj-tile{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 10px 18px}
+.tj-n{font-size:76px;font-weight:900;line-height:1;margin-top:4px}.tj-l{font-size:28px;font-weight:800;color:#5A6275;margin-top:4px;text-align:center;line-height:1.1}
+.tj-row2{display:flex;gap:18px}.tj-bar{flex:1.1;display:flex;justify-content:center;padding:10px}
+.tj-rts{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 20px}
+.tj-rt{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;line-height:1.1}.tj-rt b{margin-left:auto;background:#24106E;color:#fff;border-radius:16px;padding:2px 14px;font-size:30px;box-shadow:0 3px 0 #0E0738}
+.tj-tips{display:flex;justify-content:space-around;padding:14px 10px 16px;background:linear-gradient(180deg,#EFFBF4,#DDF3E6)}.tj-tp{display:flex;flex-direction:column;align-items:center;font-size:28px;font-weight:900;text-align:center;line-height:1.1;color:#14532D}
+.tj-pie{display:flex;justify-content:space-between;align-items:center;font-size:26px;padding:0 6px}.tj-pie b{font-size:28px}
+.tj-lema{font-size:30px;font-weight:900;color:#fff;background:linear-gradient(135deg,#24106E,#2F4FD0);padding:10px 22px;border-radius:18px;box-shadow:0 5px 0 #120A4A}`;
 const MESN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const okFecha = r => mesOk(r.mes) && diaOk(r.t) && (!F.desde||r.fecha>=F.desde) && (!F.hasta||r.fecha<=F.hasta);
 function nomPila(c){const t=String(c||'').trim().split(/\s+/);const n=t.length>=3?t[2]:t[t.length-1]||'';return n.charAt(0)+n.slice(1).toLowerCase();}
@@ -600,13 +586,13 @@ function datosTJ(c){
   const L=d3.timeDay.count(a,b)+1, pa=d3.timeDay.offset(a,-L);
   const prev=EV.filter(r=>r.conductor===c&&r.t>=pa&&r.t<a).length, hayPrev=d3.min(EV,r=>r.t)<=pa;
   let buckets;
-  if(L<=10){buckets=d3.timeDays(a,d3.timeDay.offset(b,1)).map(d=>({l:d.getDate()+' '+MABR[d.getMonth()].toLowerCase(),n:E.filter(r=>+d3.timeDay.floor(r.t)===+d).length}));}
+  if(L<=10){buckets=d3.timeDays(a,d3.timeDay.offset(b,1)).map(d=>({l:String(d.getDate()),n:E.filter(r=>+d3.timeDay.floor(r.t)===+d).length}));}
   else if(L<=70){const ws=d3.timeMondays(d3.timeMonday.floor(a),d3.timeDay.offset(b,1));buckets=ws.map(w=>({l:w.getDate()+' '+MABR[w.getMonth()].toLowerCase(),n:E.filter(r=>+d3.timeMonday.floor(r.t)===+w).length}));}
   else {const ms=d3.timeMonths(d3.timeMonth.floor(a),d3.timeDay.offset(b,1));buckets=ms.map(m=>({l:MABR[m.getMonth()],n:E.filter(r=>+d3.timeMonth.floor(r.t)===+m).length}));}
   buckets=buckets.slice(-8);
   const mx=E.reduce((m,r)=>(r.vel-r.lim)>(m.vel-m.lim)?r:m,E[0]);
   const top=k=>d3.rollups(E,g=>g.length,r=>r[k]).sort((x,y)=>y[1]-x[1]);
-  return {c,E,n:E.length,prev,hayPrev,L,per:rangoTxt(a,b),buckets,placas:[...new Set(E.map(r=>r.placa))],
+  return {c,E,n:E.length,prev,hayPrev,L,a,b,per:rangoTxt(a,b),buckets,placas:[...new Set(E.map(r=>r.placa))],
     curvas:top('curva').slice(0,3),rutas:top('ruta').filter(([r])=>!r.startsWith('(')).slice(0,3),
     vels:d3.rollup(E,g=>g.length,r=>velB(r.vel)),max:mx,exc:d3.mean(E,r=>r.exc),geo:FUENTE==='geotab',
     agrup:L<=10?'Día a día':L<=70?'Semana a semana':'Mes a mes'};
@@ -630,31 +616,65 @@ function velocimetroTJ(vel,lim,vmax=90){
 }
 const TJ_MONTE='<svg xmlns="http://www.w3.org/2000/svg" width="120" height="92" viewBox="0 0 120 92"><path d="M6 88 L48 14 L48 88 Z" fill="#A9CBFF"/><path d="M48 14 L90 88 L48 88 Z" fill="#3E72DA"/><path d="M48 14 L58 32 L48 38 L38 32 Z" fill="#fff"/><path d="M72 40 L114 88 L84 88 Z" fill="#2A4FB8"/><path d="M72 40 L84 88 L60 88 Z" fill="#6FA0F5"/></svg>';
 const escTJ=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TJ_COL={rojo:['#E5533D','#B83A28','¡OJO!'],amarillo:['#FFC20E','#C98F00','CUIDADO'],verde:['#2EB872','#1E8F53','¡VAS BIEN!']};
+const TJ_FRASE={rojo:['Baja la velocidad<br>en las curvas','No pases<br>de 66 km/h'],amarillo:['Vas cerca del límite<br>en las curvas','Vas cerca<br>del tope'],verde:['Sigue así<br>en las curvas','Sigue así<br>en carretera']};
+const TJ_TILDES={Tocancipa:'Tocancipá',Itagui:'Itagüí',Bogota:'Bogotá',Ibague:'Ibagué',Medellin:'Medellín',Monteria:'Montería',Cucuta:'Cúcuta',Chiquinquira:'Chiquinquirá',Simijaca:'Simijacá',Sibate:'Sibaté',Fusagasuga:'Fusagasugá',Bucaramanga:'Bucaramanga',Giron:'Girón',Cienaga:'Ciénaga',Malambo:'Malambo'};
+function rutaTJ(r){return String(r||'').replace(/ TEV$/,'').trim().split(/\s+-\s+/).map(p=>p.toLowerCase().split(/\s+/).map((w,i)=>{if(i&&/^(de|del|la|las|los|el|y)$/.test(w))return w;const t=w.charAt(0).toUpperCase()+w.slice(1);return TJ_TILDES[t]||t;}).join(' '));}
+function semaforoTJ(d){
+  const sev=d.E.filter(r=>r.sev!=='LEVE').length, sobre=d.max.vel-(d.geo?66:d.max.lim), n=d.n, p=d.prev;
+  const sube=d.hayPrev&&(p===0?n>0:n>p*1.2);
+  if(n===0||(d.hayPrev&&p>0&&n<=p*.8&&sev===0)) return 'verde';
+  if(sev>0||sube||(!d.geo&&sobre>=15)) return 'rojo';
+  return 'amarillo';
+}
+function calTJ(d){const a=d.a,b=d.b,M=x=>MABR[x.getMonth()].toUpperCase();
+  if(d.L>62) return [M(a)+'–'+M(b),String(b.getFullYear())];
+  if(a.getMonth()!==b.getMonth()) return [M(a)+'–'+M(b),a.getDate()+'–'+b.getDate()];
+  return [M(a),+a===+b?String(a.getDate()):a.getDate()+'–'+b.getDate()];}
+const TJF='Segoe UI,Roboto,Noto Sans,DejaVu Sans,Arial,sans-serif';
+function caraTJ(e){const [c,cd]=TJ_COL[e];const boca={rojo:'M58 112 Q80 94 102 112',amarillo:'M60 106 L100 106',verde:'M58 100 Q80 122 102 100'}[e];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><defs><radialGradient id="tjcf" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${cd}"/></radialGradient></defs><circle cx="80" cy="84" r="72" fill="${cd}" opacity=".35"/><circle cx="80" cy="78" r="72" fill="url(#tjcf)"/><circle cx="56" cy="66" r="9" fill="#1A1440"/><circle cx="104" cy="66" r="9" fill="#1A1440"/><path d="${boca}" stroke="#1A1440" stroke-width="9" fill="none" stroke-linecap="round"/></svg>`;}
+function posteTJ(e){let l='';['rojo','amarillo','verde'].forEach((k,i)=>{const [c]=TJ_COL[k],on=k===e,y=44+i*72;
+  l+=(on?`<circle cx="50" cy="${y}" r="34" fill="${c}" opacity=".35"/>`:'')+`<circle cx="50" cy="${y}" r="26" fill="${on?c:'#3B3566'}" stroke="#120A4A" stroke-width="4"/>`+(on?`<circle cx="42" cy="${y-8}" r="8" fill="#fff" opacity=".6"/>`:'');});
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="232" viewBox="0 0 100 232"><rect x="10" y="4" width="80" height="224" rx="26" fill="#1A1440" stroke="#3B3566" stroke-width="4"/>${l}</svg>`;}
+function senalTJ(geo){const f=geo?'<path d="M60 92 L60 34" stroke="#1A1440" stroke-width="10" stroke-linecap="round"/><path d="M44 48 L60 30 L76 48" stroke="#1A1440" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M46 92 L46 70 Q46 56 60 52 Q74 48 74 34" stroke="#1A1440" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M60 40 L74 26 L86 42" stroke="#1A1440" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 120 120"><g transform="rotate(45 60 60)"><rect x="22" y="27" width="76" height="76" rx="10" fill="#C98F00"/><rect x="22" y="22" width="76" height="76" rx="10" fill="#FFC20E" stroke="#1A1440" stroke-width="5"/></g>${f}</svg>`;}
+function velTJ(vel,lim,vmax=90){const cx=60,cy=62,r=48,ang=v=>Math.PI*(1-Math.min(v,vmax)/vmax),pt=(v,rr)=>[cx+rr*Math.cos(ang(v)),cy-rr*Math.sin(ang(v))];
+  const arco=(a,b,col)=>{const [x1,y1]=pt(a,r),[x2,y2]=pt(b,r);return `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="13" fill="none" stroke-linecap="round"/>`;};
+  const [nx,ny]=pt(vel,r-14);return `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="76" viewBox="0 0 120 76">${arco(0,lim,'#2EB872')}${arco(lim,vmax,'#E5533D')}<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#1A1440" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="#2F4FD0"/></svg>`;}
+function flechaTJ(dif){if(dif===0)return '<svg xmlns="http://www.w3.org/2000/svg" width="104" height="80" viewBox="0 0 104 80"><path d="M12 40 L80 40" stroke="#C98F00" stroke-width="14" stroke-linecap="round"/><path d="M64 20 L88 40 L64 60" stroke="#C98F00" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const up=dif>0,c=up?'#E5533D':'#2EB872',p=up?'M14 64 L48 34 L64 48 L92 18':'M14 18 L48 48 L64 34 L92 64',h=up?'M70 16 L94 14 L92 38':'M70 66 L94 66 L92 42';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="104" height="80" viewBox="0 0 104 80"><path d="${p}" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${h}" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+const TJ_CAMION='<svg xmlns="http://www.w3.org/2000/svg" width="76" height="52" viewBox="0 0 76 52"><rect x="2" y="8" width="42" height="28" rx="4" fill="#2F4FD0"/><path d="M44 16 L60 16 L72 28 L72 36 L44 36 Z" fill="#24106E"/><rect x="50" y="20" width="10" height="8" rx="2" fill="#BFD8FF"/><circle cx="16" cy="40" r="8" fill="#1A1440"/><circle cx="16" cy="40" r="3" fill="#fff"/><circle cx="58" cy="40" r="8" fill="#1A1440"/><circle cx="58" cy="40" r="3" fill="#fff"/></svg>';
+const TJ_PICT={
+ pie:'<path d="M30 70 L70 70 L74 58 L34 58 Z" fill="#9AA3BF"/><path d="M44 52 Q36 30 50 18 Q66 8 70 26 L64 52 Z" fill="#F2C29B" stroke="#1A1440" stroke-width="4"/><path d="M86 30 L86 6 M76 16 L86 6 L96 16" stroke="#2EB872" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ motor:'<g transform="translate(52 42)"><circle r="26" fill="#2F4FD0"/>'+[0,45,90,135,180,225,270,315].map(a=>`<rect x="-7" y="-36" width="14" height="16" rx="3" fill="#2F4FD0" transform="rotate(${a})"/>`).join('')+'<circle r="11" fill="#fff"/></g>',
+ tortuga:'<ellipse cx="52" cy="50" rx="32" ry="22" fill="#2EB872" stroke="#1E8F53" stroke-width="4"/><path d="M34 50 L70 50 M52 30 L52 70" stroke="#1E8F53" stroke-width="3"/><circle cx="90" cy="50" r="10" fill="#8FD6A9" stroke="#1E8F53" stroke-width="3"/><circle cx="93" cy="47" r="2.5" fill="#1A1440"/><rect x="28" y="66" width="10" height="10" rx="3" fill="#8FD6A9"/><rect x="64" y="66" width="10" height="10" rx="3" fill="#8FD6A9"/>',
+ tope:`<circle cx="52" cy="42" r="36" fill="#fff" stroke="#E5533D" stroke-width="10"/><text x="52" y="56" text-anchor="middle" font-size="38" font-weight="900" fill="#1A1440" font-family="${TJF}">66</text>`,
+ bajada:'<path d="M6 76 L98 76 L98 70 L6 22 Z" fill="#9AA3BF"/><g transform="translate(34 30) rotate(27)"><rect x="0" y="0" width="34" height="18" rx="3" fill="#2F4FD0"/><rect x="34" y="5" width="12" height="13" rx="2" fill="#24106E"/><circle cx="9" cy="21" r="5" fill="#1A1440"/><circle cx="38" cy="21" r="5" fill="#1A1440"/></g>',
+ escudo:'<path d="M52 6 L88 18 L86 48 Q82 70 52 82 Q22 70 18 48 L16 18 Z" fill="#2EB872" stroke="#1E8F53" stroke-width="4"/><path d="M36 44 L48 56 L70 32" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'};
+const pictTJ=k=>`<svg xmlns="http://www.w3.org/2000/svg" width="104" height="88" viewBox="0 0 104 88">${TJ_PICT[k]}</svg>`;
+function barrasTJ(bk){const W=430,H=190,base=150,k=bk.length,bw=Math.max(26,Math.min(70,Math.floor((W-40)/k)-22)),dx=Math.round(bw*.34),dy=Math.round(bw*.21),mx=d3.max(bk,b=>b.n)||1,gap=(W-k*bw-dx)/(k+1),fs=k>5?24:34,fl=k>5?20:26;
+  let o=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="M8 ${base} L${W-dx-8} ${base} L${W-8} ${base-dy} L${8+dx} ${base-dy} Z" fill="#D9E1FA"/>`;
+  bk.forEach((b,i)=>{const x=gap+i*(bw+gap),h=6+96*b.n/mx,y=base-h;
+    o+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#FFC20E"/><path d="M${x+bw} ${y} L${x+bw+dx} ${y-dy} L${x+bw+dx} ${base-dy} L${x+bw} ${base} Z" fill="#C98F00"/><path d="M${x} ${y} L${x+dx} ${y-dy} L${x+bw+dx} ${y-dy} L${x+bw} ${y} Z" fill="#FFE68A"/>`+
+      `<text x="${x+bw/2+dx/2}" y="${y-dy-10}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#1A1440" font-family="${TJF}">${b.n}</text><text x="${x+bw/2}" y="${base+32}" text-anchor="middle" font-size="${fl}" font-weight="700" fill="#5A6275" font-family="${TJF}">${b.l}</text>`;});
+  return o+'</svg>';}
 function tarjetaHTML(d){
-  const n=d.n, comp=!d.hayPrev?'':d.prev!==n?`En los ${d.L} ${d.L===1?'día anterior':'días anteriores'} tuviste ${fI(d.prev)}.`:`Igual que en los ${d.L} días anteriores.`;
-  const mx=d.max, prom=f1(d.exc);
-  let medio='',donde,maxtx,tip,sub,que,s,lim;
-  if(d.geo){
-    const chips=VELB.map(b=>{const c=d.vels.get(b)||0;return `<span class="tj-chip${b==='> 71'&&c?' crit':c?' on':''}">${b} km/h · ${c}</span>`;}).join('');
-    medio=`<div><div class="tj-h3">A qué velocidad</div><div class="tj-chips">${chips}</div></div>`;
-    donde=`<div><div class="tj-h3">En qué rutas</div>${d.rutas.slice(0,2).map(([r,c])=>`<div class="tj-it tj-p3"><span>${escTJ(cortoTJ(r))}</span><b>${c}</b></div>`).join('')||'<div class="tj-it tj-p3"><span>Sin ruta de manifiesto</span><b>—</b></div>'}</div>`;
-    maxtx=`Tu registro más alto, en recta<br><b>${escTJ(cortoTJ(mx.ruta,40))}</b> · ${d3.timeFormat('%d/%m %H:%M')(mx.t)}`;
-    tip='<b>Dato para el camino:</b> el limitador está en 66 km/h; si pasas de ahí, casi siempre es en bajada. Apóyate en el freno de motor y el retardador.';
-    sub=`Rectas · GPS Geotab · ${d.per}`; que=`${n===1?'registro':'registros'} por encima de 66 km/h`; s=`Promedio: ${prom} km/h por encima de 66. ${comp}`; lim=66;
-  } else {
-    donde=`<div><div class="tj-h3">Dónde más se repitió</div>${d.curvas.map(([c,v])=>`<div class="tj-it tj-p3"><span>${escTJ(cortoTJ(c))}</span><b>${v}</b></div>`).join('')}</div>`;
-    maxtx=`Tu velocidad más alta; el límite era <b>${mx.lim} km/h</b><br><b>${escTJ(cortoTJ(mx.curva,40))}</b> · ${d3.timeFormat('%d/%m %H:%M')(mx.t)}`;
-    tip='<b>Dato para el camino:</b> suelta el acelerador antes de la curva y deja que el freno de motor haga el trabajo. Entra despacio y sal con fuerza.';
-    sub=`Curvas · GPS Frotcom · ${d.per}`; que=`${n===1?'exceso':'excesos'} de velocidad en curva`; s=`Promedio: ${prom} km/h sobre el límite. ${comp}`; lim=mx.lim;
-  }
-  return `<div class="tj"><div class="tj-top"><div class="tj-marca">TRANSPORTES ICEBERG · HSEQ</div><div class="tj-h1">Tu resumen en carretera</div><div class="tj-per">${escTJ(sub)}</div><div class="tj-mt">${TJ_MONTE}</div></div>
-<div class="tj-body"><div class="tj-hola">¡Hola, ${escTJ(nomPila(d.c))}!<span>${escTJ(d.placas.slice(0,3).join(', '))}</span></div>
-<div class="tj-big"><div class="tj-num tj-p3"><div class="tj-n">${fI(n)}</div><div class="tj-t">${que}</div><div class="tj-s">${s}</div></div>
-<div class="tj-dias tj-p3"><div class="tj-dt">${d.agrup}</div>${barras3dTJ(d.buckets)}</div></div>
-${medio}${donde}
-<div class="tj-maxw tj-p3">${velocimetroTJ(mx.vel,lim)}<div><div class="tj-v">${mx.vel}<span class="tj-u"> km/h</span></div><div class="tj-tx">${maxtx}</div></div></div>
-<div class="tj-tip tj-p3"><div class="tj-ic">!</div><div>${tip}</div></div>
-<div class="tj-pie tj-p3"><div class="tj-firma">Un abrazo,<br><b>Alejandro Morales</b><br>HSEQ · Transportes Iceberg</div><div class="tj-lema">Llegar bien es<br>el mejor viaje</div></div></div></div>`;
+  const e=semaforoTJ(d),[c,cd,pal]=TJ_COL[e],geo=d.geo,dif=d.hayPrev?d.n-d.prev:null,lim=geo?66:d.max.lim,[cm,cdd]=calTJ(d);
+  const rts=d.rutas.slice(0,2).map(([r,v])=>`<div class="tj-rt">${TJ_CAMION}<span>${rutaTJ(r).map(escTJ).join('<br>→ ')}</span><b>${v}</b></div>`).join('')||`<div class="tj-rt">${TJ_CAMION}<span>Sin ruta<br>registrada</span></div>`;
+  const tips=(geo?[['tope','66 es<br>el tope'],['bajada','En bajada,<br>freno motor'],['escudo','Sin<br>afán']]:[['pie','Suelta<br>antes'],['motor','Freno de<br>motor'],['tortuga','Entra<br>despacio']]).map(([k,t])=>`<div class="tj-tp">${pictTJ(k)}<div>${t}</div></div>`).join('');
+  const difCol=dif==null?'#5A6275':dif>0?'#E5533D':dif<0?'#1E8F53':'#C98F00';
+  const tile3=dif==null?`<div class="tj-tile tj-p3">${flechaTJ(0)}<div class="tj-n" style="color:#5A6275">—</div><div class="tj-l">sin datos<br>anteriores</div></div>`
+    :`<div class="tj-tile tj-p3">${flechaTJ(dif)}<div class="tj-n" style="color:${difCol}">${dif>0?'+':''}${fI(dif)}</div><div class="tj-l">vs. ${d.L===1?'día':'días'}<br>anteriores</div></div>`;
+  return `<div class="tj"><div class="tj-top"><div><div class="tj-a">ICEBERG · HSEQ</div><div class="tj-h">¡Hola, ${escTJ(nomPila(d.c))}!<span class="tj-pl">${escTJ(d.placas.slice(0,2).join(', '))}</span></div></div><div class="tj-cal"><div class="tj-cm">${cm}</div><div class="tj-cd">${cdd}</div></div></div>
+<div class="tj-body">
+<div class="tj-sem tj-p3" style="background:linear-gradient(90deg,${c}22,#fff 60%)">${posteTJ(e)}${caraTJ(e)}<div><div class="tj-w" style="color:${cd}">${pal}</div><div class="tj-ss">${TJ_FRASE[e][geo?1:0]}</div></div></div>
+<div class="tj-tiles"><div class="tj-tile tj-p3">${senalTJ(geo)}<div class="tj-n">${fI(d.n)}</div><div class="tj-l">${geo?'registros<br>sobre 66':'excesos<br>en curva'}</div></div>
+<div class="tj-tile tj-p3">${velTJ(d.max.vel,lim)}<div class="tj-n" style="color:#E5533D">${d.max.vel}</div><div class="tj-l">km/h máx.<br><span style="color:#1E8F53">límite ${lim}</span></div></div>${tile3}</div>
+<div class="tj-row2"><div class="tj-bar tj-p3">${barrasTJ(d.buckets)}</div><div class="tj-rts tj-p3">${rts}</div></div>
+<div class="tj-tips tj-p3">${tips}</div>
+<div class="tj-pie"><div>HSEQ · <b>Alejandro Morales</b></div><div class="tj-lema">Llega bien ✓</div></div></div></div>`;
 }
 function mensajeTJ(d){
   const placa=d.placas.join(', '), mx=d.max;
@@ -663,11 +683,11 @@ function mensajeTJ(d){
     const v=VELB.map(b=>[b,d.vels.get(b)||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
     const mas=v[0]?`, la mayoría a ${v[0][0]} km/h`:'';
     const crit=d.vels.get('> 71')||0;
-    const ruta=d.rutas[0]?` Sobre todo en ${cortoTJ(d.rutas[0][0])}.`:'';
+    const ruta=d.rutas[0]?` Sobre todo en la ruta ${rutaTJ(d.rutas[0][0]).join(' → ')}.`:'';
     cuerpo=`vimos ${d.n} ${d.n===1?'registro':'registros'} por encima de 66 km/h en recta con la ${placa}${mas}.${ruta} Tu registro más alto fue ${mx.vel} km/h${crit?` (${crit} por encima de 71)`:''}.`;
   } else {
-    const cs=d.curvas.slice(0,2).map(([c,n])=>`${cortoTJ(c)} (${n})`).join(' y ');
-    cuerpo=`vimos ${d.n} ${d.n===1?'exceso':'excesos'} de velocidad en curva con la ${placa}. Donde más se repitió fue en ${cs}. Tu velocidad más alta fue ${mx.vel} km/h, donde el límite era ${mx.lim}.`;
+    const rr=d.rutas[0]?` Donde más se repitió fue en la ruta ${rutaTJ(d.rutas[0][0]).join(' → ')} (${d.rutas[0][1]}).`:'';
+    cuerpo=`vimos ${d.n} ${d.n===1?'exceso':'excesos'} de velocidad en curva con la ${placa}.${rr} Tu velocidad más alta fue ${mx.vel} km/h, donde el límite era ${mx.lim}.`;
   }
   return `¡Hola, ${nomPila(d.c)}! ¿Cómo vas en carretera? Te escribe Alejandro Morales, de HSEQ de Transportes Iceberg.\n\nRevisando el GPS del ${d.per}, ${cuerpo}\n\nSabemos que el tiempo apremia, pero en esos tramos bajar unos km/h hace toda la diferencia: tú llegas, la carga llega y todos volvemos a casa. Cualquier cosa que notes en la vía, cuéntanos. ¡Gracias y buen viaje!`;
 }
