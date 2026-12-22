@@ -459,5 +459,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-22|frotcom|BALCERO MARTINEZ REINEL",
+  "fh": "2026-12-22 15:38",
+  "f": "frotcom",
+  "c": "BALCERO MARTINEZ REINEL",
+  "p": "QJK936",
+  "a": "2026-12-21",
+  "b": "2026-12-22",
+  "per": "21 al 22 de diciembre",
+  "L": 2,
+  "n": 7,
+  "prev": 0,
+  "max": 55,
+  "lim": 36,
+  "sem": "rojo",
+  "ruta": "Yumbo → Arenosa",
+  "via": [
+   "imagen descargada"
+  ]
  }
 ]
