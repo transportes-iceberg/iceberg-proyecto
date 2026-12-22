@@ -78,6 +78,22 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--a
 @media (max-width:760px){.fbar{gap:8px;padding:8px}.fsep{display:none}.fcount{width:100%;margin:0}
   .fpop{position:fixed;left:0!important;right:0;top:auto;bottom:0;width:auto!important;border-radius:20px 20px 0 0;transform:translateY(30px);max-height:75vh;overflow:auto}
   .semgrid{grid-template-columns:repeat(4,1fr)}}
+
+.cs-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:6px 0 14px}
+.cs-k{background:var(--seg-track);border-radius:16px;padding:12px 16px}
+.cs-k .t{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.cs-k .v{font-size:30px;font-weight:800;line-height:1.15;margin-top:4px}
+.cs-k .d{font-size:13px;font-weight:700;margin-top:2px}.cs-k .d span{font-weight:500;color:var(--muted)}
+.cs-up{color:var(--crit)}.cs-dn{color:var(--ok)}:root[data-theme=light] .cs-dn{color:#1E8F53}
+.cs-tabla tbody tr{cursor:pointer;transition:background .15s}.cs-tabla tbody tr:hover{background:var(--hover)}
+.cs-tabla tr.base td{font-weight:700}.cs-tabla tr.base td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.cs-bar{display:flex;align-items:center;gap:8px;min-width:170px}.cs-bar i{display:block;height:10px;border-radius:5px;background:var(--acc);opacity:.75;transition:width .4s var(--ease)}
+.cs-cond{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.cs-cond{grid-template-columns:1fr}}
+.cs-col h3{font-size:14px;margin:0 0 8px}.cs-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .15s}
+.cs-row:hover{background:var(--hover)}.cs-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-row .nn{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.cs-row .df{font-weight:800;min-width:46px;text-align:right}
+.cs-ok{display:inline-block;font-size:11px;font-weight:700;background:#2EB872;color:#fff;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 @media (prefers-reduced-motion:reduce){.seg.ready .thumb,.fpop,.fpop.open{transition:none}}
 
 .lead-ctx{margin:6px 0 2px;font-size:14px;font-weight:700;color:#FFD166;letter-spacing:.2px}
@@ -365,6 +381,15 @@ details{font-size:12px;color:var(--muted);margin:10px 0 30px}
       <h2 style="margin-top:16px">Sin manifiesto activo, por placa</h2>
       <div class="chart" id="sinman"></div>
     </div>
+  </div>
+
+  <div class="card full" id="sem-card">
+    <h2>Comparativo semanal</h2>
+    <p class="note" id="cs-nota">Últimas 6 semanas ISO (lunes a domingo) con los filtros activos, excepto las fechas. <b>Eventos por vehículo por día</b> = eventos ÷ vehículos que viajaron esa semana (según manifiestos) ÷ días con datos: así el avance no depende de cuántos equipos haya instalados. Toque una semana para filtrar el tablero; toque un conductor para verlo solo.</p>
+    <div class="cs-kpis" id="cs-kpis"></div>
+    <div class="tw"><table id="t-sem" class="cs-tabla"></table></div>
+    <h2 style="margin-top:18px" id="cs-cond-tit">Conductores</h2>
+    <div class="cs-cond" id="cs-cond"></div>
   </div>
 
   <div class="card full">
@@ -791,6 +816,7 @@ let TJ_ACT=null;
 const TJK='tj-enviados';
 let INTV=[], INT_SHA=null, INT_OK=false, INT_COLA=Promise.resolve();
 const INT_UI={q:'',desde:'',hasta:''};
+const SEM_COL={rojo:'#E5533D',amarillo:'#E0A800',verde:'#2EB872'};
 function tjReg(){let r=null;try{r=JSON.parse(localStorage.getItem(TJK)||'null');}catch(e){} const hoy=fD(new Date()); if(!r||r.fecha!==hoy) r={fecha:hoy,k:{}}; return r;}
 function tjMarca(c){const l=tjReg().k[FUENTE+'|'+c]; if(l) return l; const r=INTV.find(x=>x.id===fD(new Date())+'|'+FUENTE+'|'+c); return r?{h:r.fh.slice(11),via:(r.via||[]).join(', ')}:null;}
 function marcarEnviado(c,via){const r=tjReg(); r.k[FUENTE+'|'+c]={h:d3.timeFormat('%H:%M')(new Date()),via}; try{localStorage.setItem(TJK,JSON.stringify(r));}catch(e){}
@@ -927,6 +953,64 @@ function drawDiaTabs(){
   const p=$('dia-pill'); if(p){p.classList.toggle('act',!!sel.length);
     p.innerHTML=sel.length?`${sel.length===1?'Día':'Días'} ${sel.join(', ')} <span class="x" data-x="fdia" title="Quitar">✕</span>`:'Días: Todos <span class="chev">▼</span>';}
 }
+// ---------- comparativo semanal (6 semanas) ----------
+function semDatos(){
+  const keep=F; F={...F,mes:'',desde:'',hasta:'',fdia:'',sem:''}; const R=EV.filter(pasa), V=VJ.filter(pasaV); F=keep;
+  const diasData=d3.rollup(EV,g=>new Set(g.map(r=>r.fecha)).size,r=>semKey(r.t));
+  const todas=[...diasData.keys()].sort(); if(!todas.length) return null;
+  const sel=semSel(); let base, enCurso=null;
+  if(sel.length===1&&todas.includes(sel[0])) base=sel[0];
+  else {base=todas[todas.length-1]; if((diasData.get(base)||0)<7&&todas.length>1){enCurso=base; base=todas[todas.length-2];}}
+  const ib=todas.indexOf(base), ks=todas.slice(Math.max(0,ib-5),ib+1);
+  const gR=d3.group(R,r=>semKey(r.t)), gV=d3.group(V,v=>semKey(v.t));
+  const rows=ks.map(k=>{const g=gR.get(k)||[], vj=gV.get(k)||[], dias=diasData.get(k)||7, veh=new Set(vj.map(v=>v.placa)).size;
+    const sev=g.filter(r=>r.sev!=='LEVE').length;
+    return {k,n:g.length,dias,veh,pvd:veh?g.length/veh/dias:null,psev:g.length?sev/g.length:null,cond:new Set(g.map(r=>r.conductor).filter(c=>c&&!/^sin /i.test(c))).size,g};});
+  rows.forEach((r,i)=>{const p=rows[i-1]; r.var=p&&p.n?r.n/p.n-1:null; r.varp=p&&p.pvd?r.pvd/p.pvd-1:null;});
+  return {rows,base,enCurso,nCurso:enCurso?(gR.get(enCurso)||[]).length:0};
+}
+function csDelta(v,pp){ if(v==null||!isFinite(v)) return '<span>sin semana anterior</span>';
+  const up=v>0, cls=Math.abs(v)<0.005?'':up?'cs-up':'cs-dn', txt=pp?`${up?'+':v<0?'−':''}${Math.abs(v*100).toFixed(1).replace('.',',')} pts`:`${up?'▲ +':v<0?'▼ −':''}${Math.abs(Math.round(v*100))} %`;
+  return `<b class="${cls}">${txt}</b> <span>vs. semana anterior</span>`;}
+function drawSemanal(){
+  const card=$('sem-card'); if(!card) return; const D=semDatos();
+  if(!D||!D.rows.length){$('cs-kpis').innerHTML='';$('t-sem').innerHTML='<tbody><tr><td class="note">Sin datos con estos filtros.</td></tr></tbody>';$('cs-cond').innerHTML='';return;}
+  const rows=D.rows, b=rows[rows.length-1], p=rows[rows.length-2]||null, f2=x=>x==null?'—':x.toFixed(2).replace('.',',');
+  const geo=FUENTE==='geotab';
+  const kp=(t,v,d)=>`<div class="cs-k"><div class="t">${t}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $('cs-kpis').innerHTML=
+     kp(`Eventos por vehículo por día · S${semNum(b.k)}`,f2(b.pvd),csDelta(p?b.varp:null))
+    +kp(`Eventos · S${semNum(b.k)}`,fI(b.n),csDelta(p?b.var:null))
+    +kp(geo?'% sobre 71 km/h':'% severos o críticos',b.psev==null?'—':Math.round(b.psev*100)+' %',csDelta(p&&p.psev!=null&&b.psev!=null?b.psev-p.psev:null,true))
+    +kp('Conductores con eventos',fI(b.cond),csDelta(p&&p.cond?b.cond/p.cond-1:null));
+  const mx=d3.max(rows,r=>r.n)||1, mxp=d3.max(rows,r=>r.pvd||0)||1;
+  const vr=v=>v==null?'—':`<b class="${v>0?'cs-up':v<0?'cs-dn':''}">${v>0?'▲ +':v<0?'▼ −':''}${Math.abs(Math.round(v*100))} %</b>`;
+  const intSem=k=>INTV.filter(x=>x.f===FUENTE&&semKey(new Date(x.fh.slice(0,10)+'T12:00:00'))===k).length;
+  let h=`<thead><tr><th>Semana</th><th>Fechas</th><th>Eventos</th><th class="n">Var.</th><th class="n">Vehículos que viajaron</th><th>Eventos por vehículo por día</th><th class="n">Var.</th><th class="n">${geo?'% sobre 71':'% severos'}</th><th class="n">Conductores con eventos</th>${orgPuede()?'<th class="n">Intervenidos</th>':''}</tr></thead><tbody>`;
+  rows.slice().reverse().forEach(r=>{
+    h+=`<tr data-k="${r.k}" class="${r.k===b.k?'base':''}" title="Filtrar la semana ${semNum(r.k)}"><td>S${semNum(r.k)}</td><td>${semRango(r.k)}${r.dias<7?` <span class="note">(${r.dias} ${r.dias===1?'día':'días'})</span>`:''}</td>`
+      +`<td><div class="cs-bar"><i style="width:${Math.round(110*r.n/mx)}px"></i>${fI(r.n)}</div></td><td class="n">${vr(r.var)}</td><td class="n">${fI(r.veh)}</td>`
+      +`<td><div class="cs-bar"><i style="width:${Math.round(110*(r.pvd||0)/mxp)}px;background:var(--warn)"></i>${f2(r.pvd)}</div></td><td class="n">${vr(r.varp)}</td>`
+      +`<td class="n">${r.psev==null?'—':Math.round(r.psev*100)+' %'}</td><td class="n">${fI(r.cond)}</td>${orgPuede()?`<td class="n">${fI(intSem(r.k))}</td>`:''}</tr>`;});
+  if(D.enCurso) h+=`<tr class="note" data-k="${D.enCurso}" style="opacity:.6"><td>S${semNum(D.enCurso)}</td><td colspan="${orgPuede()?9:8}">En curso: ${fI(D.nCurso)} eventos hasta ahora. Se compara cuando tenga los 7 días.</td></tr>`;
+  $('t-sem').innerHTML=h+'</tbody>';
+  $('t-sem').querySelectorAll('tbody tr[data-k]').forEach(tr=>tr.onclick=()=>set({sem:tr.dataset.k,fdia:''}));
+  // conductores: semana base vs anterior
+  const tit=$('cs-cond-tit');
+  if(!p){tit.textContent='Conductores';$('cs-cond').innerHTML='<p class="note">No hay semana anterior para comparar.</p>';return;}
+  tit.textContent=`Conductores · S${semNum(b.k)} vs. S${semNum(p.k)}`;
+  const cnt=g=>d3.rollup(g.filter(r=>r.conductor&&!/^sin /i.test(r.conductor)),x=>x.length,r=>r.conductor);
+  const cb=cnt(b.g), cp=cnt(p.g), todos=new Set([...cb.keys(),...cp.keys()]);
+  const [yy,ww]=b.k.split('-W').map(Number), finB=d3.timeDay.offset(d3.timeMonday.floor(new Date(yy,0,4)),7*ww);
+  const interv=c=>INTV.find(x=>x.f===FUENTE&&x.c===c&&new Date(x.fh.slice(0,10)+'T12:00:00')<finB);
+  const L=[...todos].map(c=>({c,a:cp.get(c)||0,n:cb.get(c)||0})).map(x=>({...x,d:x.n-x.a}));
+  const fila=x=>`<div class="cs-row" data-c="${escTJ(x.c)}" title="Ver solo a este conductor"><span class="nm">${escTJ(x.c)}${interv(x.c)?'<span class="cs-ok" title="Tuvo intervención">✓ intervenido</span>':''}</span><span class="nn">${fI(x.a)} → ${fI(x.n)}</span><span class="df ${x.d>0?'cs-up':'cs-dn'}">${x.d>0?'+':'−'}${fI(Math.abs(x.d))}</span></div>`;
+  const baj=L.filter(x=>x.d<0).sort((a,b)=>a.d-b.d).slice(0,5), sub=L.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,5);
+  const nb=L.filter(x=>x.d<0).length, ns=L.filter(x=>x.d>0).length;
+  $('cs-cond').innerHTML=`<div class="cs-col"><h3 class="cs-dn">▼ Bajaron (${fI(nb)} conductores)</h3>${baj.map(fila).join('')||'<p class="note">Nadie bajó.</p>'}</div>`
+    +`<div class="cs-col"><h3 class="cs-up">▲ Subieron (${fI(ns)} conductores)</h3>${sub.map(fila).join('')||'<p class="note">Nadie subió.</p>'}</div>`;
+  $('cs-cond').querySelectorAll('.cs-row').forEach(el=>el.onclick=()=>set({conductor:el.dataset.c}));
+}
 function segThumb(id){const w=document.getElementById(id); if(!w) return; const tabs=w.querySelector('.tabs'), th=w.querySelector('.thumb');
   const ons=[...tabs.querySelectorAll('button.on')]; tabs.classList.toggle('multi',ons.length!==1);
   if(ons.length===1){const b=ons[0]; th.style.width=b.offsetWidth+'px'; th.style.transform=`translateX(${b.offsetLeft+2}px)`; th.style.opacity=1;} else th.style.opacity=0;
@@ -951,7 +1035,7 @@ document.querySelectorAll('#fuente-tabs button').forEach(b=>b.onclick=()=>{ if(F
   F={...F,curva:'',tipo:'',sev:'',estado:'',vel:''}; construir(); initFiltros();
   F.mes=F.mes?mesesSel().filter(m=>MESES.includes(m)).join(','):''; render(); });
 function render(){
-  modoFuente(); telBoton(); drawMesTabs(); drawSemTabs(); drawDiaTabs(); try{drawIntv();}catch(e){console.error(e);}
+  modoFuente(); telBoton(); drawMesTabs(); drawSemTabs(); drawDiaTabs(); try{drawIntv();}catch(e){console.error(e);} try{drawSemanal();}catch(e){console.error(e);}
   const R=EV.filter(pasa), V=VJ.filter(pasaV); FILT=R; fbarUpd(R.length);
   const n=R.length, tot=n||1;
   // controles
@@ -1631,7 +1715,6 @@ $('btn-org').onclick=()=>{ if(!orgPuede()){ $('btn-org').hidden=true; return; } 
 $('org-reset').onclick=()=>{ LAYOUT=null; aplicarLayout(null); ORG.cambio=true; orgNumerar(); render(); };
 $('org-listo').onclick=()=>{ orgActivar(false); if(ORG.cambio&&orgPuede()){ ORG.cambio=false; $('btn-pub').onclick(); publicar(); } };
 // ---------- registro de intervenciones (intervenciones.json en el repositorio; solo con la clave de publicar) ----------
-const SEM_COL={rojo:'#E5533D',amarillo:'#E0A800',verde:'#2EB872'};
 function intRuta(){const c=ghCfg();const p=(c.path||'dashboard-excesos/index.html').replace(/^\//,'');return {repo:c.repo,token:c.token,path:(p.includes('/')?p.slice(0,p.lastIndexOf('/')+1):'')+'intervenciones.json'};}
 function deB64(b){const x=atob(String(b).replace(/\s/g,''));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return new TextDecoder().decode(u);}
 async function intLeer(){const g=intRuta(); if(!g.token||!g.repo) return false;
