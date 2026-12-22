@@ -1,8 +1,10 @@
 /* Escuela de Pilotos · visor de núcleos con cumplimiento estricto
-   Una página cuenta como vista solo si se cumplen las 3 condiciones:
+   Una página cuenta como vista solo si se cumplen las 4 condiciones:
    1) tiempo mínimo en pantalla (según la cantidad de texto),
    2) recorrerla con el dedo hasta el final,
-   3) ver completos los videos que tenga.
+   3) ver completos los videos que tenga,
+   4) escuchar completa la voz del instructor, si la página la tiene (voz.js),
+      más unos segundos para terminar de leer.
    Mientras no se cumplan, el botón "Siguiente" queda bloqueado. */
 (function(){
   // si el proceso completo ya terminó, solo se ve la página de felicitación
@@ -42,11 +44,13 @@
     var vids=[].slice.call(s.querySelectorAll('video'));
     var vidsOk=vids.every(function(v){return v.ended||v.dataset.done==='1'});
     var scrollOk=st.scrolled||(s.scrollHeight-s.clientHeight<=8);
-    if(left===0&&scrollOk&&vidsOk){markSeen(cur);clearInterval(tick);next.disabled=cur===N-1;next.textContent='Siguiente ›';pg.textContent=(cur+1)+' / '+N;return}
+    var vozOk=!window.VozNucleo||VozNucleo.listo(s);
+    if(left===0&&scrollOk&&vidsOk&&vozOk){markSeen(cur);clearInterval(tick);next.disabled=cur===N-1;next.textContent='Siguiente ›';pg.textContent=(cur+1)+' / '+N;return}
     next.disabled=true;
     // el tiempo restante no se muestra: solo se indica bajar o ver el video
     if(!scrollOk)next.textContent='⬇ Baja hasta el final';
     else if(!vidsOk)next.textContent='▶ Mira el video';
+    else if(!vozOk)next.textContent=VozNucleo.texto(s);
     else next.textContent='Siguiente ›';
     pg.textContent=(cur+1)+' / '+N;
   }
@@ -65,6 +69,7 @@
     document.querySelectorAll('video').forEach(function(v){if(!s.contains(v))v.pause()});
     st={until:Date.now()+minSecs(s)*1000,scrolled:false};
     clearInterval(tick);
+    if(window.VozNucleo)VozNucleo.entrar(s,isSeen(cur));
     if(s.getAttribute('data-end')){markSeen(cur);celebrate()}
     tick=setInterval(status,500);status();
     buildMenu();renderEnd();
@@ -130,5 +135,6 @@
   lb.querySelector('img').onclick=function(){lb.classList.toggle('big')};
   var start=parseInt(location.hash.slice(1),10);
   start=start>0?start-1:(+load(KEY+'_pos',0)||0);
+  if(window.VozNucleo)VozNucleo.alCambiar(function(){status()});
   slides[0].classList.add('on');show(start);
 })();
