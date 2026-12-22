@@ -162,6 +162,7 @@
       <div class="tabs" role="tablist">
         <button role="tab" data-t="ind" aria-selected="true">📊 Indicadores</button>
         <button role="tab" data-t="eva" aria-selected="false">📄 Evaluaciones</button>
+        <button role="tab" data-t="enc" aria-selected="false">📋 Encuestas</button>
         <button role="tab" data-t="cfg" aria-selected="false">⚙️ Configuración</button>
         <button role="tab" data-t="usu" aria-selected="false" id="tab-usu" hidden>👥 Usuarios</button>
       </div>
@@ -185,6 +186,7 @@
       <div id="lista"></div>
     </div>
     <div id="t-usu" hidden></div>
+    <div id="t-enc" hidden></div>
     <div id="t-cfg" hidden></div>
     <div id="t-form" hidden></div>
   </section>
@@ -204,6 +206,7 @@
 </div>
 
 <script src="lib/qrcode.js"></script>
+<script src="lib/xlsx-mini.js"></script>
 <script src="../modulo1/assets/escuela.js?v=20261217"></script>
 <script src="../modulo1/assets/evaluaciones.js?v=20261216b"></script>
 <script>
@@ -379,15 +382,16 @@
   function qrURL(txt){var q=qrcode(0,'M');q.addData(txt);q.make();return q.createDataURL(8,16)}
 
   function pintarConfig(){
-    $('t-cfg').innerHTML='<div class="cargando">Cargando configuración…</div>';
+    var enc=TAB==='enc',box=$(enc?'t-enc':'t-cfg');
+    box.innerHTML='<div class="cargando">Cargando '+(enc?'encuestas':'configuración')+'…</div>';
     Promise.all([cargarConfig(),api({accion:'panel_datos'}).then(function(d){DATA=d.filas||[]}).catch(function(){})]).then(function(z){var j=z[0];
-      var h='<div class="pcard"><h2>Formación continua</h2><p class="note" style="margin:-4px 0 10px">Lo apagado, vencido o programado desaparece para los conductores.</p>';
+      var h='';if(!enc){h+='<div class="pcard"><h2>Formación continua</h2><p class="note" style="margin:-4px 0 10px">Lo apagado, vencido o programado desaparece para los conductores.</p>';
       Object.keys(j.fc).forEach(function(k){var x=j.fc[k],st=estadoDe(x);
         h+='<div class="it" data-fc="'+k+'"><div class="h"><span class="nm">'+esc(x.titulo)+'</span><span class="st '+st[0]+'">'+st[1]+'</span>'+
           '<button type="button" class="sw" role="switch" aria-label="Encender o apagar" aria-checked="'+(x.activo!==false)+'"></button></div>'+
           '<div class="fechas"><label>DESDE<input type="date" value="'+esc(x.desde)+'" data-c="desde"></label><label>HASTA<input type="date" value="'+esc(x.hasta)+'" data-c="hasta"></label></div>'+
           '<p class="msg" style="margin:4px 0 0;min-height:0"></p></div>'});
-      h+='</div><div class="pcard"><h2>Formularios y encuestas</h2>';
+      h+='</div>'}if(enc){h+='<div class="pcard"><h2>Encuestas y formularios</h2><p class="note" style="margin:-4px 0 10px">Crea, activa o apaga encuestas. En 📊 Resultados puedes descargar el Excel.</p>';
       var L=(j.formularios||[]).slice().sort(function(a,b){return String(b.creado).localeCompare(String(a.creado))});
       if(!L.length)h+='<p class="note" style="margin:0 0 10px">Todavía no hay formularios.</p>';
       L.forEach(function(f){var st=estadoDe(f),n=j.respuestas[f.id]||0;
@@ -397,12 +401,12 @@
           (f.desde||f.hasta?fcorta(f.desde)+' → '+fcorta(f.hasta):'sin fechas')+(f.version>1?' · versión '+f.version:'')+' · <b>'+n+' respuesta'+(n===1?'':'s')+'</b></div>'+
           '<div class="acts"><button type="button" data-a="editar">✏️ Editar</button><button type="button" data-a="compartir">🔗 Enlace y QR</button>'+
           '<button type="button" data-a="resultados">📊 Resultados</button><button type="button" data-a="archivar">🗄 Archivar</button></div><div class="extra"></div></div>'});
-      h+='<button class="pbtn" type="button" id="nuevo-form">＋ Crear encuesta o formulario</button></div>';
+      h+='<button class="pbtn" type="button" id="nuevo-form">＋ Crear encuesta o formulario</button></div>'}
       h+='<div class="pcard"><h2>Registro de cambios</h2>'+((j.cambios||[]).length?j.cambios.map(function(c){
         return '<div class="log"><b>'+esc(c.u)+'</b> '+esc(c.a)+' '+esc(c.d)+' · <i>'+esc(c.f)+'</i></div>'}).join(''):'<p class="note" style="margin:0">Sin cambios todavía.</p>')+'</div>';
-      $('t-cfg').innerHTML=h;
-      $('nuevo-form').onclick=function(){abrirEditor(null)};
-    }).catch(function(e){$('t-cfg').innerHTML='<div class="pcard vacio">'+esc(e.message)+'</div>'});
+      box.innerHTML=h;
+      if(enc)$('nuevo-form').onclick=function(){abrirEditor(null)};
+    }).catch(function(e){box.innerHTML='<div class="pcard vacio">'+esc(e.message)+'</div>'});
   }
   function guardarFc(box){
     var sw=box.querySelector('.sw'),m=box.querySelector('.msg'),d=box.querySelector('[data-c=desde]').value,h=box.querySelector('[data-c=hasta]').value;
@@ -411,7 +415,7 @@
     api({accion:'panel_config_fc',id:box.dataset.fc,activo:sw.getAttribute('aria-checked')==='true',desde:d,hasta:h})
       .then(function(){pintarConfig()}).catch(function(e){m.style.color='';m.textContent=e.message});
   }
-  $('t-cfg').addEventListener('click',function(e){
+  function clicConfig(e){
     var sw=e.target.closest('.sw'),it=e.target.closest('.it');if(!it)return;
     if(sw){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));
       if(it.dataset.fc)return guardarFc(it);
@@ -422,7 +426,9 @@
       api({accion:'panel_form_estado',id:f.id,archivar:true}).then(pintarConfig).catch(function(err){alert(err.message)})}
     if(b.dataset.a==='compartir')ex.innerHTML=ex.dataset.v==='c'?(ex.dataset.v='','' ):(ex.dataset.v='c',compartirHTML(f));
     if(b.dataset.a==='resultados')ex.innerHTML=ex.dataset.v==='r'?(ex.dataset.v='',''):(ex.dataset.v='r',resultadosHTML(f));
-  });
+    if(b.dataset.a==='excel')excelForm(f);
+  }
+  $('t-cfg').addEventListener('click',clicConfig);$('t-enc').addEventListener('click',clicConfig);
   $('t-cfg').addEventListener('change',function(e){var it=e.target.closest('.it[data-fc]');if(it&&e.target.type==='date')guardarFc(it)});
   function compartirHTML(f){var u=urlForm(f.id);
     return '<div class="share" style="margin-top:10px"><img alt="Código QR" src="'+qrURL(u)+'"><div style="flex:1;min-width:200px"><div class="link">'+esc(u)+'</div>'+
@@ -430,11 +436,45 @@
       '<a class="dlqr" download="QR '+esc(f.titulo).replace(/[^\wÁÉÍÓÚáéíóúñÑ ]/g,'')+'.png" href="'+qrURL(u)+'" style="border:1.5px solid #CFD8E6;border-radius:9px;padding:7px 10px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none">⬇ Descargar QR</a></div></div></div>';
   }
   // distribución de respuestas del formulario (versión actual)
+  function filasForm(f){var cod=('f_'+f.id+((f.version||1)>1?'_v'+f.version:'')).toLowerCase();return (DATA||[]).filter(function(r){return r.mod.toLowerCase()===cod})}
+  // texto de una respuesta, tal cual la ve el conductor
+  function textoResp(q,v){if(v==null||v==='')return '';
+    if(q.tipo==='vf')return v===true?'Verdadero':v===false?'Falso':'';
+    if(q.tipo==='unica')return q.ops[v]!=null?q.ops[v]:'';
+    if(q.tipo==='multiple')return Array.isArray(v)?v.map(function(k){return q.ops[k]}).filter(function(x){return x!=null}).join('; '):'';
+    if(q.tipo==='escala')return Number(v);
+    return String(v)}
+  function excelForm(f){
+    var L=filasForm(f).slice().sort(function(a,b){return a.f-b.f}),pu=f.tipo!=='encuesta';
+    if(!L.length){alert('Todavía no hay respuestas en la versión activa.');return}
+    var A=L.map(function(r){try{return JSON.parse(r.res)}catch(e){return []}});
+    var cab=['Fecha','Cédula','Nombre','Placa'].concat(f.preguntas.map(function(q,i){return (i+1)+'. '+q.t}));
+    if(pu)cab=cab.concat(['Aciertos','Total','%','Resultado']);
+    var filas=[cab];
+    L.forEach(function(r,j){var d=new Date(r.f),p=function(n){return ('0'+n).slice(-2)};
+      var fila=[p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes()),r.ced,r.nom,r.pla];
+      f.preguntas.forEach(function(q,i){fila.push(textoResp(q,A[j][i]))});
+      if(pu){var pc=r.tot?Math.round(r.ac*100/r.tot):0;fila.push(r.ac,r.tot,pc,f.minimo?(pc>=f.minimo?'Aprobado':'No aprobado'):'')}
+      filas.push(fila)});
+    var res=[['Pregunta','Respuesta','Cantidad','%'+' de quienes respondieron']];
+    f.preguntas.forEach(function(q,i){var V=A.map(function(a){return a[i]}).filter(function(v){return v!=null&&v!==''}),n=V.length,t=(i+1)+'. '+q.t;
+      var add=function(lab,c){res.push([t,lab,c,n?Math.round(c*100/n):0]);t=''};
+      if(q.tipo==='vf'){add('Verdadero',V.filter(function(v){return v===true}).length);add('Falso',V.filter(function(v){return v===false}).length)}
+      else if(q.tipo==='unica')q.ops.forEach(function(o,k){add(o,V.filter(function(v){return v===k}).length)});
+      else if(q.tipo==='multiple')q.ops.forEach(function(o,k){add(o,V.filter(function(v){return Array.isArray(v)&&v.indexOf(k)>=0}).length)});
+      else if(q.tipo==='escala'){[5,4,3,2,1].forEach(function(k){add(k+' de 5',V.filter(function(v){return v===k}).length)});
+        res.push(['','Promedio',n?Math.round(V.reduce(function(a,b){return a+b},0)/n*10)/10:'',''])}
+      else res.push([t,'Respuestas escritas (ver hoja Respuestas)',n,''])});
+    var hoy=new Date(),nom='Resultados - '+String(f.titulo).replace(/[^\wÁÉÍÓÚÜáéíóúüñÑ .-]/g,'').replace(/\s+/g,' ').trim()+' - '+('0'+hoy.getDate()).slice(-2)+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+hoy.getFullYear()+'.xlsx';
+    XLSXmini.descargar([{nombre:'Respuestas',wrap:true,filas:filas,anchos:[17,13,30,10].concat(f.preguntas.map(function(){return 28})).concat(pu?[10,8,7,13]:[])},
+      {nombre:'Resumen',wrap:true,filas:res,anchos:[45,32,10,14]}],nom);
+  }
   function resultadosHTML(f){
-    var cod=('f_'+f.id+((f.version||1)>1?'_v'+f.version:'')),L=(DATA||[]).filter(function(r){return r.mod.toLowerCase()===cod});
+    var L=filasForm(f);
     if(!L.length)return '<p class="note">Sin respuestas todavía'+(f.version>1?' en la versión '+f.version:'')+'. (Toca ⟳ Actualizar si acaban de responder.)</p>';
     var A=L.map(function(r){try{return JSON.parse(r.res)}catch(e){return []}}),h='<p class="note" style="margin:10px 0 4px"><b>'+L.length+'</b> respuestas'+(f.version>1?' (versión '+f.version+')':'')+
-      (f.tipo!=='encuesta'?' · promedio '+pct(L.reduce(function(a,r){return a+r.ac},0),L.reduce(function(a,r){return a+r.tot},0))+' %':'')+'</p>';
+      (f.tipo!=='encuesta'?' · promedio '+pct(L.reduce(function(a,r){return a+r.ac},0),L.reduce(function(a,r){return a+r.tot},0))+' %':'')+'</p>'+
+      '<div class="acts" style="margin:4px 0 8px"><button type="button" data-a="excel" style="background:#1E7B45;border-color:#1E7B45;color:#fff">⬇ Descargar Excel</button></div>';
     f.preguntas.forEach(function(q,i){
       h+='<div class="dist"><b>'+(i+1)+'. '+esc(q.t)+'</b>';var V=A.map(function(a){return a[i]}).filter(function(v){return v!=null&&v!==''});
       var bar=function(lab,n,ok){return '<div class="b'+(ok?' ok':'')+'"><span>'+esc(lab)+'</span><i style="width:'+Math.max(2,Math.round(n*45/Math.max(1,V.length)))+'%"></i><em>'+n+' · '+pct(n,V.length)+' %</em></div>'};
@@ -536,9 +576,9 @@
     ED=f?JSON.parse(JSON.stringify(f)):{titulo:'',descripcion:'',icono:'📝',tipo:'puntaje',firma:true,minimo:0,unaVez:true,activo:true,desde:'',hasta:'',preguntas:[],material:[],verMaterial:true};
     ED.material=ED.material||[];if(ED.verMaterial==null)ED.verMaterial=true;
     ED.preguntas.forEach(function(q){q.id=q.id||nuevoId()});
-    PASO=1;QA=-1;$('filtros').hidden=true;$('t-cfg').hidden=true;$('t-form').hidden=false;pintarEditor();
+    PASO=1;QA=-1;$('filtros').hidden=true;$('t-cfg').hidden=true;$('t-enc').hidden=true;$('t-form').hidden=false;pintarEditor();
   }
-  function cerrarEditor(){ED=null;$('t-form').hidden=true;$('t-form').innerHTML='';pestana('cfg')}
+  function cerrarEditor(){ED=null;$('t-form').hidden=true;$('t-form').innerHTML='';pestana('enc')}
   function pasos(){return '<div class="steps">'+['Datos','Preguntas','Publicar'].map(function(t,i){var n=i+1;
     return '<button type="button" data-paso="'+n+'" class="'+(n===PASO?'on':n<PASO?'ok':'')+'">'+n+' · '+t+(n<PASO?' ✓':'')+'</button>'}).join('')+'</div>'}
   function pintarEditor(){
@@ -691,9 +731,9 @@
   // ---------- pestañas y filtros ----------
   var TAB='ind';
   function pestana(t){TAB=t;[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});
-    $('t-ind').hidden=t!=='ind';$('t-eva').hidden=t!=='eva';$('t-usu').hidden=t!=='usu';$('t-cfg').hidden=t!=='cfg';$('t-form').hidden=true;
-    $('filtros').hidden=t==='usu'||t==='cfg';
-    if(t==='ind')pintarIndicadores();if(t==='eva'){limpiarBusqueda();pintarLista()}if(t==='usu')pintarUsuarios();if(t==='cfg')pintarConfig()}
+    $('t-ind').hidden=t!=='ind';$('t-eva').hidden=t!=='eva';$('t-usu').hidden=t!=='usu';$('t-cfg').hidden=t!=='cfg';$('t-enc').hidden=t!=='enc';$('t-form').hidden=true;
+    $('filtros').hidden=t==='usu'||t==='cfg'||t==='enc';
+    if(t==='ind')pintarIndicadores();if(t==='eva'){limpiarBusqueda();pintarLista()}if(t==='usu')pintarUsuarios();if(t==='cfg'||t==='enc')pintarConfig()}
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){pestana(b.dataset.t)}});
   $('f-per').onchange=$('f-pro').onchange=function(){VISTOS=40;pestana(TAB)};
   $('f-bus').oninput=function(){VISTOS=40;pintarLista()};
