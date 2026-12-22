@@ -396,5 +396,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-22|frotcom|BAQUERO OBANDO VICTOR ALFONSO",
+  "fh": "2026-12-22 15:35",
+  "f": "frotcom",
+  "c": "BAQUERO OBANDO VICTOR ALFONSO",
+  "p": "NHQ360",
+  "a": "2026-12-21",
+  "b": "2026-12-22",
+  "per": "21 al 22 de diciembre",
+  "L": 2,
+  "n": 11,
+  "prev": 0,
+  "max": 48,
+  "lim": 36,
+  "sem": "rojo",
+  "ruta": "Tocancipá → Bucaramanga",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
