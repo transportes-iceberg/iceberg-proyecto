@@ -417,5 +417,25 @@
    "WhatsApp",
    "imagen descargada"
   ]
+ },
+ {
+  "id": "2026-12-22|frotcom|CASTILLO ROJAS OMAR TEODULO",
+  "fh": "2026-12-22 15:36",
+  "f": "frotcom",
+  "c": "CASTILLO ROJAS OMAR TEODULO",
+  "p": "NHQ356",
+  "a": "2026-12-21",
+  "b": "2026-12-22",
+  "per": "21 al 22 de diciembre",
+  "L": 2,
+  "n": 10,
+  "prev": 1,
+  "max": 55,
+  "lim": 36,
+  "sem": "rojo",
+  "ruta": "Corozal → Palmar de Varela",
+  "via": [
+   "WhatsApp"
+  ]
  }
 ]
