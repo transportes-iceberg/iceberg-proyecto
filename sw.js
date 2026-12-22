@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-22-a94a18';
+const VERSION = '2026-12-22-88a6ae';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -69,11 +69,11 @@ const FILES = {
 "img/portada.jpg": "d704631e91",
 "index.html": "2358e0d428",
 "modulo1/assets/app.css": "6b2585e347",
-"modulo1/assets/app.js": "d6d16c6377",
+"modulo1/assets/app.js": "3d2a5a3228",
 "modulo1/assets/constancia.js": "479ab3aea3",
 "modulo1/assets/escuela.js": "4a8c19e8e6",
 "modulo1/assets/evaluaciones.js": "41ebd88777",
-"modulo1/assets/voz.js": "a3857913a9",
+"modulo1/assets/voz.js": "63c1696c7e",
 "modulo1/audio/n1_01.mp3": "8a3024c793",
 "modulo1/audio/n1_02.mp3": "cd42f1a278",
 "modulo1/audio/n1_03.mp3": "f70fcd77ad",
@@ -215,7 +215,7 @@ const FILES = {
 "modulo1/img/v_peaton.png": "161826785a",
 "modulo1/img/vision_cero.jpg": "e2e94f397e",
 "modulo1/index.html": "1b90092ec2",
-"modulo1/nucleo1/index.html": "5c34d24d18",
+"modulo1/nucleo1/index.html": "d34fb0ad39",
 "modulo1/nucleo2/index.html": "1af60e4249",
 "modulo1/nucleo3/index.html": "d3297a5253",
 "modulo1/qr_modulo1.png": "202a1ee15c",

@@ -4,7 +4,7 @@
    2) recorrerla con el dedo hasta el final,
    3) ver completos los videos que tenga,
    4) escuchar completa la voz del instructor, si la página la tiene (voz.js),
-      más unos segundos para terminar de leer.
+      más 3 segundos desde que termina el audio.
    Mientras no se cumplan, el botón "Siguiente" queda bloqueado. */
 (function(){
   // si el proceso completo ya terminó, solo se ve la página de felicitación
@@ -48,9 +48,9 @@
     if(left===0&&scrollOk&&vidsOk&&vozOk){markSeen(cur);clearInterval(tick);next.disabled=cur===N-1;next.textContent='Siguiente ›';pg.textContent=(cur+1)+' / '+N;return}
     next.disabled=true;
     // el tiempo restante no se muestra: solo se indica bajar o ver el video
-    if(!scrollOk)next.textContent='⬇ Baja hasta el final';
+    if(!vozOk)next.textContent=VozNucleo.texto(s);
+    else if(!scrollOk)next.textContent='⬇ Baja hasta el final';
     else if(!vidsOk)next.textContent='▶ Mira el video';
-    else if(!vozOk)next.textContent=VozNucleo.texto(s);
     else next.textContent='Siguiente ›';
     pg.textContent=(cur+1)+' / '+N;
   }
