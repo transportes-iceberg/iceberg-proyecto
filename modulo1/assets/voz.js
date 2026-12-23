@@ -68,13 +68,17 @@
   au.addEventListener('ended',function(){quiere=false;clearTimeout(reloj);
     if(src&&!oidos[src]){desde=Date.now();extra=EXTRA}
     if(src){oidos[src]=1;try{localStorage.setItem(KEY,JSON.stringify(oidos))}catch(e){}}pintar();aviso()});
+  // la voz y los videos no suenan a la vez: al dar play a un video la voz espera, y sigue cuando el video termina
+  var porVideo=false;
+  document.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'&&!au.paused){porVideo=true;quiere=false;clearTimeout(reloj);au.pause()}},true);
+  document.addEventListener('ended',function(e){if(e.target.tagName==='VIDEO'&&porVideo){porVideo=false;tocar()}},true);
   window.addEventListener('resize',ubicar);
   if(window.ResizeObserver&&document.querySelector('footer'))new ResizeObserver(ubicar).observe(document.querySelector('footer'));
 
   window.VozNucleo={
     alCambiar:function(f){aviso=f},
     entrar:function(slide,vista){                          // app.js avisa al mostrar cada página
-      quiere=false;clearTimeout(reloj);au.pause();maxT=0;src=slide.getAttribute('data-voz')||'';
+      porVideo=false;quiere=false;clearTimeout(reloj);au.pause();maxT=0;src=slide.getAttribute('data-voz')||'';
       hoja={el:slide,vista:!!vista};desde=0;extra=0;
       if(!src){au.removeAttribute('src');return pintar()}
       if(falla[src])delete falla[src];                    // al volver a entrar se reintenta
