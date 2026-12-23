@@ -13,6 +13,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Academia Iceberg">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+.evn{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+.evn button{width:44px;height:44px;border-radius:50%;border:2px solid var(--teal);background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.evn button.v{background:#2BB673;border-color:#2BB673;color:#fff}.evn button.a{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--navy)}
+.ev h3{text-align:center}.ev h3 small{display:block;font-size:13px;font-weight:600;color:var(--slate)}
+.evs video{width:auto;max-width:100%;max-height:42vh;max-height:42dvh;margin:8px auto;border-radius:12px}
+.evp{text-align:center;font-weight:700;margin:8px 0}.evr{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:8px}.evr p{margin:6px 0}
+.evr .m{color:var(--red)}.evr .b{color:#157A48}.evfin{text-align:center;font-weight:700;color:#157A48;margin:10px 0 0}
+.evsig,.evfin{scroll-margin-bottom:28px}
+.evs [hidden]{display:none}
+</style>
 </head>
 <body data-key="m1v2_n2" data-name="el Núcleo 2">
 <header>
@@ -151,33 +162,41 @@
   </div>
 </div></section><section data-voz="../audio/n2_11.mp3" class="slide" data-n="Eventos para revisar" data-g="Núcleo 2 · Normas de tránsito"><div class="wrap">
   <h2>Eventos para revisar</h2>
-  <p class="lead">Videos reales de Argus en nuestra operación. Dale ▶ a cada uno y piensa: ¿qué está mal y qué debió hacer el conductor?</p>
-  <div class="grid g2">
-    <div class="card" style="padding:10px">
-      <h3>1. Rostro fuera de cámara (face missing) </h3>
+  <p class="lead">Cinco videos reales de nuestra operación. Véalos uno por uno y piense: ¿qué está mal y qué habría hecho usted?</p>
+  <div class="card evs" id="evs">
+    <div class="evn" role="group" aria-label="Elegir video"><button type="button" aria-label="Video 1">1</button><button type="button" aria-label="Video 2">2</button><button type="button" aria-label="Video 3">3</button><button type="button" aria-label="Video 4">4</button><button type="button" aria-label="Video 5">5</button></div>
+    <div class="ev">
+      <h3><small>Video 1 de 5</small>Rostro fuera de cámara</h3>
       <video controls playsinline preload="none" poster="../video/ev1_rostro_fuera.jpg"><source src="../video/ev1_rostro_fuera.mp4" type="video/mp4"></video>
-      <div class="cap">24 nov · La cara sale del sensor con el vehículo en marcha.</div></div>
-
-    <div class="card" style="padding:10px">
-      <h3>3. Uso del celular </h3>
+      <p class="evp">¿Qué está mal? Piénselo mientras ve el video.</p>
+      <div class="evr" hidden><p><b class="m">✗ Qué está mal:</b> Se agachó y perdió de vista la vía con el vehículo andando.</p><p><b class="b">✓ Qué debió hacer:</b> Parar en un sitio seguro y después buscar lo que necesita.</p></div>
+    </div>
+    <div class="ev" hidden>
+      <h3><small>Video 2 de 5</small>Uso del celular</h3>
       <video controls playsinline preload="none" poster="../video/ev3_celular.jpg"><source src="../video/ev3_celular.mp4" type="video/mp4"></video>
-      <div class="cap">5 nov · Celular en la mano mientras conduce.</div></div>
-
-    <div class="card" style="padding:10px">
-      <h3>4. Somnolencia </h3>
+      <p class="evp">¿Qué está mal? Piénselo mientras ve el video.</p>
+      <div class="evr" hidden><p><b class="m">✗ Qué está mal:</b> Lleva el celular en la mano y la mirada en la pantalla.</p><p><b class="b">✓ Qué debió hacer:</b> Guardarlo o dejarlo en el soporte. Si es urgente, parar en un sitio seguro.</p></div>
+    </div>
+    <div class="ev" hidden>
+      <h3><small>Video 3 de 5</small>Somnolencia</h3>
       <video controls playsinline preload="none" poster="../video/ev4_somnolencia.jpg"><source src="../video/ev4_somnolencia.mp4" type="video/mp4"></video>
-      <div class="cap">11 nov · Ojos cerrados al volante.</div></div>
-
-    <div class="card" style="padding:10px">
-      <h3>2. Adelantamiento con doble línea </h3>
+      <p class="evp">¿Qué está mal? Piénselo mientras ve el video.</p>
+      <div class="evr" hidden><p><b class="m">✗ Qué está mal:</b> Cierra los ojos con el vehículo en marcha.</p><p><b class="b">✓ Qué debió hacer:</b> Al primer síntoma de sueño, parar en el próximo punto autorizado y dormir.</p></div>
+    </div>
+    <div class="ev" hidden>
+      <h3><small>Video 4 de 5</small>Adelantar con doble línea</h3>
       <video controls playsinline preload="none" poster="../video/ev2_adelanto_doble_linea.jpg"><source src="../video/ev2_adelanto_doble_linea.mp4" type="video/mp4"></video>
-      <div class="cap">26 oct · Adelantar con doble línea amarilla continua: no se cruza.</div></div>
-
-    <div class="card" style="padding:10px">
-      <h3>5. Adelantamiento en curva con doble línea <span class="tag r">Muy peligroso</span></h3>
+      <p class="evp">¿Qué está mal? Piénselo mientras ve el video.</p>
+      <div class="evr" hidden><p><b class="m">✗ Qué está mal:</b> Cruza la doble línea amarilla para adelantar.</p><p><b class="b">✓ Qué debió hacer:</b> Esperar una zona permitida y con buena visibilidad.</p></div>
+    </div>
+    <div class="ev" hidden>
+      <h3><small>Video 5 de 5</small>Adelantar en curva <span class="tag r">Muy peligroso</span></h3>
       <video controls playsinline preload="none" poster="../video/ev5_adelanto_curva.jpg"><source src="../video/ev5_adelanto_curva.mp4" type="video/mp4"></video>
-      <div class="cap">7 nov · Adelantar en curva y con doble línea: nunca.</div></div>
-
+      <p class="evp">¿Qué está mal? Piénselo mientras ve el video.</p>
+      <div class="evr" hidden><p><b class="m">✗ Qué está mal:</b> Invade el otro carril en plena curva, sin ver lo que viene de frente.</p><p><b class="b">✓ Qué debió hacer:</b> Quedarse detrás. En curva no se adelanta nunca.</p></div>
+    </div>
+    <button type="button" class="btn evsig" hidden>Siguiente video ›</button>
+    <p class="evfin" hidden>✓ Listo, ya vio los cinco videos.</p>
   </div>
   <div class="card bad"><b>Recuerda:</b> nunca se adelanta en curvas, puentes, túneles ni cruces, y la doble línea amarilla no se cruza.</div>
 </div></section><section data-voz="../audio/n2_12.mp3" class="slide" data-n="Pausa activa: cómo y dónde" data-g="Núcleo 2 · Normas de tránsito"><div class="wrap">
@@ -305,5 +324,27 @@
 </div></div>
 <script src="../assets/voz.js?v=20261223c"></script>
 <script src="../assets/app.js?v=20261223c"></script>
+<script>
+/* página 11: un video a la vez; la respuesta aparece al terminar cada uno */
+(function(){
+  var c=document.getElementById('evs'),n=[].slice.call(c.querySelectorAll('.evn button')),e=[].slice.call(c.querySelectorAll('.ev')),
+      sig=c.querySelector('.evsig'),fin=c.querySelector('.evfin'),cur=0;
+  function visto(i){return e[i].querySelector('video').dataset.done==='1'}
+  function falta(){for(var k=1;k<=e.length;k++){var i=(cur+k)%e.length;if(!visto(i))return i}return -1}
+  function pinta(){
+    e.forEach(function(x,i){x.hidden=i!==cur;var v=visto(i);x.querySelector('.evr').hidden=!v;x.querySelector('.evp').hidden=v;
+      n[i].className=(v?'v':'')+(i===cur?' a':'');n[i].textContent=v?'✓':i+1;
+      n[i].setAttribute('aria-label','Video '+(i+1)+(v?', visto':''));n[i].setAttribute('aria-pressed',i===cur)});
+    var f=falta();sig.hidden=!visto(cur)||f<0;fin.hidden=f>=0;
+  }
+  function ir(i){e[cur].querySelector('video').pause();cur=i;pinta()}
+  n.forEach(function(b,i){b.onclick=function(){if(i!==cur)ir(i)}});
+  sig.onclick=function(){var f=falta();if(f<0)return;ir(f);c.scrollIntoView({block:'start'});var p=e[f].querySelector('video').play();if(p&&p.catch)p.catch(function(){})};
+  e.forEach(function(x){var v=x.querySelector('video');v.addEventListener('ended',function(){
+    v.dataset.done='1';if(document.fullscreenElement)document.exitFullscreen();else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();
+    pinta();(sig.hidden?fin:sig).scrollIntoView({block:'nearest',behavior:'smooth'})})});
+  pinta();
+})();
+</script>
 </body>
 </html>
