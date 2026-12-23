@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-23-99c84d';
+const VERSION = '2026-12-23-ac0722';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -180,7 +180,7 @@ const FILES = {
 "modulo1/img/argus.jpg": "599febd86a",
 "modulo1/img/ciclista_foto.jpg": "bbdb1a3e66",
 "modulo1/img/conductor_shacman.jpg": "a01d991292",
-"modulo1/img/control.jpg": "15acce4234",
+"modulo1/img/control.jpg": "6d574d3dba",
 "modulo1/img/curva25.png": "4e56284a53",
 "modulo1/img/dispositivos.jpg": "14d2222562",
 "modulo1/img/distancia.jpg": "2569d21322",
@@ -239,7 +239,7 @@ const FILES = {
 "modulo1/img/vision_cero.jpg": "e2e94f397e",
 "modulo1/index.html": "1b90092ec2",
 "modulo1/nucleo1/index.html": "7955a8bf37",
-"modulo1/nucleo2/index.html": "6055cea828",
+"modulo1/nucleo2/index.html": "e6ae695f54",
 "modulo1/nucleo3/index.html": "d3297a5253",
 "modulo1/qr_modulo1.png": "202a1ee15c",
 "modulo1/video/ev1_rostro_fuera.jpg": "d135d1f410",
