@@ -7,6 +7,10 @@
 <title>Evaluación · Escuela de Pilotos · Transportes Iceberg</title>
 <link rel="stylesheet" href="../assets/app.css?v=20261211a">
 <style>
+  .vozev{display:flex;align-items:center;gap:10px}.vozev[hidden]{display:none}
+  .vozev button{flex:none;border:0;border-radius:99px;background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:15px;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
+  .vozev .rep{background:var(--card);color:var(--navy)}.vozev .med{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
+  .vozev .pista{height:6px;border-radius:9px;background:#DCE8F7;margin-top:6px;overflow:hidden}.vozev .pista i{display:block;height:100%;width:0;background:#2BB673}
   .st{display:none}.st.on{display:block;animation:in .25s ease}
   .qprog{display:flex;justify-content:space-between;font-size:13px;color:var(--slate);margin-bottom:6px}
   .opts button{display:block;width:100%;text-align:left;background:#fff;border:2px solid #DCE6F2;border-radius:12px;padding:14px;margin-bottom:10px;font:inherit;color:var(--ink)}
@@ -69,6 +73,11 @@
     <div class="card soft">
       <p><b id="in-n"></b>. Al elegir tu respuesta, pasa sola a la siguiente en 5 segundos.</p>
       <p style="margin:0">Al final verás tus aciertos, firmarás y la evaluación quedará registrada. <b>Solo se presenta una vez.</b></p>
+    </div>
+    <div class="card vozev" id="vz" role="group" aria-label="Indicaciones del instructor" hidden>
+      <button type="button" id="vz-p">▶ Escuchar</button>
+      <div class="med"><span id="vz-t"></span><div class="pista"><i id="vz-b"></i></div></div>
+      <button type="button" class="rep" id="vz-r" aria-label="Escuchar desde el inicio">↺</button>
     </div>
     <button class="btn" id="in-go">Comenzar</button>
     <a class="btn alt volver" href="../">← Volver</a>
@@ -209,7 +218,38 @@
     if(b.i<N-1){b.i++;guardar();pintar();window.scrollTo(0,0)}else{b.fin=true;guardar();resultado()}
   }
   $('q-prev').onclick=function(){parar();if(b.i>0){b.i--;guardar();pintar()}};
-  $('in-go').onclick=function(){pintar();show('st-q')};
+  $('in-go').onclick=function(){if(this.getAttribute('aria-disabled')==='true')return;vozFuera();pintar();show('st-q')};
+
+  // ---- indicaciones con la voz del instructor (evaluaciones de los módulos 1, 2 y 3) ----
+  // "Comenzar" se habilita al terminar el audio. Si el audio no carga, no bloquea a nadie.
+  var vozFuera=function(){};
+  function indicaciones(){
+    if(!/^m[123]$/.test(mod))return;
+    var K=mod+'_evalvoz',oido=!!E.load(K,false),falla=false,maxT=0,reloj=null,go=$('in-go'),au=new Audio('../audio/eval_indicaciones.mp3');
+    au.preload='auto';$('vz').hidden=false;
+    function mmss(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+    function ver(){
+      var suena=!au.paused&&!au.ended,libre=oido||falla;
+      go.setAttribute('aria-disabled',libre?'false':'true');go.textContent=libre?'Comenzar':'🔊 Escucha las indicaciones';
+      $('vz-p').style.display=$('vz-r').style.display=falla?'none':'';
+      $('vz-p').textContent=suena?'⏸':(oido||au.currentTime>.2?'▶':'▶ Escuchar');$('vz-p').setAttribute('aria-label',suena?'Pausar':'Escuchar las indicaciones');
+      $('vz-t').textContent=falla?'El audio no cargó. Lee las indicaciones y comienza.':suena?'Escuchando a tu instructor · '+mmss(au.currentTime)+' / '+mmss(au.duration):
+        oido?'✓ Indicaciones escuchadas':au.currentTime>.2?'En pausa · toca ▶ para seguir':'Toca Escuchar para oír las indicaciones';
+      $('vz-b').style.width=(oido&&!suena?100:au.duration?au.currentTime/au.duration*100:0)+'%';
+    }
+    function fallo(){clearTimeout(reloj);if(!oido){falla=true;au.pause()}ver()}
+    function vigilar(){clearTimeout(reloj);var t=au.currentTime;reloj=setTimeout(function(){if(au.paused)return;if(au.currentTime===t)fallo();else vigilar()},15000)}
+    function tocar(){var p=au.play();vigilar();if(p&&p.catch)p.catch(function(e){clearTimeout(reloj);if(e&&e.name==='NotSupportedError')fallo();else ver()})}
+    $('vz-p').onclick=function(){if(au.paused||au.ended)tocar();else au.pause()};
+    $('vz-r').onclick=function(){au.currentTime=0;tocar()};
+    au.addEventListener('timeupdate',function(){if(!au.seeking&&au.currentTime>maxT)maxT=au.currentTime;ver()});
+    au.addEventListener('seeking',function(){if(!oido&&au.currentTime>maxT+1.5)au.currentTime=maxT});
+    ['play','pause','loadedmetadata'].forEach(function(n){au.addEventListener(n,ver)});
+    au.addEventListener('error',fallo);
+    au.addEventListener('ended',function(){clearTimeout(reloj);oido=true;E.set(K,true);ver()});
+    vozFuera=function(){clearTimeout(reloj);au.pause()};
+    ver();if(!oido)tocar();
+  }
 
   // ---- resultado ----
   function corr(){return P.map(function(q,k){return b.r[k]===q.c?1:0})}
@@ -365,7 +405,7 @@
   document.addEventListener('cola',function(){if($('st-fin').classList.contains('on'))enviar()});
 
   // ---- arranque: retoma el borrador si existe ----
-  if(b.fin&&PR&&b.p)practica();else if(b.fin)resultado();else if(b.r.length){pintar();show('st-q')}else show('st-intro');
+  if(b.fin&&PR&&b.p)practica();else if(b.fin)resultado();else if(b.r.length){pintar();show('st-q')}else{show('st-intro');indicaciones()}
 })();
 </script>
 </body>
