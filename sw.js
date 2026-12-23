@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-23-9215ef';
+const VERSION = '2026-12-23-8bf116';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -73,7 +73,7 @@ const FILES = {
 "modulo1/assets/constancia.js": "479ab3aea3",
 "modulo1/assets/escuela.js": "4a8c19e8e6",
 "modulo1/assets/evaluaciones.js": "41ebd88777",
-"modulo1/assets/voz.js": "5f21bcaeac",
+"modulo1/assets/voz.js": "95294dfa13",
 "modulo1/audio/eval_indicaciones.mp3": "f5d7ffdef6",
 "modulo1/audio/n1_01.mp3": "8a3024c793",
 "modulo1/audio/n1_02.mp3": "cd42f1a278",
@@ -130,7 +130,7 @@ const FILES = {
 "modulo1/audio/n3_17.mp3": "7e6a141a88",
 "modulo1/audio/n3_18.mp3": "a2291351de",
 "modulo1/audio/n3_19.mp3": "12eb0c3291",
-"modulo1/evaluacion/index.html": "c6c9d1437c",
+"modulo1/evaluacion/index.html": "4198ca7ccc",
 "modulo1/img/SI-01.png": "6745543dbd",
 "modulo1/img/SI-04.png": "c5dea1b676",
 "modulo1/img/SI-16.png": "ff50ec7bde",
@@ -258,9 +258,9 @@ const FILES = {
 "modulo1/img/v_peaton.png": "161826785a",
 "modulo1/img/vision_cero.jpg": "e2e94f397e",
 "modulo1/index.html": "1b90092ec2",
-"modulo1/nucleo1/index.html": "7955a8bf37",
-"modulo1/nucleo2/index.html": "3c89a44532",
-"modulo1/nucleo3/index.html": "29ca5acbeb",
+"modulo1/nucleo1/index.html": "e71d6fa752",
+"modulo1/nucleo2/index.html": "97d594a729",
+"modulo1/nucleo3/index.html": "a4c15bfbf2",
 "modulo1/qr_modulo1.png": "202a1ee15c",
 "modulo1/video/ev1_rostro_fuera.jpg": "77c75ed798",
 "modulo1/video/ev1_rostro_fuera.mp4": "3234901971",

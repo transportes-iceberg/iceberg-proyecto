@@ -6,6 +6,7 @@
   var oidos={};try{oidos=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   var au=new Audio();au.preload='auto';                 // un solo reproductor: el primer toque lo habilita en iPhone
   var src='',falla={},maxT=0,desde=0,extra=0,quiere=false,reloj=null,aviso=function(){};
+  var intentos=0,reint=null,ultimo=0;   // si la señal se corta, se reconecta y sigue desde donde iba
 
   var css=document.createElement('style');
   css.textContent=
@@ -37,7 +38,7 @@
     bP.textContent=suena?'⏸':(ini&&!listo?'▶ Comenzar':'▶');
     bP.setAttribute('aria-label',suena?'Pausar':'Escuchar');
     bar.classList.toggle('toca',!suena&&!listo);
-    txt.textContent=suena?'Escuchando a tu instructor · '+mmss(au.currentTime)+' / '+mmss(au.duration):
+    txt.textContent=reint?'Reconectando el audio…':suena?'Escuchando a tu instructor · '+mmss(au.currentTime)+' / '+mmss(au.duration):
       listo?'✓ Audio escuchado':(ini?'Toca Comenzar para escuchar esta página':'En pausa · toca ▶ para seguir');
     pista.style.width=(listo&&!suena?100:au.duration?au.currentTime/au.duration*100:0)+'%';
     ubicar();
@@ -49,19 +50,32 @@
     bar.style.bottom=(window.innerHeight-f.getBoundingClientRect().top)+'px';
     m.style.marginBottom=h?h+'px':'';
   }
-  function fallo(){if(!src||oidos[src])return;falla[src]=1;quiere=false;clearTimeout(reloj);au.pause();pintar();aviso()}
+  function fallo(){
+    if(!src||reint)return;clearTimeout(reloj);
+    if(intentos<4){                                        // reintenta a los 0,5 · 1,5 · 3 · 5 segundos
+      // dirección nueva en cada intento: el navegador no reutiliza la copia dañada
+      var s=src,t=Math.max(0,au.currentTime-.5),sigue=quiere;
+      reint=setTimeout(function(){reint=null;if(s!==src)return;
+        au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);if(s===src&&t>.2)au.currentTime=t});
+        ultimo=t;au.src=s+'?r='+Date.now();if(sigue)tocar();else au.load();pintar()},[500,1500,3000,5000][intentos++]);
+      return pintar();
+    }
+    quiere=false;if(oidos[src])return pintar();
+    falla[src]=1;au.pause();pintar();aviso()}
   function vigilar(){                                     // sin avance en 15 s = mala señal: no se bloquea al conductor
     clearTimeout(reloj);if(!quiere)return;var t=au.currentTime,s=src;
     reloj=setTimeout(function(){if(quiere&&s===src){if(au.currentTime===t)fallo();else vigilar()}},15000);
   }
   function tocar(){
     quiere=true;vigilar();var s=src,p=au.play();
-    if(p&&p.catch)p.catch(function(e){if(s!==src)return;quiere=false;clearTimeout(reloj);
-      if(e&&e.name==='NotSupportedError')fallo();else pintar()});     // sin toque previo: espera el botón
+    if(p&&p.catch)p.catch(function(e){if(s!==src||reint)return;
+      if(e&&e.name==='NotSupportedError')return fallo();
+      if(e&&e.name==='AbortError')return pintar();
+      quiere=false;clearTimeout(reloj);pintar()});     // sin toque previo: espera el botón
   }
   bP.onclick=function(){if(au.paused||au.ended)tocar();else{quiere=false;clearTimeout(reloj);au.pause()}};
   bR.onclick=function(){au.currentTime=0;tocar()};
-  au.addEventListener('timeupdate',function(){if(!au.seeking&&au.currentTime>maxT)maxT=au.currentTime;pintar()});
+  au.addEventListener('timeupdate',function(){if(!au.seeking&&au.currentTime>maxT)maxT=au.currentTime;if(intentos&&au.currentTime>ultimo+5)intentos=0;pintar()});
   au.addEventListener('seeking',function(){if(src&&!oidos[src]&&au.currentTime>maxT+1.5)au.currentTime=maxT}); // no se adelanta
   ['play','pause','loadedmetadata'].forEach(function(n){au.addEventListener(n,pintar)});
   au.addEventListener('error',function(){if(au.getAttribute('src'))fallo()});
@@ -78,7 +92,7 @@
   window.VozNucleo={
     alCambiar:function(f){aviso=f},
     entrar:function(slide,vista){                          // app.js avisa al mostrar cada página
-      porVideo=false;quiere=false;clearTimeout(reloj);au.pause();maxT=0;src=slide.getAttribute('data-voz')||'';
+      porVideo=false;quiere=false;clearTimeout(reloj);clearTimeout(reint);reint=null;intentos=0;ultimo=0;au.pause();maxT=0;src=slide.getAttribute('data-voz')||'';
       hoja={el:slide,vista:!!vista};desde=0;extra=0;
       if(!src){au.removeAttribute('src');return pintar()}
       if(falla[src])delete falla[src];                    // al volver a entrar se reintenta

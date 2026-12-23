@@ -225,7 +225,7 @@
   var vozFuera=function(){};
   function indicaciones(){
     if(!/^m[123]$/.test(mod))return;
-    var K=mod+'_evalvoz',oido=!!E.load(K,false),falla=false,maxT=0,reloj=null,go=$('in-go'),au=new Audio('../audio/eval_indicaciones.mp3');
+    var K=mod+'_evalvoz',oido=!!E.load(K,false),falla=false,maxT=0,reloj=null,intentos=0,reint=null,ultimo=0,quiere=false,go=$('in-go'),au=new Audio('../audio/eval_indicaciones.mp3');
     au.preload='auto';$('vz').hidden=false;
     function mmss(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
     function ver(){
@@ -233,21 +233,32 @@
       go.setAttribute('aria-disabled',libre?'false':'true');go.textContent=libre?'Comenzar':'🔊 Escucha las indicaciones';
       $('vz-p').style.display=$('vz-r').style.display=falla?'none':'';
       $('vz-p').textContent=suena?'⏸':(oido||au.currentTime>.2?'▶':'▶ Escuchar');$('vz-p').setAttribute('aria-label',suena?'Pausar':'Escuchar las indicaciones');
-      $('vz-t').textContent=falla?'El audio no cargó. Lee las indicaciones y comienza.':suena?'Escuchando a tu instructor · '+mmss(au.currentTime)+' / '+mmss(au.duration):
+      $('vz-t').textContent=falla?'El audio no cargó. Lee las indicaciones y comienza.':reint?'Reconectando el audio…':suena?'Escuchando a tu instructor · '+mmss(au.currentTime)+' / '+mmss(au.duration):
         oido?'✓ Indicaciones escuchadas':au.currentTime>.2?'En pausa · toca ▶ para seguir':'Toca Escuchar para oír las indicaciones';
       $('vz-b').style.width=(oido&&!suena?100:au.duration?au.currentTime/au.duration*100:0)+'%';
     }
-    function fallo(){clearTimeout(reloj);if(!oido){falla=true;au.pause()}ver()}
+    // si la señal se corta, se reconecta y sigue desde donde iba (4 intentos)
+    function fallo(){
+      if(reint)return;clearTimeout(reloj);
+      if(intentos<4){
+        // dirección nueva en cada intento: el navegador no reutiliza la copia dañada
+        var t=Math.max(0,au.currentTime-.5),sigue=quiere;
+        reint=setTimeout(function(){reint=null;
+          au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);if(t>.2)au.currentTime=t});
+          ultimo=t;au.src='../audio/eval_indicaciones.mp3?r='+Date.now();if(sigue)tocar();else au.load();ver()},[500,1500,3000,5000][intentos++]);
+        return ver();
+      }
+      quiere=false;if(!oido){falla=true;au.pause()}ver()}
     function vigilar(){clearTimeout(reloj);var t=au.currentTime;reloj=setTimeout(function(){if(au.paused)return;if(au.currentTime===t)fallo();else vigilar()},15000)}
-    function tocar(){var p=au.play();vigilar();if(p&&p.catch)p.catch(function(e){clearTimeout(reloj);if(e&&e.name==='NotSupportedError')fallo();else ver()})}
-    $('vz-p').onclick=function(){if(au.paused||au.ended)tocar();else au.pause()};
+    function tocar(){quiere=true;var p=au.play();vigilar();if(p&&p.catch)p.catch(function(e){if(reint)return;if(e&&e.name==='NotSupportedError')return fallo();if(e&&e.name==='AbortError')return ver();quiere=false;clearTimeout(reloj);ver()})}
+    $('vz-p').onclick=function(){if(au.paused||au.ended)tocar();else{quiere=false;clearTimeout(reloj);au.pause()}};
     $('vz-r').onclick=function(){au.currentTime=0;tocar()};
-    au.addEventListener('timeupdate',function(){if(!au.seeking&&au.currentTime>maxT)maxT=au.currentTime;ver()});
+    au.addEventListener('timeupdate',function(){if(!au.seeking&&au.currentTime>maxT)maxT=au.currentTime;if(intentos&&au.currentTime>ultimo+5)intentos=0;ver()});
     au.addEventListener('seeking',function(){if(!oido&&au.currentTime>maxT+1.5)au.currentTime=maxT});
     ['play','pause','loadedmetadata'].forEach(function(n){au.addEventListener(n,ver)});
     au.addEventListener('error',fallo);
-    au.addEventListener('ended',function(){clearTimeout(reloj);oido=true;E.set(K,true);ver()});
-    vozFuera=function(){clearTimeout(reloj);au.pause()};
+    au.addEventListener('ended',function(){clearTimeout(reloj);quiere=false;oido=true;E.set(K,true);ver()});
+    vozFuera=function(){clearTimeout(reloj);clearTimeout(reint);reint=1;quiere=false;au.pause()};
     ver();if(!oido)tocar();
   }
 
