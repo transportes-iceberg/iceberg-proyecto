@@ -79,7 +79,7 @@
       if(!src){au.removeAttribute('src');return pintar()}
       if(falla[src])delete falla[src];                    // al volver a entrar se reintenta
       au.src=src;pintar();
-      if(!vista&&!oidos[src])tocar();
+      if((!vista&&!oidos[src])||slide.getAttribute('data-end'))tocar();   // el cierre suena siempre al llegar
     },
     listo:function(slide){var s=slide.getAttribute('data-voz');
       if(!s||falla[s])return true;
