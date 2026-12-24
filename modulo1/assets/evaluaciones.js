@@ -24,7 +24,7 @@ window.EVALS={
     programa:'Escuela de Pilotos',
     titulo:'Módulo 2 · El vehículo',
     version:1,
-    partes:{m2_kit:8,m2_llantas:10,m2_pre:13},
+    partes:{m2_kit:4,m2_llantas:10,m2_pre:13},
     preguntas:[
       {t:"El QR preoperacional se llena antes de mover la unidad.",vf:true,r:"Primero el QR, después se arranca."},
       {t:"Con una fuga de aire crítica se puede salir y reportar al llegar.",vf:false,r:"Una fuga crítica no deja salir la unidad: se inmoviliza y se reporta al jefe de taller."},
