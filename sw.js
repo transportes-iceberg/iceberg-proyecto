@@ -1,5 +1,5 @@
 /* Academia Iceberg · service worker (generado por herramientas/generar_app.py — no editar a mano) */
-const VERSION = '2026-12-29-4a4f3a';
+const VERSION = '2026-12-29-19d90a';
 const FILES = {
 "app/apple-touch-icon.png": "87dc71609c",
 "app/icon-192.png": "38a43486cb",
@@ -506,7 +506,7 @@ const FILES = {
 "modulo3/video/acople.mp4": "3c556f185d",
 "modulo3/video/ejes_elevables.jpg": "9f7939eb20",
 "modulo3/video/ejes_elevables.mp4": "77468bac19",
-"panel/index.html": "81afdade44",
+"panel/index.html": "eae024744e",
 "panel/lib/qrcode.js": "4c79be1679",
 "panel/lib/xlsx-mini.js": "4344200358",
 "panel/seguimiento/index.html": "4479413ce1",
