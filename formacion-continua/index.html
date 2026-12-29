@@ -157,6 +157,33 @@ body.escuela main{padding:0 0 30px}
         <p class="cap evm"></p>
       </div>
     </section>
+    <section class="mcard fcard" data-key="fc_ojos">
+      <div class="band b1"><div class="ic"><img src="img/p_ojo360.png" alt=""></div><div><div class="mk">Capacitación exprés</div><h2>Ojos y mente en la tarea</h2></div></div>
+      <div class="mbody">
+        <p class="desc">Atención en cada control de planta: reversa, RED BOX, carpado y cruces.</p>
+        <a class="mod" href="ojos-mente/"><div class="top"><b>📖</b><div><h3>Material</h3></div></div><div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+        <a class="btn evb" href="../modulo1/evaluacion/?m=fc_ojos" aria-disabled="true">🔒 Registrar asistencia</a>
+        <p class="cap evm"></p>
+      </div>
+    </section>
+    <section class="mcard fcard" data-key="fc_decisiones">
+      <div class="band b2"><div class="ic"><img src="img/p_balanza.png" alt=""></div><div><div class="mk">Capacitación exprés</div><h2>Toma de decisiones seguras</h2></div></div>
+      <div class="mbody">
+        <p class="desc">Lo que nos lleva a decidir mal y cómo aplicar PAR.</p>
+        <a class="mod" href="decisiones/"><div class="top"><b>📖</b><div><h3>Material</h3></div></div><div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+        <a class="btn evb" href="../modulo1/evaluacion/?m=fc_decisiones" aria-disabled="true">🔒 Registrar asistencia</a>
+        <p class="cap evm"></p>
+      </div>
+    </section>
+    <section class="mcard fcard" data-key="fc_riesgo">
+      <div class="band b3"><div class="ic"><img src="img/p_alerta.png" alt=""></div><div><div class="mk">Capacitación exprés</div><h2>Percepción del riesgo dentro de planta</h2></div></div>
+      <div class="mbody">
+        <p class="desc">Identifica el peligro antes de iniciar cualquier movimiento.</p>
+        <a class="mod" href="percepcion-riesgo/"><div class="top"><b>📖</b><div><h3>Material</h3></div></div><div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+        <a class="btn evb" href="../modulo1/evaluacion/?m=fc_riesgo" aria-disabled="true">🔒 Registrar asistencia</a>
+        <p class="cap evm"></p>
+      </div>
+    </section>
   </div>
   <p class="cap" id="fc-vacio" hidden style="text-align:center;padding:20px 0">Por ahora no hay capacitaciones activas. Vuelve pronto.</p>
 
@@ -165,7 +192,7 @@ body.escuela main{padding:0 0 30px}
 <script src="../modulo1/assets/escuela.js?v=20261228s"></script>
 <script>
 (function(){
-  var E=window.Escuela,DEF={"fc_alcohol": 11, "fc_curvas": 16, "fc_descanso": 11, "fc_argus": 15};
+  var E=window.Escuela,DEF={"fc_alcohol": 11, "fc_curvas": 16, "fc_descanso": 11, "fc_argus": 15, "fc_ojos": 13, "fc_decisiones": 8, "fc_riesgo": 8};
   function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
   function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function rm(k){try{localStorage.removeItem(k)}catch(e){}}

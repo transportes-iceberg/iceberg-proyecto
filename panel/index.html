@@ -327,7 +327,7 @@
   // ---------- programas y títulos ----------
   function programa(mod){var m=String(mod).toLowerCase();
     if(m==='pp')return 'Plan Padrino'; if(m.indexOf('f_')===0)return 'Encuestas'; if(m.indexOf('fc_')===0)return 'Formación continua'; return 'Escuela de Pilotos'}
-  var TIT={fc_alcohol:'Alcohol y volante',fc_curvas:'Curvas críticas · zona Costa',fc_descanso:'Descanso reparador',fc_argus:'Distracciones en cabina',m1:'Módulo 1 · Formación teórica',m2:'Módulo 2 · El vehículo',m3:'Módulo 3 · Formación específica',pp:'Plan Padrino'};
+  var TIT={fc_alcohol:'Alcohol y volante',fc_curvas:'Curvas críticas · zona Costa',fc_descanso:'Descanso reparador',fc_argus:'Distracciones en cabina',fc_ojos:'Ojos y mente en la tarea',fc_decisiones:'Toma de decisiones seguras',fc_riesgo:'Percepción del riesgo en planta',m1:'Módulo 1 · Formación teórica',m2:'Módulo 2 · El vehículo',m3:'Módulo 3 · Formación específica',pp:'Plan Padrino'};
   function titulo(mod){var m=String(mod).toLowerCase(),e=EV[m];
     if(m.indexOf('f_')===0){var v=m.match(/_v(\d+)$/),id=m.slice(2).replace(/_v\d+$/,''),f=FORMS[id];return (f?f.titulo:'Formulario')}
     return TIT[m]||(e&&e.titulo)||String(mod).toUpperCase()}
@@ -391,7 +391,7 @@
         '<div class="row"><span>⚠️ Deben repetir</span><b style="color:var(--red)">'+re+'</b></div></div>'}
     // Formación continua por capacitación
     if(FC.length){h+='<div class="pcard"><h2>Formación continua · asistencias</h2>';
-      ['fc_alcohol','fc_curvas','fc_descanso','fc_argus'].forEach(function(m){var L=FC.filter(function(r){return r.mod.toLowerCase()===m});
+      ['fc_alcohol','fc_curvas','fc_descanso','fc_argus','fc_ojos','fc_decisiones','fc_riesgo'].forEach(function(m){var L=FC.filter(function(r){return r.mod.toLowerCase()===m});
         h+='<div class="row"><span>'+esc(titulo(m))+'</span><b>'+L.length+(L.length?' · '+prom(L)+' %':'')+'</b></div>'});
       h+='</div>'}
     // Encuestas y formularios: una fila por encuesta (solo la versión vigente)
@@ -936,7 +936,7 @@
   // ===== Opciones del instructor (antes: 5 toques en cada programa) =====
   var DEVK={ep:{m1v2_n1:14,m1v2_n2:22,m1v2_n3:19,m2_kit:4,m2_llantas:10,m2_pre:13,m3_cabina:16,m3_manejo:11,m3_acople:15},
     pp:{pp_reglas:9,pp_tocancipa:9,pp_trafico:11,pp_reversa:6,pp_talanqueras:8,pp_redbox1:7,pp_redbox2:8,pp_par:6,pp_quiz:5,pp_compromiso:3},
-    fc:{fc_alcohol:11,fc_curvas:16,fc_descanso:11,fc_argus:15}},devArm=false;
+    fc:{fc_alcohol:11,fc_curvas:16,fc_descanso:11,fc_argus:15,fc_ojos:13,fc_decisiones:8,fc_riesgo:8}},devArm=false;
   function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
   function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function lsRm(k){try{localStorage.removeItem(k)}catch(e){}}

@@ -134,5 +134,41 @@ window.EVALS={
       {t:"Mirar el celular 5 segundos a 80 km/h es recorrer unos 111 m a ciegas.",vf:true,r:"Más que una cancha de fútbol."},
       {t:"Tapar la cámara de Argus es una falta crítica para Bavaria.",vf:true,r:"La cámara siempre 100 % despejada."}
     ]
+  },
+  fc_ojos:{
+    programa:'Formación continua',
+    titulo:"Formación continua · Ojos y mente en la tarea",
+    version:1,
+    volver:'../../formacion-continua/',
+    partes:{fc_ojos:13},
+    preguntas:[
+      {t:"En el RED BOX, recibir la llave significa que ya puedo arrancar.",vf:false,r:"Arranca solo con el montacarguista en su equipo y a 5 metros."},
+      {t:"Si pierdo visibilidad o al guía durante la reversa, detengo la unidad y reevalúo.",vf:true,r:"Reevalúa antes de continuar."},
+      {t:"En la zona de carpado, con luz verde puedo avanzar aunque la talanquera no esté totalmente arriba.",vf:false,r:"El asta debe estar totalmente arriba y el paso libre."}
+    ]
+  },
+  fc_decisiones:{
+    programa:'Formación continua',
+    titulo:"Formación continua · Toma de decisiones seguras",
+    version:1,
+    volver:'../../formacion-continua/',
+    partes:{fc_decisiones:8},
+    preguntas:[
+      {t:"El afán o la presión de otros justifican omitir un control.",vf:false,r:"El afán no reemplaza la verificación del entorno."},
+      {t:"En PAR, reinicio solo cuando el riesgo está controlado; si no, reporto y pido apoyo.",vf:true,r:"Pare, Analice y Reinicie."},
+      {t:"Si la talanquera no está completamente levantada, avanzo con cuidado para no retrasar el flujo.",vf:false,r:"Permanezco detenido hasta confirmar la apertura."}
+    ]
+  },
+  fc_riesgo:{
+    programa:'Formación continua',
+    titulo:"Formación continua · Percepción del riesgo dentro de planta",
+    version:1,
+    volver:'../../formacion-continua/',
+    partes:{fc_riesgo:8},
+    preguntas:[
+      {t:"La rutina puede hacer que dejemos de notar los peligros.",vf:true,r:"Por eso la inspección 360° va siempre."},
+      {t:"Si un peatón aparece mientras retrocedo, sigo despacio y espero que se aparte.",vf:false,r:"Me detengo y confirmo que el área esté despejada."},
+      {t:"Antes de mover el vehículo confirmo la señal, la talanquera, la ruta y el guía cuando aplique.",vf:true,r:"Verificación del entorno según el procedimiento de la planta."}
+    ]
   }
 };
