@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1440">
+<title>Evaluación · Escuela de Pilotos · Transportes Iceberg</title>
+<link rel="stylesheet" href="../assets/app.css?v=20261211a">
+<style>
+  .vozev{display:flex;align-items:center;gap:10px}.vozev[hidden]{display:none}
+  .vozev button{flex:none;border:0;border-radius:99px;background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:15px;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
+  .vozev .rep{background:var(--card);color:var(--navy)}.vozev .med{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
+  .vozev .pista{height:6px;border-radius:9px;background:#DCE8F7;margin-top:6px;overflow:hidden}.vozev .pista i{display:block;height:100%;width:0;background:#2BB673}
+  .st{display:none}.st.on{display:block;animation:in .25s ease}
+  .qprog{display:flex;justify-content:space-between;font-size:13px;color:var(--slate);margin-bottom:6px}
+  .opts button{display:block;width:100%;text-align:left;background:#fff;border:2px solid #DCE6F2;border-radius:12px;padding:14px;margin-bottom:10px;font:inherit;color:var(--ink)}
+  .opts button.sel{border-color:var(--teal);background:#E6F6FB;font-weight:700}
+  .opts button b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);color:var(--navy);margin-right:8px;font-size:13px}
+  .opts button.sel b{background:var(--teal);color:#fff}
+  .opts.vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opts.vf button{text-align:center;font-weight:800;font-size:18px;padding:22px 10px;margin:0 0 10px}
+  .auto{display:none;background:#fff;border-radius:12px;padding:12px 14px;margin:2px 0 4px;box-shadow:0 2px 8px rgba(26,20,64,.06)}
+  .auto.on{display:block}
+  .auto .t{font-weight:700;color:var(--navy);font-size:15px}
+  .auto .ab{height:8px;background:var(--card);border-radius:4px;overflow:hidden;margin-top:8px}
+  .auto .ab i{display:block;height:100%;width:0;background:var(--teal)}
+  .auto.go .ab i{width:100%;transition:width 5s linear}
+  .res{border-left:5px solid var(--red);background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(26,20,64,.06);font-size:14.5px}
+  .res .ok{color:var(--green);font-weight:700}.res .no{color:var(--red)}
+  .score{font-size:44px;font-weight:800;color:var(--teal);line-height:1}
+  .pad{position:relative;background:#fff;border:2px dashed #9FB3CC;border-radius:12px;height:210px;touch-action:none;margin:8px 0}
+  .pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
+  .pad span{position:absolute;left:0;right:0;bottom:44px;border-top:1px solid #C9D6E6;margin:0 18px;pointer-events:none}
+  .pad em{position:absolute;left:0;right:0;top:44%;text-align:center;color:#AAB7C9;font-style:normal;pointer-events:none}
+  .chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;background:var(--card);border-radius:12px;padding:12px;margin:10px 0}
+  .chk input{width:24px;height:24px;flex:none;accent-color:var(--green);margin-top:2px}
+  .aviso{font-size:13.5px;line-height:1.4;background:var(--yel);border-radius:12px;padding:10px 12px;margin:8px 0 0}
+  .ptem{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(26,20,64,.06)}
+  .ptem p{margin:0 0 8px;font-weight:600}.ptem img{width:100%;border-radius:8px;margin-bottom:8px}
+  .ptem .g2m button{margin:0;padding:12px;border-radius:10px;border:2px solid #DCE6F2;background:#fff;font:inherit;font-weight:700}
+  .ptem .g2m button.si{background:#DCFCE7;border-color:#16A34A;color:#14532D}.ptem .g2m button.no{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
+  .resumen-total{background:var(--card);border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
+  .who{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+#hojaImp{position:fixed;width:1px;height:1px;opacity:0}
+</style>
+<script src="../../assets/nav.js?v=20261228p" data-sec="escuela" defer></script>
+<link rel="manifest" href="../../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body class="page">
+<header>
+  <img src="../img/logo.png" alt="Transportes Iceberg" width="89" height="28">
+  <div class="where" id="where">Evaluación</div>
+</header>
+<main>
+<div class="wrap">
+
+  <!-- bloqueada / sin registro / ya presentada -->
+  <section class="st" id="st-bloq">
+    <div class="card bad"><h3 id="bq-t">Evaluación no disponible</h3><p id="bq-p"></p></div>
+    <a class="btn alt volver" href="../">← Volver al programa</a>
+  </section>
+
+  <!-- intro -->
+  <section class="st" id="st-intro">
+    <div class="num">ESCUELA DE PILOTOS · EVALUACIÓN</div>
+    <h1 id="in-t"></h1>
+    <div class="who" id="in-who"></div>
+    <div class="card soft">
+      <p><b id="in-n"></b>. Al elegir tu respuesta, pasa sola a la siguiente en 5 segundos.</p>
+      <p style="margin:0">Al final verás tus aciertos, firmarás y la evaluación quedará registrada. <b>Solo se presenta una vez.</b></p>
+    </div>
+    <div class="card vozev" id="vz" role="group" aria-label="Indicaciones del instructor" hidden>
+      <button type="button" id="vz-p">▶ Escuchar</button>
+      <div class="med"><span id="vz-t"></span><div class="pista"><i id="vz-b"></i></div></div>
+      <button type="button" class="rep" id="vz-r" aria-label="Escuchar desde el inicio">↺</button>
+    </div>
+    <button class="btn" id="in-go">Comenzar</button>
+    <a class="btn alt volver" href="../">← Volver</a>
+  </section>
+
+  <!-- pregunta -->
+  <section class="st" id="st-q">
+    <div class="qprog"><span id="q-n"></span><span id="q-pct"></span></div>
+    <div class="pbar" style="margin:0 0 16px"><i id="q-bar"></i></div>
+    <h2 id="q-t"></h2>
+    <div class="opts" id="q-o"></div>
+    <div class="auto" id="q-auto"><div class="t" id="q-auto-t"></div><div class="ab"><i id="q-auto-b"></i></div><p class="cap" style="padding:6px 0 0">¿Te equivocaste? Toca la otra opción para cambiarla.</p></div>
+    <button class="btn alt" id="q-prev">← Pregunta anterior</button>
+  </section>
+
+  <!-- resultado -->
+  <section class="st" id="st-res">
+    <div class="finish" style="margin-top:0">
+      <div class="score" id="r-score"></div>
+      <p class="cap" style="padding-top:4px">respuestas correctas</p>
+      <p id="r-msg" style="margin:8px 0 0"></p>
+    </div>
+    <div id="r-list"></div>
+    <button class="btn" id="r-go">Continuar a la firma →</button>
+  </section>
+
+  <!-- práctica con la madrina -->
+  <section class="st" id="st-prac">
+    <div class="num">PARTE B · PRÁCTICA EN PISO</div>
+    <h2>Verificación de la madrina</h2>
+    <div class="card warn" style="margin-top:8px">📱 <b>Entrega el celular a tu madrina:</b> <span id="p-mad"></span>. Ella marca cada punto mientras lo haces en piso.</div>
+    <div id="p-list"></div>
+    <p class="cap" id="p-cnt" style="text-align:center"></p>
+    <button class="btn" id="p-go" aria-disabled="true">Continuar a las firmas →</button>
+  </section>
+
+  <!-- firma -->
+  <section class="st" id="st-firma">
+    <h2>Firma del operador</h2>
+    <div class="who" id="f-who"></div>
+    <p class="aviso">🔒 Al firmar y enviar, autorizas a <b>Transportes Iceberg</b> a tratar tus datos personales (nombre, cédula, placa y firma) para registrar tu capacitación en <span id="f-prog">la Escuela de Pilotos</span>, conforme a la Ley 1581 de 2012.</p>
+    <p style="margin:12px 0 0">Firma con el dedo dentro del recuadro:</p>
+    <div class="pad" id="f-pad"><canvas id="f-cv"></canvas><span></span><em id="f-hint">Firme aquí</em></div>
+    <div class="g2m" id="f-btns"><button class="btn alt" id="f-clr" style="margin:0">Limpiar</button><button class="btn" id="f-send" style="margin:0" aria-disabled="true">Firmar y enviar</button></div>
+    <div id="f2box" style="display:none">
+      <div class="who" style="margin-top:16px"><b>Firma de la madrina:</b> <span id="f2name"></span></div>
+      <div class="pad" id="f2-pad"><canvas id="f2-cv"></canvas><span></span><em id="f2-hint">Firma de la madrina</em></div>
+      <button class="btn alt" id="f2-clr" style="margin:0 0 12px">Limpiar firma de la madrina</button>
+    </div>
+    <div class="resumen-total" id="f-tot" style="display:none"></div>
+    <p class="cap" id="f-msg" style="text-align:center"></p>
+  </section>
+
+  <!-- final -->
+  <section class="st" id="st-fin">
+    <div class="finish">
+      <div class="check" id="fin-ic">✓</div>
+      <h2 id="fin-t">Evaluación registrada</h2>
+      <p id="fin-p"></p>
+    </div>
+    <div class="card warn" id="fin-hoja" style="display:none;margin-top:12px">✍️ <b>Faltan los puntos que se califican en la hoja (<span id="fin-pts"></span>).</b> Imprime la hoja: el conductor responde a mano y la madrina califica con las casillas <b>Cumple / No cumple</b>. La hoja firmada queda como evidencia.
+      <button type="button" class="btn" id="p-imp" style="margin:10px 0 0">🖨 Imprimir hoja de respuestas</button></div>
+    <button class="btn" id="fin-retry" style="display:none;background:var(--amber)">Reintentar envío</button>
+    <a class="btn alt volver" href="../">Volver al programa</a>
+  </section>
+
+</div>
+</main>
+<script src="../assets/escuela.js?v=20261228s"></script>
+<script src="../assets/constancia.js?v=20261228x"></script>
+<script src="../assets/evaluaciones.js?v=20261224a"></script>
+<script src="../assets/expres.js?v=20261228s"></script>
+<script>
+(function(){
+  var E=window.Escuela, $=function(id){return document.getElementById(id)};
+  var mod=(new URLSearchParams(location.search).get('m')||'m1').toLowerCase();
+  var EV=window.EVALS[mod], op=E.operador();
+  function show(id){document.querySelectorAll('.st').forEach(function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0)}
+  function bloq(t,p){$('bq-t').textContent=t;$('bq-p').innerHTML=p;show('st-bloq')}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  if(!EV)return bloq('Evaluación no encontrada','Vuelve al programa e ingresa desde el botón de la evaluación.');
+  $('where').textContent='Evaluación · '+EV.titulo;
+  if(EV.volver)document.querySelectorAll('a.volver').forEach(function(a){a.href=EV.volver});
+  var PR=EV.practica||null;
+  function enHoja(x){return !!(x.abierta||x.mano)}   // se califica a mano en la hoja impresa
+  var NP=PR?PR.filter(function(x){return !enHoja(x)}).length:0, NM=PR?PR.length-NP:0;
+  var LH=PR?PR.map(function(x,k){return enHoja(x)?k:-1}).filter(function(k){return k>=0}):[];  // índices en hoja
+  if(new URLSearchParams(location.search).get('hoja')==='1'&&E.load(mod+'_hoja',null)){
+    show('st-fin');$('fin-ic').textContent='🖨';$('fin-t').textContent='Hoja de respuestas';$('fin-p').textContent='Vuelve a imprimir la hoja de la parte escrita.';$('fin-hoja').style.display='block';$('fin-pts').textContent=puntosHoja(((E.load(mod+'_hoja',{}).detalle)||[]).length);
+    $('p-imp').onclick=imprimirHoja;setTimeout(imprimirHoja,50);return}
+  var CFG=E.configGuardada&&E.configGuardada();
+  if(/^fc_/.test(mod)&&CFG&&CFG.fc&&!E.vigente(CFG.fc[mod]))return bloq('No disponible','Esta capacitación ya no está activa. Si crees que es un error, avísale a tu instructor.');
+  if(/^m[123]$/.test(mod)&&E.estadoParte&&!E.estadoParte(mod,CFG).abierta)return bloq('No disponible','Este módulo no está activo en este momento. Si crees que es un error, avísale a tu instructor.');
+  if(!op||!op.cedula){bloq('Primero regístrate','Antes de presentar la evaluación escribe tu nombre y cédula.<br><button type="button" id="bqReg" class="btn" style="margin:14px 0 0">👤 Regístrate aquí</button>');
+    $('bqReg').onclick=function(){E.registro()};E.registro();return}
+  if(E.load('eval_'+mod,null)&&!E.load('borrador_'+mod+'_'+(EV.version||1),null))return bloq('Evaluación ya presentada','Presentaste esta evaluación el '+esc(E.load('eval_'+mod,''))+'. Solo se puede presentar una vez.');
+  var completo=Object.keys(EV.partes).every(function(k){
+    var seen=E.load(k+'_seen',[]),tot=E.load(k+'_total',0)||EV.partes[k];
+    return E.load(k+'_done',false)||(Array.isArray(seen)&&seen.length>=tot&&(!window.Expres||!Expres.tiene(k)||Expres.hecha(k)))});
+  if(!completo)return bloq('Evaluación bloqueada','Completa todas las partes del módulo para habilitarla.');
+
+  // verdadero/falso → opciones fijas; c = índice correcto
+  var P=EV.preguntas.map(function(q){return q.o?q:{t:q.t,o:['Verdadero','Falso'],c:q.vf?0:1,r:q.r,vf:true}});
+  var N=P.length, BK='borrador_'+mod+'_'+(EV.version||1), todasVF=P.every(function(q){return q.vf});
+  function codigo(q,x){return q.vf?(x===0?'V':'F'):'abcdef'[x]}
+  var b=E.load(BK,null)||{r:[],i:0,fin:false};
+  function guardar(){E.set(BK,b)}
+  var who='<b>'+esc(op.nombre)+'</b> · C.C. '+esc(op.cedula)+(op.placa?' · Placa '+esc(op.placa):'');
+  $('in-who').innerHTML=who;$('f-who').innerHTML=who;$('in-t').textContent=EV.titulo;$('in-n').textContent=N+(todasVF?' afirmaciones de verdadero o falso':' preguntas')+(PR?' en la app y '+PR.length+' puntos prácticos en piso con tu madrina':'');
+
+  // ---- preguntas ----
+  function pintar(){
+    var q=P[b.i];
+    $('q-n').textContent='Pregunta '+(b.i+1)+' de '+N;
+    var pct=Math.round(b.i/N*100);$('q-pct').textContent=pct+' %';$('q-bar').style.width=pct+'%';
+    $('q-t').textContent=q.t;
+    var box=$('q-o');box.innerHTML='';box.className='opts'+(q.vf?' vf':'');
+    q.o.forEach(function(t,k){
+      var bt=document.createElement('button');bt.type='button';
+      bt.innerHTML=q.vf?esc(t):'<b>'+'abcdef'[k]+'</b>'+esc(t);
+      if(b.r[b.i]===k)bt.className='sel';
+      bt.onclick=function(){b.r[b.i]=k;guardar();pintar();contar()};
+      box.appendChild(bt);
+    });
+    $('q-prev').style.display=b.i?'block':'none';
+    if(!$('st-q').classList.contains('on'))show('st-q');
+  }
+  var timer=null,tick=null,SEG=5;
+  function parar(){clearTimeout(timer);clearInterval(tick);var a=$('q-auto');a.className='auto'}
+  function contar(){
+    parar();var a=$('q-auto'),n=SEG,ult=b.i===N-1;
+    function txt(){$('q-auto-t').textContent=(ult?'Terminando la evaluación en ':'Siguiente pregunta en ')+n+' s…'}
+    txt();a.className='auto on';void a.offsetWidth;a.className='auto on go';
+    tick=setInterval(function(){n--;if(n>0)txt()},1000);
+    timer=setTimeout(function(){parar();avanzar()},SEG*1000);
+  }
+  function avanzar(){
+    if(b.r[b.i]==null)return;
+    if(b.i<N-1){b.i++;guardar();pintar();window.scrollTo(0,0)}else{b.fin=true;guardar();resultado()}
+  }
+  $('q-prev').onclick=function(){parar();if(b.i>0){b.i--;guardar();pintar()}};
+  $('in-go').onclick=function(){if(this.getAttribute('aria-disabled')==='true')return;vozFuera();pintar();show('st-q')};
+
+  // ---- indicaciones con la voz del instructor (evaluaciones de los módulos 1, 2 y 3) ----
+  // "Comenzar" se habilita al terminar el audio. Si el audio no carga, no bloquea a nadie.
+  var vozFuera=function(){};
+  function indicaciones(){
+    if(!/^m[123]$/.test(mod))return;
+    var K=mod+'_evalvoz',oido=!!E.load(K,false),falla=false,maxT=0,reloj=null,intentos=0,reint=null,ultimo=0,quiere=false,go=$('in-go'),au=new Audio('../audio/eval_indicaciones.mp3');
+    au.preload='auto';$('vz').hidden=false;
+    function mmss(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+    function ver(){
+      var suena=!au.paused&&!au.ended,libre=oido||falla;
+      go.setAttribute('aria-disabled',libre?'false':'true');go.textContent=libre?'Comenzar':'🔊 Escucha las indicaciones';
+      $('vz-p').style.display=$('vz-r').style.display=falla?'none':'';
+      $('vz-p').textContent=suena?'⏸':(oido||au.currentTime>.2?'▶':'▶ Escuchar');$('vz-p').setAttribute('aria-label',suena?'Pausar':'Escuchar las indicaciones');
+      $('vz-t').textContent=falla?'El audio no cargó. Lee las indicaciones y comienza.':reint?'Reconectando el audio…':suena?'Escuchando a tu instructor · '+mmss(au.currentTime)+' / '+mmss(au.duration):
+        oido?'✓ Indicaciones escuchadas':au.currentTime>.2?'En pausa · toca ▶ para seguir':'Toca Escuchar para oír las indicaciones';
+      $('vz-b').style.width=(oido&&!suena?100:au.duration?au.currentTime/au.duration*100:0)+'%';
+    }
+    // si la señal se corta, se reconecta y sigue desde donde iba (4 intentos)
+    function fallo(){
+      if(reint)return;clearTimeout(reloj);
+      if(intentos<4){
+        // dirección nueva en cada intento: el navegador no reutiliza la copia dañada
+        var t=Math.max(0,au.currentTime-.5),sigue=quiere;
+        reint=setTimeout(function(){reint=null;
+          au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);if(t>.2)au.currentTime=t});
+          ultimo=t;au.src='../audio/eval_indicaciones.mp3?r='+Date.now();if(sigue)tocar();else au.load();ver()},[500,1500,3000,5000][intentos++]);
+        return ver();
+      }
+      quiere=false;if(!oido){falla=true;au.pause()}ver()}
+    function vigilar(){clearTimeout(reloj);var t=au.currentTime;reloj=setTimeout(function(){if(au.paused)return;if(au.currentTime===t)fallo();else vigilar()},15000)}
+    function tocar(){quiere=true;var p=au.play();vigilar();if(p&&p.catch)p.catch(function(e){if(reint)return;if(e&&e.name==='NotSupportedError')return fallo();if(e&&e.name==='AbortError')return ver();quiere=false;clearTimeout(reloj);ver()})}
+    $('vz-p').onclick=function(){if(au.paused||au.ended)tocar();else{quiere=false;clearTimeout(reloj);au.pause()}};
+    $('vz-r').onclick=function(){au.currentTime=0;tocar()};
+    au.addEventListener('timeupdate',function(){if(!au.seeking&&au.currentTime>maxT)maxT=au.currentTime;if(intentos&&au.currentTime>ultimo+5)intentos=0;ver()});
+    au.addEventListener('seeking',function(){if(!oido&&au.currentTime>maxT+1.5)au.currentTime=maxT});
+    ['play','pause','loadedmetadata'].forEach(function(n){au.addEventListener(n,ver)});
+    au.addEventListener('error',fallo);
+    au.addEventListener('ended',function(){clearTimeout(reloj);quiere=false;oido=true;E.set(K,true);ver()});
+    vozFuera=function(){clearTimeout(reloj);clearTimeout(reint);reint=1;quiere=false;au.pause()};
+    ver();if(!oido)tocar();
+  }
+
+  // ---- resultado ----
+  function corr(){return P.map(function(q,k){return b.r[k]===q.c?1:0})}
+  function resultado(){
+    var c=corr(),ac=c.reduce(function(a,x){return a+x},0);
+    $('r-score').textContent=ac+' de '+N;
+    $('r-msg').textContent=ac===N?'¡Excelente! Respondiste todo correctamente.':'Repasa las que fallaste:';
+    var h='';
+    P.forEach(function(q,k){if(!c[k])h+='<div class="res"><b>'+(k+1)+'. '+esc(q.t)+'</b><br><span class="no">✗ Tu respuesta: '+esc(q.o[b.r[k]])+'</span><br><span class="ok">✓ Correcta: '+esc(q.o[q.c])+'</span>'+(q.r?'<br><span class="cap" style="padding:0">'+esc(q.r)+'</span>':'')+'</div>'});
+    $('r-list').innerHTML=h;
+    show('st-res');
+  }
+  if(PR)$('r-go').textContent='Continuar a la parte práctica →';
+  $('r-go').onclick=function(){if(PR){practica()}else{irFirma()}};
+  function irFirma(){show('st-firma');pad1.ajustar();if(PR){pad2.ajustar();totales()}}
+  // ---- parte B: práctica con la madrina ----
+  function practica(){
+    b.p=b.p||[];guardar();$('p-mad').textContent=EV.madrina||'';
+    var h='';PR.forEach(function(it,k){h+='<div class="ptem"><p>'+(N+k+1)+'. '+esc(it.t)+'</p>'+(it.img?'<img src="'+it.img+'" alt="">':'')+
+      (enHoja(it)?'<p class="cap" style="margin:0;padding:6px 0 0">✍️ '+(it.abierta?'Se responde a mano y la madrina lo califica':'La madrina lo califica')+' en la hoja impresa al final.</p></div>':
+      '<div class="g2m"><button type="button" data-k="'+k+'" data-v="1">✓ Cumple</button><button type="button" data-k="'+k+'" data-v="0">✗ No cumple</button></div></div>')});
+    $('p-list').innerHTML=h;
+    $('p-list').querySelectorAll('button').forEach(function(bt){bt.onclick=function(){b.p[+bt.dataset.k]=+bt.dataset.v;guardar();marcar()}});
+    marcar();show('st-prac');
+  }
+  // ---- hoja para escribir a mano (se imprime) ----
+  $('p-imp').onclick=imprimirHoja;
+  // "7 y 10 al 15"
+  function puntosHoja(n0){n0=n0!=null?n0:N;var v=LH.map(function(k){return n0+k+1}),g=[],i=0;
+    while(i<v.length){var j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;g.push(j>i+1?v[i]+' al '+v[j]:j===i+1?v[i]+', '+v[j]:''+v[i]);i=j+1}
+    return g.length>1?g.slice(0,-1).join(', ')+' y '+g[g.length-1]:(g[0]||'')}
+  function fechaTexto(d){var h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),ap=h<12?'AM':'PM';h=h%12||12;
+    return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()+' '+('0'+h).slice(-2)+':'+m+' '+ap}
+  // Imprime la constancia COMPLETA (la misma del PDF de Drive) para calificar a mano los puntos pendientes.
+  function imprimirHoja(){
+    var H=E.load(mod+'_hoja',null);
+    if(!H||!H.detalle){alert('No se encontró la evaluación en este equipo.');return}
+    function abs(u){return new URL(u,location.href).href}
+    var html=window.htmlEvaluacion_(H,'',{instructor:'Alejandro Morales',cliente:'TEV · Operación Bavaria',
+      head:function(){return abs('../../plan-padrino/img/encabezado_hoja.png')},
+      img7:abs('../../plan-padrino/img/ev_bahias_2_6.jpg'),img11:abs('../../plan-padrino/img/ev_acto_condicion.jpg')});
+    // Se imprime en un marco aparte, sin los estilos de la app: sale igual al PDF de Drive.
+    html=html.replace('<head>','<head><style>@page{size:letter;margin:12mm 14mm}body{width:680px;margin:0 auto!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>');
+    var old=$('hojaImp');if(old)old.remove();
+    var fr=document.createElement('iframe');fr.id='hojaImp';fr.setAttribute('aria-hidden','true');
+    fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+    document.body.appendChild(fr);
+    var w=fr.contentWindow,doc=w.document;doc.open();doc.write(html);doc.close();
+    var imgs=[].slice.call(doc.images),n=imgs.length;
+    function listo(){if(--n<=0)setTimeout(function(){try{w.focus();w.print()}catch(e){window.print()}},200)}
+    if(!n)listo();imgs.forEach(function(im){if(im.complete)listo();else{im.onload=im.onerror=listo}});
+  }
+
+  function marcar(){
+    var n=0;$('p-list').querySelectorAll('button').forEach(function(bt){var v=b.p[+bt.dataset.k];bt.className=(v!=null&&v===+bt.dataset.v)?(v?'si':'no'):''});
+    PR.forEach(function(x,k){if(!enHoja(x)&&b.p[k]!=null)n++});
+    $('p-cnt').textContent=n+' de '+NP+' puntos verificados en la app';
+    $('p-go').setAttribute('aria-disabled',n===NP?'false':'true');
+  }
+  $('p-go').onclick=function(){if(this.getAttribute('aria-disabled')!=='true')irFirma()};
+  function totales(){
+    var a=corr().reduce(function(s,x){return s+x},0),bb=PR.reduce(function(s,x,k){return s+(!enHoja(x)&&b.p[k]?1:0)},0),t=N+NP,ok=a+bb===t;
+    $('f-tot').style.display='block';
+    $('f-tot').innerHTML='<b>Resultado en la app: '+(a+bb)+' de '+t+'</b> · Preguntas: '+a+'/'+N+' · Piso: '+bb+'/'+NP+'<br>'+
+      (ok?(NM?'✍️ Faltan '+NM+' puntos ('+puntosHoja()+'): se califican en la hoja impresa al final.':'✅ Plan Padrino aprobado.'):'⚠️ No se alcanzó el '+t+'/'+t+': se debe programar de nuevo el Plan Padrino.');
+  }
+
+  // ---- firma ----
+  function crearPad(cvId,hintId){
+    var cv=$(cvId),ctx=cv.getContext('2d'),P={trazos:0,cv:cv},dib=false,last=null;
+    P.ajustar=function(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+      cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1A1440';
+      P.trazos=0;$(hintId).style.display='';estado()};
+    function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+    cv.addEventListener('pointerdown',function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);dib=true;last=pos(e);
+      ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle='#1A1440';ctx.fill();$(hintId).style.display='none'});
+    cv.addEventListener('pointermove',function(e){if(!dib)return;e.preventDefault();var p=pos(e);
+      ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+    function fin(){if(dib){dib=false;P.trazos++;estado()}}
+    cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+    return P;
+  }
+  var pad1=crearPad('f-cv','f-hint'),pad2=PR?crearPad('f2-cv','f2-hint'):null;
+  if(PR){$('f2box').style.display='block';$('f2name').textContent=EV.madrina||'';
+    var clr=$('f-clr');clr.textContent='Limpiar mi firma';clr.style.margin='0 0 4px';clr.style.width='100%';
+    $('f-pad').parentNode.insertBefore(clr,$('f-pad').nextSibling);
+    $('f-btns').parentNode.insertBefore($('f2box'),$('f-btns'));
+    $('f-btns').style.gridTemplateColumns='1fr';
+    var tot=$('f-tot');$('f-pad').parentNode.insertBefore(tot,$('f-who').nextSibling);
+    $('f-prog').textContent='el Plan Padrino';
+    $('f2-clr').onclick=function(){pad2.ajustar()};}
+  $('f-clr').onclick=function(){pad1.ajustar()};
+  if(!PR&&EV.programa==='Formación continua')$('f-prog').textContent='la Formación continua';
+  window.addEventListener('resize',function(){if($('st-firma').classList.contains('on')&&!pad1.trazos)pad1.ajustar()});
+  function estado(){
+    var t1=pad1&&pad1.trazos>0,t2=!pad2||pad2.trazos>0,ok=t1&&t2;
+    $('f-send').setAttribute('aria-disabled',ok?'false':'true');
+    $('f-msg').textContent=!t1?'Falta tu firma.':(!t2?'Falta la firma de la madrina.':'');
+  }
+  function sola(cv){var o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;var c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.drawImage(cv,0,0);return o.toDataURL('image/png')}
+  function txt(q,x){return x==null?'':q.o[x]}
+  function firmaPNG(){
+    var c1=pad1.cv,c2=pad2?pad2.cv:null,lab=c2?34:0;
+    var o=document.createElement('canvas');o.width=c1.width+(c2?c2.width+20:0);o.height=Math.max(c1.height,c2?c2.height:0)+lab;
+    var c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.drawImage(c1,0,lab);
+    if(c2){c.drawImage(c2,c1.width+20,lab);c.fillStyle='#1A1440';c.font='bold 22px Arial';
+      c.fillText('Conductor: '+op.nombre,10,24);c.fillText('Madrina: '+(EV.madrina||''),c1.width+30,24);
+      c.fillStyle='#DCE6F2';c.fillRect(c1.width+9,0,2,o.height)}
+    return o.toDataURL('image/png');
+  }
+  var aprobado=true;
+  $('f-send').onclick=function(){
+    if(this.getAttribute('aria-disabled')==='true')return;
+    var c=corr(),d=new Date(),resp=b.r.map(function(x,k){return codigo(P[k],x)}),tot=N;
+    if(PR){c=c.concat(PR.map(function(x,k){return enHoja(x)?null:(b.p[k]?1:0)}).filter(function(v){return v!==null}));
+      resp=resp.concat(['|']).concat(PR.map(function(x,k){return enHoja(x)?'✍':(b.p[k]?'✓':'✗')})).concat(['| Madrina: '+(EV.madrina||'')]);tot=N+NP}
+    var ac=c.reduce(function(a,x){return a+x},0);aprobado=ac===tot;
+    var item={accion:'evaluacion',id:E.uid(),modulo:mod,cedula:op.cedula,nombre:op.nombre,placa:op.placa||'',
+      respuestas:resp,correctas:c,aciertos:ac,total:tot,
+      autoriza:true,firma:firmaPNG(),fechaLocal:d.toISOString(),version:2,
+      programa:EV.programa||'Escuela de Pilotos',titulo:EV.titulo,madrina:PR?(EV.madrina||''):'',
+      detalle:P.map(function(q,k){return{t:q.t,r:txt(q,b.r[k]),c:q.o[q.c],ok:b.r[k]===q.c}}),
+      practica:PR?PR.map(function(x,k){return enHoja(x)?{t:x.t,ok:null,mano:true,abierta:!!x.abierta}:{t:x.t,ok:!!b.p[k]}}):[],
+      aMano:NM,
+      expres:(window.Expres&&/^m[123]$/.test(mod))?Expres.resumen(Object.keys(EV.partes)):null,
+      firma1:sola(pad1.cv),firma2:pad2?sola(pad2.cv):''};
+    if(!E.encolar(item)){$('f-msg').textContent='No se pudo guardar en el celular. Libera espacio e intenta de nuevo.';return}
+    if(NM){var cp={};Object.keys(item).forEach(function(k){if(k!=='firma'&&k!=='respuestas'&&k!=='correctas')cp[k]=item[k]});
+      cp.fechaTexto=fechaTexto(d);if(!E.set(mod+'_hoja',cp)){delete cp.firma1;delete cp.firma2;E.set(mod+'_hoja',cp)}}
+    E.set('eval_'+mod,d.toLocaleDateString('es-CO')+' a las '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}));
+    try{localStorage.removeItem(BK)}catch(x){}
+    $('fin-t').textContent='Enviando…';$('fin-p').textContent='';$('fin-hoja').style.display=NM?'block':'none';$('fin-pts').textContent=puntosHoja();show('st-fin');
+    enviar();
+  };
+  function enviar(){
+    $('fin-retry').style.display='none';
+    E.enviarPendientes().then(function(){
+      if(E.pendiente(mod)){
+        $('fin-ic').textContent='⏳';$('fin-ic').style.background='var(--amber)';
+        $('fin-t').textContent='Guardada · pendiente de envío';
+        $('fin-p').textContent='Tu evaluación quedó guardada en este celular y se enviará sola cuando haya señal. No borres los datos del navegador.';
+        $('fin-retry').style.display='block';
+      }else{
+        $('fin-ic').textContent='✓';$('fin-ic').style.background='';
+        $('fin-t').textContent='Evaluación registrada ✓';
+        $('fin-p').textContent='Gracias, '+op.nombre.split(' ')[0]+'. Tu evaluación y '+(PR?'las firmas quedaron registradas.':'tu firma quedaron registradas.');
+        if(PR&&!aprobado){$('fin-ic').textContent='!';$('fin-ic').style.background='var(--amber)';$('fin-p').textContent+=' No se alcanzó el puntaje completo: se debe programar de nuevo el Plan Padrino.'}
+        else if(NM)$('fin-p').textContent+=' Para terminar, la madrina califica la parte escrita en la hoja impresa.'
+      }
+    });
+  }
+  $('fin-retry').onclick=enviar;
+  document.addEventListener('cola',function(){if($('st-fin').classList.contains('on'))enviar()});
+
+  // ---- arranque: retoma el borrador si existe ----
+  if(b.fin&&PR&&b.p)practica();else if(b.fin)resultado();else if(b.r.length){pintar();show('st-q')}else{show('st-intro');indicaciones()}
+})();
+</script>
+</body>
+</html>

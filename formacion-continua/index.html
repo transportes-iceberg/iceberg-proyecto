@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1440">
+<title>Formación continua · Academia Iceberg</title>
+<link rel="stylesheet" href="../modulo1/assets/app.css?v=20261211a">
+<script src="../assets/nav.js?v=20261228p" data-sec="continua" defer></script>
+<style>
+body.escuela main{padding:0 0 30px}
+.escuela .wrap{max-width:none}
+.escuela .wrap>*:not(.ehero):not(.ecards){width:min(728px,calc(100% - 32px));margin-left:auto;margin-right:auto}
+.ehero{position:relative;min-height:min(56vh,460px);display:flex;align-items:center;color:#fff;
+  padding:calc(env(safe-area-inset-top) + 48px) 0 0;background:#1A1440 url(../img/portada.jpg) center 55%/cover no-repeat}
+.ehero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,64,.8) 0%,rgba(26,20,64,.4) 42%,rgba(26,20,64,.5) 70%,rgba(26,20,64,.94) 100%)}
+.ecopy{position:relative;width:100%;max-width:1120px;margin:0 auto;padding:28px 22px 112px;text-align:center;text-shadow:0 2px 18px rgba(10,8,30,.55)}
+.ehero .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(156,206,255,.45);border-radius:99px;padding:6px 14px;margin-bottom:16px}
+.ehero h1{color:#fff;font-size:clamp(38px,10vw,68px);line-height:1;font-weight:800;letter-spacing:-.02em;margin:0}
+.ehero h1 em{font-style:normal;color:var(--teal)}
+.ehero .sub{font-size:clamp(16px,4.4vw,20px);margin:14px auto 0;color:#DCE8F7}
+.ehero .mini{font-size:13px;margin-top:8px;color:var(--ice)}
+.ecards{position:relative;z-index:2;max-width:1120px;margin:-92px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.mcard{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(26,20,64,.14)}
+.mcard .band{display:flex;align-items:center;gap:14px;padding:18px 18px}
+.mcard .ic{width:58px;height:58px;flex:none;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center}
+.mcard .ic svg{width:32px;height:32px}
+.mcard .mk{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);opacity:.7}
+.mcard .band h2{font-size:21px;line-height:1.15;margin:0;color:var(--navy)}
+.b1{background:#CFEAF5}.b2{background:#DCD7F0}.b3{background:#D3EEE4}
+.mbody{padding:14px 16px 16px}
+.mprog{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mprog-t{font-size:13px;font-weight:700;color:var(--slate);white-space:nowrap}
+.mprog .pbar{flex:1;margin:0}
+.mcard.ok .mprog-b{background:var(--green)}
+.mcard .mods{gap:8px}
+.mcard .mod{box-shadow:none;border:1px solid #E3EAF3;border-radius:12px;padding:10px 12px}
+.mcard .mod .top{gap:10px}
+.mcard .mod .top b{font-size:17px;min-width:24px}
+.mcard .mod h3{font-size:15px}
+.mcard .mod .meta{display:none}
+.mcard .mod .pbar{height:5px;margin:8px 0 4px}
+.mcard .mod .state{font-size:12.5px}
+.mcard .mev{margin-top:12px;border-top:1px solid #E3EAF3;padding-top:12px}
+.mcard .mev .btn{margin:0}
+.mcard .mev .evalMsg{margin:6px 0 0;font-size:13px;text-align:center}
+.ehow{margin-top:22px;background:#fff;border-radius:16px;padding:14px 16px;font-size:14.5px;box-shadow:0 2px 10px rgba(26,20,64,.06)}
+.ehow .ewarn{margin-top:10px;background:var(--yel);border-radius:10px;padding:10px 12px}
+.eop{margin-top:18px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 6px 6px 16px;font-size:14.5px;text-shadow:none;backdrop-filter:blur(4px)}
+.eop button{background:#fff;color:var(--navy);border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.eop:has(.reg){padding:0;background:none;border:0}
+.eop button.reg{background:var(--teal);color:#fff;font-size:16px;padding:12px 22px;box-shadow:0 6px 18px rgba(0,156,206,.45)}
+.esteps{margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:600;text-shadow:none}
+.esteps span{display:inline-flex;align-items:center;gap:8px;background:rgba(26,20,64,.55);border-radius:99px;padding:6px 14px 6px 6px}
+.esteps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);font-size:13px}
+.esteps i{font-style:normal;color:var(--ice)}
+.ewarn2{margin-top:10px;font-size:13px;color:#FFE7A8}
+.ecola{max-width:520px;margin:14px auto 0;text-align:left;text-shadow:none;color:var(--ink)}
+.emodal{display:none;position:fixed;inset:0;z-index:70;background:rgba(10,8,30,.55);padding:16px;align-items:center;justify-content:center}
+.emodal.on{display:flex}
+.escuela .wrap>.emodal{width:auto;margin:0}
+.emodal .card{position:relative;width:min(460px,100%);margin:0;padding-top:20px}
+.emodal .ex{position:absolute;top:10px;right:10px;background:var(--card);border:0;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer}
+#opVer{display:none!important}
+@media (max-width:900px){.eop{border-radius:16px;padding:10px 12px;flex-direction:column;gap:8px}.esteps i{display:none}.esteps{flex-direction:column;gap:6px}.esteps span{width:min(300px,100%)}}
+@media (max-width:900px){.ecards{grid-template-columns:1fr;max-width:560px;margin-top:-84px;gap:14px}.ecopy{padding-bottom:104px}}
+</style><style>
+.ecards.c2{grid-template-columns:repeat(2,1fr);max-width:960px}
+.mcard .ic{background:none;width:64px;height:64px}.mcard .ic img{width:64px;height:64px;object-fit:contain}
+.b4{background:#F8DAD6}
+.madrina{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:rgba(245,183,0,.18);border:1px solid rgba(245,183,0,.5);color:#FFE7A8;border-radius:99px;padding:6px 14px;font-size:14px;text-shadow:none}
+.madrina b{color:#fff}
+.evcard{max-width:960px;margin:18px auto 0;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(26,20,64,.12);padding:18px 20px}
+.evcard h2{margin:0 0 4px;font-size:21px;color:var(--navy)}
+.evrow{display:flex;gap:12px;align-items:flex-start;border:1px solid #E3EAF3;border-radius:12px;padding:12px;margin-top:10px}
+.evrow b.n{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--navy)}
+.evrow h3{margin:0;font-size:16px}.evrow p{margin:2px 0 0;font-size:14px;color:var(--slate)}
+.emodal{display:none;position:fixed;inset:0;z-index:70;background:rgba(10,8,30,.55);padding:16px;align-items:center;justify-content:center}
+.emodal.on{display:flex}
+.emodal .card{width:min(440px,100%);margin:0}
+.emodal .ex{position:absolute;top:10px;right:10px;background:var(--card);border:0;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer}
+.req{margin-top:12px;background:var(--yel);border-radius:10px;padding:10px 12px;font-size:14px}
+@media (max-width:900px){.ecards.c2{grid-template-columns:1fr;max-width:560px}.evcard{width:min(560px,calc(100% - 36px))}}
+</style>
+<style>
+.fcard .ic{background:none;width:70px;height:70px}.fcard .ic img{width:70px;height:70px;object-fit:contain}
+.fcard .desc{margin:0 0 10px;font-size:14.5px;color:var(--slate)}
+.fcard .evb{margin:10px 0 0}
+.fcard .ic.emo{display:flex;align-items:center;justify-content:center;font-size:44px;line-height:1}
+.fcard .hasta{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:#ffffff2e;border-radius:99px;padding:2px 8px;vertical-align:1px}
+.band.bf{background:linear-gradient(135deg,#0E7490,#16A34A)}.fcard .evm{margin:6px 0 0;text-align:center;font-size:13px}
+.ecards.c2{align-items:stretch}
+</style>
+<link rel="manifest" href="../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body class="page escuela">
+<header>
+  <a href="../"><img src="../modulo1/img/logo.png" alt="Transportes Iceberg" width="89" height="28"></a>
+  <div class="where">Formación continua · Capacitaciones exprés</div>
+</header>
+<main>
+<div class="wrap">
+  <section class="ehero">
+    <div class="ecopy">
+      <button type="button" class="kicker" id="kick" style="cursor:pointer;background:none;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent">Formación continua</button>
+      <h1>Formación <em>continua</em></h1>
+      <p class="sub">Capacitaciones exprés para mantener los temas al día.</p>
+      <p class="mini">Instructor: Alejandro Morales · TEV · Operación Bavaria</p>
+      <div class="eop" id="eop"></div>
+      <div class="esteps">
+        <span><b>1</b>Mira el material</span><i>→</i>
+        <span><b>2</b>Responde 3 preguntas</span><i>→</i>
+        <span><b>3</b>Firma tu asistencia</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ecards c2">
+    <section class="mcard fcard" data-key="fc_alcohol">
+      <div class="band b4"><div class="ic"><img src="img/cerveza.png" alt=""></div><div><div class="mk">Capacitación exprés</div><h2>Alcohol y volante</h2></div></div>
+      <div class="mbody">
+        <p class="desc">El que maneja, no toma: la cuenta del hígado, el día después y lo que dice la ley.</p>
+        <a class="mod" href="alcohol/"><div class="top"><b>📖</b><div><h3>Material</h3></div></div><div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+        <a class="btn evb" href="../modulo1/evaluacion/?m=fc_alcohol" aria-disabled="true">🔒 Registrar asistencia</a>
+        <p class="cap evm"></p>
+      </div>
+    </section>
+    <section class="mcard fcard" data-key="fc_curvas">
+      <div class="band b1"><div class="ic"><img src="img/curva.png" alt=""></div><div><div class="mk">Capacitación exprés</div><h2>Curvas críticas · zona Costa</h2></div></div>
+      <div class="mbody">
+        <p class="desc">Las 8 curvas con más excesos de la flota: conoce el punto y reduce antes.</p>
+        <a class="mod" href="curvas-costa/"><div class="top"><b>📖</b><div><h3>Material</h3></div></div><div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+        <a class="btn evb" href="../modulo1/evaluacion/?m=fc_curvas" aria-disabled="true">🔒 Registrar asistencia</a>
+        <p class="cap evm"></p>
+      </div>
+    </section>
+    <section class="mcard fcard" data-key="fc_descanso">
+      <div class="band b2"><div class="ic"><img src="img/cama.png" alt=""></div><div><div class="mk">Capacitación exprés</div><h2>Descanso reparador</h2></div></div>
+      <div class="mbody">
+        <p class="desc">12 horas libres no son 12 horas de descanso: deuda de sueño y cómo dormir mejor.</p>
+        <a class="mod" href="descanso/"><div class="top"><b>📖</b><div><h3>Material</h3></div></div><div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+        <a class="btn evb" href="../modulo1/evaluacion/?m=fc_descanso" aria-disabled="true">🔒 Registrar asistencia</a>
+        <p class="cap evm"></p>
+      </div>
+    </section>
+    <section class="mcard fcard" data-key="fc_argus">
+      <div class="band b3"><div class="ic"><img src="img/camara.png" alt=""></div><div><div class="mk">Capacitación exprés</div><h2>Distracciones en cabina</h2></div></div>
+      <div class="mbody">
+        <p class="desc">Las 6 alertas de Argus y cómo evitarlas. Si necesito mirar, me paro.</p>
+        <a class="mod" href="argus/"><div class="top"><b>📖</b><div><h3>Material</h3></div></div><div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+        <a class="btn evb" href="../modulo1/evaluacion/?m=fc_argus" aria-disabled="true">🔒 Registrar asistencia</a>
+        <p class="cap evm"></p>
+      </div>
+    </section>
+  </div>
+  <p class="cap" id="fc-vacio" hidden style="text-align:center;padding:20px 0">Por ahora no hay capacitaciones activas. Vuelve pronto.</p>
+
+</div>
+</main>
+<script src="../modulo1/assets/escuela.js?v=20261228s"></script>
+<script>
+(function(){
+  var E=window.Escuela,DEF={"fc_alcohol": 11, "fc_curvas": 16, "fc_descanso": 11, "fc_argus": 15};
+  function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function rm(k){try{localStorage.removeItem(k)}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var o=E.operador(),c=document.getElementById('eop');
+  c.innerHTML=o?'<span>👤 <b>'+esc(o.nombre)+'</b> · C.C. '+esc(o.cedula)+'</span>':'<button type="button" class="reg" onclick="Escuela.registro()" style="display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer">👤 Regístrate para empezar</button>';
+  if(!o)c.style.cssText='padding:0;background:none;border:0';
+  document.querySelectorAll('.fcard').forEach(function(card){
+    var k=card.dataset.key,m=card.querySelector('.mod'),seen=load(k+'_seen',[]),tot=load(k+'_total',0)||DEF[k],n=Array.isArray(seen)?seen.length:0;
+    var done=load(k+'_done',false)||(tot&&n>=tot),pct=tot?Math.min(100,Math.round(n/tot*100)):0;
+    m.querySelector('.pbar i').style.width=(done?100:pct)+'%';
+    m.querySelector('.state').textContent=done?'✓ Material visto':(n?('Avance '+pct+' %'):'Sin empezar');
+    if(done)m.classList.add('done');
+    var b=card.querySelector('.evb'),msg=card.querySelector('.evm'),taken=load('eval_'+k,null);
+    if(taken){b.setAttribute('aria-disabled','true');b.removeAttribute('href');b.textContent='✓ Asistencia registrada';card.classList.add('ok');
+      msg.textContent='Registrada el '+taken+'.'+(E.pendiente(k)?' ⏳ Pendiente de envío.':'');}
+    else if(done){b.removeAttribute('aria-disabled');b.textContent='✍️ Registrar asistencia';msg.textContent=o?'3 preguntas y tu firma.':'Antes, regístrate con tu nombre y cédula.';if(!o){b.removeAttribute('href');b.textContent='👤 Regístrate para registrar asistencia';b.onclick=function(e){e.preventDefault();Escuela.registro()}}}
+    else msg.textContent='Mira todo el material para habilitarla.';
+  });
+  if(E.pendientes())E.enviarPendientes();
+
+  // ---- vigencia: lo apagado, vencido o programado no aparece; formularios publicados ----
+  var cont=document.querySelector('.ecards');
+  function aplicarConfig(cfg){
+    var fc=(cfg&&cfg.fc)||{},vis=0;
+    document.querySelectorAll('.fcard[data-key]').forEach(function(card){
+      var x=fc[card.dataset.key],on=E.vigente(x);card.hidden=!on;if(on)vis++;
+      var h2=card.querySelector('h2'),old=h2.querySelector('.hasta');if(old)old.remove();
+      if(on&&x&&x.hasta)h2.insertAdjacentHTML('beforeend',' <span class="hasta">Hasta el '+E.fechaCorta(x.hasta)+'</span>');
+    });
+    [].slice.call(document.querySelectorAll('.fcard[data-form]')).forEach(function(n){n.remove()});
+    ((cfg&&cfg.formularios)||[]).filter(E.vigente).forEach(function(f){
+      vis++;var hecho=load('fc_form_'+f.id+'_v'+(f.version||1),null),nq=(f.preguntas||[]).length;
+      var sec=document.createElement('section');sec.className='mcard fcard'+(hecho&&f.unaVez!==false?' ok':'');sec.dataset.form=f.id;
+      sec.innerHTML='<div class="band bf"><div class="ic emo">'+esc(f.icono||'📝')+'</div><div><div class="mk">'+(f.tipo==='encuesta'?'Encuesta':'Formulario')+
+        (f.hasta?' <span class="hasta">Hasta el '+E.fechaCorta(f.hasta)+'</span>':'')+'</div><h2>'+esc(f.titulo)+'</h2></div></div>'+
+        '<div class="mbody">'+(f.descripcion?'<p class="desc">'+esc(f.descripcion)+'</p>':'')+
+        '<p class="cap" style="margin:0 0 8px;padding:0">'+nq+(nq===1?' pregunta':' preguntas')+(f.firma!==false?' · firma':'')+'</p>'+
+        (hecho&&f.unaVez!==false?'<a class="btn evb" aria-disabled="true">✓ Respondido</a><p class="cap evm">Respondido el '+esc(hecho)+'.</p>':
+          '<a class="btn evb" href="formulario/?id='+encodeURIComponent(f.id)+'">📝 Responder</a>')+'</div>';
+      cont.appendChild(sec);
+    });
+    document.getElementById('fc-vacio').hidden=vis>0;
+    // precarga las infografías para que se vean sin señal
+    if(navigator.onLine!==false)((cfg&&cfg.formularios)||[]).filter(E.vigente).forEach(function(f){(f.material||[]).forEach(function(m){
+      if(m.tipo==='imagen'){new Image().src='https://lh3.googleusercontent.com/d/'+m.id+'=w1600'}})});
+  }
+  aplicarConfig(E.configGuardada());
+  E.config(true).then(aplicarConfig);
+})();
+</script>
+</body>
+</html>

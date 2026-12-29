@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1440">
+<title>Manejo · Módulo 3 · Escuela de Pilotos Iceberg</title>
+<link rel="stylesheet" href="../../modulo1/assets/app.css?v=20261207f">
+<script src="../../assets/nav.js?v=20261228p" data-sec="escuela" data-modo="compacto" defer></script>
+<link rel="manifest" href="../../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+.mot h3{display:flex;align-items:center;gap:10px}.mc{width:26px;height:26px;border-radius:50%;flex:none}.rpmh.mt,.rpmr.mt{grid-template-columns:repeat(4,1fr)}
+#caja16{padding:12px}#caja16 svg{width:100%;height:auto;display:block}#caja16 svg .r{font-size:17px;font-weight:800;fill:#1A1440}#caja16 svg .s{font-size:16px;font-weight:700;fill:#C85F00}
+#c16r,#c16b,#c16e{transition:transform .35s ease}
+.c16-t{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:8px}.c16-t>div{background:var(--card);border-radius:12px;padding:8px 12px;text-align:center}.c16-t small{display:block;font-size:12px;color:var(--slate)}.c16-t b{font-size:22px;color:var(--navy)}
+.c16-t .amt{background:#10131c}.c16-t .amt small{color:#A9B6CC}.c16-t .amt b{color:#5CF2A0}
+.c16-p{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;min-height:172px}.c16-p.ojo{background:#FFF3D6}.c16-p ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:p}
+.c16-p li{counter-increment:p;background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;color:var(--slate)}.c16-p li:before{content:counter(p) ". "}.c16-p li.va{background:var(--navy);color:#fff;font-weight:700}.c16-p li.ya{background:#DDF5E8;color:#157A48}
+.c16-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}#caja16 .c16-b button,#caja16 .c16-v{border:0;border-radius:12px;min-height:48px;font:inherit;font-weight:700;color:#fff;background:var(--teal);cursor:pointer}#caja16 .c16-b button:disabled{background:#B9C4D6}
+#caja16 .c16-v{width:100%;margin-top:8px;background:var(--navy)}
+.c16-g{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}.c16-g .glab{grid-column:1/-1;font-size:12px;color:var(--slate);text-align:center}.c16-g button{border:0;border-radius:8px;background:var(--card);color:var(--navy);font:inherit;padding:5px 0;min-height:44px;cursor:pointer;line-height:1.2}
+.c16-g span{display:block;font-size:12px}.c16-g b{font-size:14px}.c16-g button.on{background:var(--teal);color:#fff}
+</style>
+</head>
+<body data-key="m3_manejo" data-name="la parte de Manejo">
+<header>
+  <a href="../../modulo1/#m3" aria-label="Volver al inicio"><img src="../../modulo1/img/logo.png" alt="Transportes Iceberg" width="89" height="28"></a>
+  <div class="where" id="where">Módulo 3 · Manejo</div>
+  <button id="openMenu" aria-label="Abrir índice">Índice</button>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<main id="main">
+<section data-voz="../../modulo1/audio/m3m_01.mp3" class="slide cover" data-n="Manejo" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <div class="num">MÓDULO 3 · FORMACIÓN ESPECÍFICA · NÚCLEO 4</div>
+  <h1>Manejo: frenos auxiliares, revoluciones y cambios</h1>
+  <p class="lead">Retardador y freno de motor, torque y potencia, la zona verde, la AMT en manual y la caja con mando tipo Fuller.</p>
+  <div class="legend">⚠️ <b>Importante:</b> cada página debe leerse con calma, debes escuchar el audio completo, bajar hasta el final y ver los videos completos. Si las diapositivas no se recorren en su totalidad, esta parte <b>no se marca como leída</b> y la evaluación no se habilita.</div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_02.mp3" class="slide" data-n="Mando del retardador" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>Mando del freno auxiliar retardador</h2>
+  <div class="pic"><img class="zoom" src="../img/s136.jpg" alt="Mando del retardador con sus posiciones" loading="lazy"></div>
+  <div class="tw"><table style="min-width:300px"><tr><th>Posición</th><th>Qué hace</th></tr>
+    <tr><td><b>0</b></td><td>Retardador apagado</td></tr>
+    <tr><td><b>1</b></td><td>Retardador de velocidad constante</td></tr>
+    <tr><td><b>2</b></td><td>1/4 del par máximo de retardo</td></tr>
+    <tr><td><b>3</b></td><td>1/2 del par máximo · activa el freno de motor</td></tr>
+    <tr><td><b>4</b></td><td>3/4 del par máximo de retardo</td></tr>
+    <tr><td><b>5</b></td><td>Par de retardo máximo · freno de motor</td></tr></table></div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_03.mp3" class="slide" data-n="Freno de motor" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>Activación del freno de motor</h2>
+  <div class="pic"><img class="zoom" src="../img/s137.jpg" alt="Mando de activación del freno de motor" loading="lazy"></div>
+  <div class="card">
+    <div class="row"><div class="n">0</div><div><b>Apagado:</b> la función de freno está desactivada.</div></div>
+    <div class="row"><div class="n">1</div><div><b>Nivel 1:</b> freno de escape o freno en el cilindro al 50 %.</div></div>
+    <div class="row"><div class="n">2</div><div><b>Nivel 2:</b> freno en el cilindro al 100 %. Solo existe en el freno en el cilindro.</div></div></div>
+  <div class="card"><h3>Freno de motor / Jacob: posiciones</h3>
+    <p><b>Baja:</b> frena 3 cilindros, 75 % de la potencia de frenado. Vía plana y despejada, con carga liviana.</p>
+    <p style="margin:0"><b>Alta:</b> frena 6 cilindros, 100 %. Vehículo cargado, en bajada, vía seca y buena tracción.</p></div>
+  <div class="card soft"><h3>Condiciones de funcionamiento</h3><ul class="l">
+    <li>Aceite del motor a más de 85 °C.</li>
+    <li>Rango recomendado por la compañía: <b>1400 a 1500 rpm</b>.</li>
+    <li>Límites del fabricante: 1100 a 2100 rpm. Por debajo de 1000 rpm se desactiva solo; nunca pase de 2100.</li>
+    <li>Embrague suelto y marcha engranada, nunca en neutro.</li>
+    <li>Interruptor principal del sistema encendido.</li></ul></div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_04.mp3" class="slide" data-n="Retardador hidráulico" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>Retardador hidráulico</h2>
+  <div class="pic"><img class="zoom" src="../img/retardador_hidraulico.jpg" alt="Retardador hidráulico y sus mangueras de refrigerante" loading="lazy"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Rango de operación</h3>Entre <b>1500 y máximo 1800 rpm</b>. Cuando el motor vuelva a 1500, desactívalo.</div>
+    <div class="card warn"><h3>Uso intermitente</h3>Recomendación de la compañía: aplícalo <b>máximo 10 segundos</b> mientras bajan las revoluciones y luego desactívalo por completo.</div>
+  </div>
+  <div class="card bad"><h3>¿Por qué?</h3>El retardador no tiene refrigeración propia: su aceite se enfría con el refrigerante del motor. El uso continuo recalienta el sistema y el retardador pierde fuerza de frenado.</div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_05.mp3" class="slide" data-n="Torque y potencia" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>Torque y potencia</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Torque · fuerza de giro</h3>Es la fuerza que hace girar al motor. Se siente cuando el vehículo arranca, sube una pendiente o lleva carga pesada.</div>
+    <div class="card"><h3>Potencia · trabajo en el tiempo</h3>Es el resultado de aplicar torque a cierta velocidad (rpm). Más potencia = más capacidad para mantener la velocidad.</div>
+  </div>
+  <div class="pic"><img class="zoom" src="../img/s141.jpg" alt="Curva de torque y potencia del motor X12" loading="lazy"><div class="cap">Curva torque–potencia del motor X12. Toca para ampliar.</div></div>
+  <div class="grid g2">
+    <div class="card"><div class="stat" style="color:var(--green)">2300 Nm<small>Torque máximo, en la zona verde (1000 a 1400 rpm)</small></div></div>
+    <div class="card"><div class="stat">346 kW<small>Potencia máxima, a rpm más altas: no es donde el motor es más eficiente</small></div></div>
+  </div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_06.mp3" class="slide" data-n="El motor como atleta" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>El motor como atleta</h2>
+  <p class="lead">Imaginemos que el motor es un corredor…</p>
+  <div class="grid g3">
+    <div class="card" style="border-top:5px solid #2F7BFF"><h3>🐢 Muy lento</h3><span class="tag">rpm bajas</span><p style="margin:6px 0 0">Se cansa porque no es eficiente.</p></div>
+    <div class="card" style="border-top:5px solid var(--green)"><h3>🏃 Ritmo ideal</h3><span class="tag g">Zona verde</span><p style="margin:6px 0 0">Aguanta más, rinde más y gasta menos energía.</p></div>
+    <div class="card" style="border-top:5px solid var(--red)"><h3>🔥 Demasiado rápido</h3><span class="tag r">rpm altas</span><p style="margin:6px 0 0">Se desgasta y gasta más.</p></div>
+  </div>
+  <div class="card dark"><h3>¿Por qué importa la zona verde?</h3><ul class="l" style="color:#fff"><li>Conocerla ayuda a conducir mejor.</li><li>Ahorra combustible y reduce el desgaste del motor.</li><li>Mejora la eficiencia y prolonga la vida útil del vehículo.</li></ul></div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_07.mp3" class="slide" data-n="Perfiles de revolución" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>¿Qué motor tiene su unidad?</h2>
+  <p class="lead">Mire el color del motor y apréndase su zona verde.</p>
+  <div class="card mot"><h3><span class="mc" style="background:#D8232A"></span>X12 · motor rojo</h3><div class="rpmh mt"><b>Azul</b><b>Verde</b><b>Naranja</b><b>Roja</b></div><div class="rpmr mt"><i class="z1">700–1000</i><i class="z2">1000–1400</i><i class="z3">1400–1500</i><i class="z4">1500–1900</i></div></div>
+  <div class="card mot"><h3><span class="mc" style="background:#1B1B1F"></span>ISZ · motor negro</h3><div class="rpmh mt"><b>Azul</b><b>Verde</b><b>Naranja</b><b>Roja</b></div><div class="rpmr mt"><i class="z1">700–1100</i><i class="z2">1100–1400</i><i class="z3">1400–1500</i><i class="z4">1500–1900</i></div></div>
+  <p class="cap">Revoluciones del motor (rpm).</p>
+  <div class="card soft"><b>Zona verde</b> = ritmo ideal del motor: más torque, menos consumo y menos desgaste.</div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_08.mp3" class="slide" data-n="AMT en modo manual" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>Transmisión automatizada en modo manual</h2>
+  <div class="pic"><img class="zoom" src="../img/s145.jpg" alt="Manejo de la AMT en modo manual" loading="lazy"></div>
+  <div class="card">
+    <div class="row"><div class="n">1</div><div><b>Activar el modo manual:</b> pulse A/M. Para volver a automático, púlselo otra vez.</div></div>
+    <div class="row"><div class="n">2</div><div><b>Subir de marcha:</b> con el selector en D, levante la palanca derecha dos veces (de 4.ª a 6.ª, por ejemplo).</div></div>
+    <div class="row"><div class="n">3</div><div><b>Bajar de marcha:</b> presione la palanca derecha dos veces (de 6.ª a 4.ª).</div></div>
+    <div class="row"><div class="n">4</div><div><b>Cambie entre 1100 y 1500 rpm:</b> suba cerca de 1500 y baje cuando el motor caiga cerca de 1100.</div></div></div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_09.mp3" class="slide" data-n="Mando tipo Fuller" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>Caja manual con mando tipo Fuller</h2>
+  <div class="card warn"><b>Esta caja no es una Fuller.</b> Lo que es tipo Fuller es la <b>pera</b>, el mando que lleva en la mano: se adaptó para mejorar el manejo. Si la maneja como una Fuller, la maneja mal.</div>
+  <div class="pic"><img class="zoom" src="../img/pera_mono_bajo.jpg" alt="Pera de la palanca: el mono sube a altas y baja a bajas; el bajo va adelante puesto y atrás sin bajo" loading="lazy"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Mono · altas y bajas</h3>Arriba: altas (5 a 8).<br>Abajo: bajas (1 a 4).<p class="cap">En el manual: selector de rango.</p></div>
+    <div class="card"><h3>Bajo · medio cambio</h3>Adelante, hacia primera: puesto (doble).<br>Atrás, hacia segunda: sin bajo (sencilla).<p class="cap">En el manual: medio cambio.</p></div>
+  </div>
+  <div class="card bad"><b>Siempre con embrague.</b> El mono solo se mueve con la palanca en neutro.</div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_10.mp3" class="slide" data-n="Los 16 cambios" data-g="Módulo 3 · Manejo"><div class="wrap">
+  <h2>Los 16 cambios: manual y automatizada</h2>
+  <p class="lead">Primero entra el doble y después el sencillo. Toque Subir y mire qué se mueve.</p>
+  <div class="card" id="caja16"></div>
+</div></section>
+
+<section data-voz="../../modulo1/audio/m3m_11.mp3" class="slide cover" data-n="Parte completada" data-g="Módulo 3 · Manejo" data-end="1"><div class="wrap">
+  <div class="num">MÓDULO 3 · MANEJO</div>
+  <div id="endState"></div>
+  <a class="btn" href="../acople/">Seguir con Acople y semirremolques ›</a>
+  <a class="btn alt" href="../../modulo1/#m3">Volver al inicio</a>
+</div></section>
+</main>
+<footer>
+  <button id="prev" aria-label="Anterior">‹ Anterior</button>
+  <span class="pg" id="pg">1 / 1</span>
+  <button id="next" class="next" aria-label="Siguiente">Siguiente ›</button>
+</footer>
+<div id="menu" aria-hidden="true"><div class="panel">
+  <button class="close" id="closeMenu">Cerrar ✕</button>
+  <a class="btn alt" href="../../modulo1/#m3" style="margin-top:44px">‹ Volver al inicio</a>
+  <div id="menuList"></div>
+</div></div>
+<script src="../assets/caja16.js?v=20261224a"></script>
+<script src="../../modulo1/assets/escuela.js?v=20261228s"></script>
+<script src="../../modulo1/assets/acceso.js?v=20261228a"></script>
+<script src="../../modulo1/assets/voz.js?v=20261228x"></script>
+<script src="../../modulo1/assets/expres.js?v=20261228s"></script>
+<script src="../../modulo1/assets/app.js?v=20261228s"></script>
+</body>
+</html>

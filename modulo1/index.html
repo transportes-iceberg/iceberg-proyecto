@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1440">
+<meta name="description" content="Escuela de Pilotos · Programa C3 · Transportes Iceberg.">
+<title>Escuela de Pilotos · Programa C3 · Transportes Iceberg</title>
+<link rel="stylesheet" href="assets/app.css?v=20261211a">
+<script src="../assets/nav.js?v=20261228p" data-sec="escuela" defer></script>
+<style>
+body.escuela main{padding:0 0 30px}
+.escuela .wrap{max-width:none}
+.escuela .wrap>*:not(.ehero):not(.ecards){width:min(728px,calc(100% - 32px));margin-left:auto;margin-right:auto}
+.ehero{position:relative;min-height:min(56vh,460px);display:flex;align-items:center;color:#fff;
+  padding:calc(env(safe-area-inset-top) + 48px) 0 0;background:#1A1440 url(img/portada_flota.jpg) center 55%/cover no-repeat}
+.ehero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,64,.8) 0%,rgba(26,20,64,.4) 42%,rgba(26,20,64,.5) 70%,rgba(26,20,64,.94) 100%)}
+.ecopy{position:relative;width:100%;max-width:1120px;margin:0 auto;padding:28px 22px 112px;text-align:center;text-shadow:0 2px 18px rgba(10,8,30,.55)}
+.ehero .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(156,206,255,.45);border-radius:99px;padding:6px 14px;margin-bottom:16px}
+.ehero h1{color:#fff;font-size:clamp(38px,10vw,68px);line-height:1;font-weight:800;letter-spacing:-.02em;margin:0}
+.ehero h1 em{font-style:normal;color:var(--teal)}
+.ehero .sub{font-size:clamp(16px,4.4vw,20px);margin:14px auto 0;color:#DCE8F7}
+.ehero .mini{font-size:13px;margin-top:8px;color:var(--ice)}
+.ecards{position:relative;z-index:2;max-width:1120px;margin:-92px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.mcard{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(26,20,64,.14)}
+.mcard .band{display:flex;align-items:center;gap:14px;padding:18px 18px}
+.mcard .ic{width:58px;height:58px;flex:none;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center}
+.mcard .ic svg{width:32px;height:32px}
+.mcard .mk{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);opacity:.7}
+.mcard .band h2{font-size:21px;line-height:1.15;margin:0;color:var(--navy)}
+.b1{background:#CFEAF5}.b2{background:#DCD7F0}.b3{background:#D3EEE4}
+.mbody{padding:14px 16px 16px}
+.mprog{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mprog-t{font-size:13px;font-weight:700;color:var(--slate);white-space:nowrap}
+.mprog .pbar{flex:1;margin:0}
+.mcard.ok .mprog-b{background:var(--green)}
+.mcard .mods{gap:8px}
+.mcard .mod{box-shadow:none;border:1px solid #E3EAF3;border-radius:12px;padding:10px 12px}
+.mcard .mod .top{gap:10px}
+.mcard .mod .top b{font-size:17px;min-width:24px}
+.mcard .mod h3{font-size:15px}
+.mcard .mod .meta{display:none}
+.mcard .mod .pbar{height:5px;margin:8px 0 4px}
+.mcard .mod .state{font-size:12.5px}
+.mcard .mev{margin-top:12px;border-top:1px solid #E3EAF3;padding-top:12px}
+.mcard .mev .btn{margin:0}
+.mcard .mev .evalMsg{margin:6px 0 0;font-size:13px;text-align:center}
+.ehow{margin-top:22px;background:#fff;border-radius:16px;padding:14px 16px;font-size:14.5px;box-shadow:0 2px 10px rgba(26,20,64,.06)}
+.ehow .ewarn{margin-top:10px;background:var(--yel);border-radius:10px;padding:10px 12px}
+.eop{margin-top:18px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 6px 6px 16px;font-size:14.5px;text-shadow:none;backdrop-filter:blur(4px)}
+.eop button{background:#fff;color:var(--navy);border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.eop:has(.reg){padding:0;background:none;border:0}
+.eop button.reg{background:var(--teal);color:#fff;font-size:16px;padding:12px 22px;box-shadow:0 6px 18px rgba(0,156,206,.45)}
+.esteps{margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:600;text-shadow:none}
+.esteps span{display:inline-flex;align-items:center;gap:8px;background:rgba(26,20,64,.55);border-radius:99px;padding:6px 14px 6px 6px}
+.esteps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);font-size:13px}
+.esteps i{font-style:normal;color:var(--ice)}
+.ewarn2{margin-top:10px;font-size:13px;color:#FFE7A8}
+.ecola{max-width:520px;margin:14px auto 0;text-align:left;text-shadow:none;color:var(--ink)}
+.emodal{display:none;position:fixed;inset:0;z-index:70;background:rgba(10,8,30,.55);padding:16px;align-items:center;justify-content:center}
+.emodal.on{display:flex}
+.escuela .wrap>.emodal{width:auto;margin:0}
+.emodal .card{position:relative;width:min(460px,100%);margin:0;padding-top:20px}
+.emodal .card.dev h3{margin-top:0}
+.emodal .ex{position:absolute;top:10px;right:10px;background:var(--card);border:0;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer}
+#opVer{display:none!important}
+@media (max-width:900px){.eop{border-radius:16px;padding:10px 12px;flex-direction:column;gap:8px}.esteps i{display:none}.esteps{flex-direction:column;gap:6px}.esteps span{width:min(300px,100%)}}
+@media (max-width:900px){.ecards{grid-template-columns:1fr;max-width:560px;margin-top:-84px;gap:14px}.ecopy{padding-bottom:104px}}
+</style>
+<link rel="manifest" href="../app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia Iceberg">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+.modsec[hidden]{display:none!important}
+.mod.cerrada{opacity:.62;cursor:not-allowed;filter:grayscale(.5)}
+.mod.cerrada .state{font-weight:800;color:#1A1440}
+.avisoAcc{background:#FFF4D6;color:#1A1440;border-radius:14px;padding:12px 16px;margin:0;font-weight:600;grid-column:1/-1;box-shadow:0 6px 18px rgba(10,8,30,.18)}
+</style>
+</head>
+<body class="page escuela">
+<header>
+  <img src="img/logo.png" alt="Transportes Iceberg" width="89" height="28" id="logo" style="cursor:default;-webkit-tap-highlight-color:transparent">
+  <div class="where">Escuela de Pilotos · Programa C3</div>
+</header>
+<main>
+<div class="wrap">
+  <div id="fin" style="display:none">
+    <div class="hero"><img src="img/portada_flota.jpg" alt="Tractocamión Shacman con semirremolque de Transportes Iceberg"></div>
+    <div class="finish" style="margin-top:0">
+      <div class="check">✓</div>
+      <h2>¡Felicitaciones, piloto!</h2>
+      <p>Completaste la <b>Escuela de Pilotos · Programa C3</b>: los 3 módulos y sus 3 evaluaciones.</p>
+      <p class="cap">Proceso terminado el <span id="finDate"></span>.</p>
+    </div>
+    <div class="card">
+      <div class="row"><div class="n" style="background:var(--green)">✓</div><div><b>Módulo 1</b> · Formación teórica</div></div>
+      <div class="row"><div class="n" style="background:var(--green)">✓</div><div><b>Módulo 2</b> · El vehículo</div></div>
+      <div class="row"><div class="n" style="background:var(--green)">✓</div><div><b>Módulo 3</b> · Formación específica</div></div>
+    </div>
+    <div class="quote">"Al final de cada jornada hay alguien esperando que regreses. Conduce pensando en la vida."</div>
+    <p class="cap" style="text-align:center">Para volver a ver el material, pídele al instructor que reinicie el proceso. Las evaluaciones ya presentadas no se pueden repetir.</p>
+  </div>
+  <section class="ehero">
+    <div class="ecopy">
+      <div class="kicker">Programa C3</div>
+      <h1>Escuela de <em>Pilotos</em></h1>
+      <p class="sub">Programa de capacitación para el inicio de operación.</p>
+      <p class="mini">Res. 20223040009425 de 2022 · Instructor: Alejandro Morales</p>
+      <div class="eop" id="eop"></div>
+      <div class="esteps">
+        <span><b>1</b>Entra a cada parte</span><i>→</i>
+        <span><b>2</b>Recórrela completa</span><i>→</i>
+        <span><b>3</b>Presenta la evaluación</span>
+      </div>
+      <p class="ewarn2">⚠️ Si no recorres todas las diapositivas, la parte no se marca como leída.</p>
+      <div class="card warn ecola" id="colaCard" style="display:none">
+    <h3>Envío pendiente</h3>
+    <p id="colaTxt" style="margin:0"></p>
+    <button class="btn" id="colaBtn" style="background:var(--amber);margin-bottom:0">Enviar ahora</button>
+  </div>
+    </div>
+  </section>
+
+  <div class="ecards">
+    <section class="modsec mcard" id="m1" data-mod="m1">
+      <div class="band b1"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24106E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 43 24 24 43 5 24Z"/><path d="M24 15v12"/><circle cx="24" cy="33" r="1.6" fill="#24106E"/></svg></div><div><div class="mk">Módulo 1</div><h2>Formación teórica</h2></div></div>
+      <div class="mbody">
+        <div class="mprog"><span class="mprog-t">0 de 3 partes</span><div class="pbar"><i class="mprog-b"></i></div></div>
+        <div class="mods">
+      <a class="mod" href="nucleo1/" data-key="m1v2_n1">
+        <div class="top"><b>01</b><div><h3>Movilidad segura y sostenible</h3><div class="meta">Visión Cero · vulnerables · prelación · P.A.S. · velocidad</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+      <a class="mod" href="nucleo2/" data-key="m1v2_n2">
+        <div class="top"><b>02</b><div><h3>Normas de tránsito</h3><div class="meta">Ley 769 · documentos · alcohol · jornada · Argus · multas</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+      <a class="mod" href="nucleo3/" data-key="m1v2_n3">
+        <div class="top"><b>03</b><div><h3>Señalización e infraestructura vial</h3><div class="meta">Señales · demarcaciones · semáforos · rampas · rutas y PR</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+    </div>
+        <div class="mev">
+          <a class="btn evalBtn" href="evaluacion/?m=m1" data-inapp="1" aria-disabled="true">🔒 Evaluación bloqueada</a>
+      <p class="lock evalMsg">Completa los 3 núcleos para habilitarla.</p>
+        </div>
+      </div>
+    </section>
+    <section class="modsec mcard" id="m2" data-mod="m2">
+      <div class="band b2"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24106E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/><path d="M24 7v10M24 31v10M7 24h10M31 24h10"/></svg></div><div><div class="mk">Módulo 2</div><h2>El vehículo</h2></div></div>
+      <div class="mbody">
+        <div class="mprog"><span class="mprog-t">0 de 3 partes</span><div class="pbar"><i class="mprog-b"></i></div></div>
+        <div class="mods">
+      <a class="mod" href="../modulo2/kit/" data-key="m2_kit">
+        <div class="top"><b>01</b><div><h3>Kit de carretera</h3><div class="meta">9 elementos · cómo revisarlos · EPP y reglas de planta</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+      <a class="mod" href="../modulo2/llantas/" data-key="m2_llantas">
+        <div class="top"><b>02</b><div><h3>Llantas</h3><div class="meta">Labrados · presión · rotación · numeración</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+      <a class="mod" href="../modulo2/preoperacional/" data-key="m2_pre">
+        <div class="top"><b>03</b><div><h3>Revisión preoperacional</h3><div class="meta">ICP 100 % · QR · 4 pasos · matriz de severidad</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+    </div>
+        <div class="mev">
+          <a class="btn evalBtn" href="evaluacion/?m=m2" data-inapp="1" aria-disabled="true">🔒 Evaluación bloqueada</a>
+      <p class="lock evalMsg">Completa las 3 partes para habilitarla.</p>
+        </div>
+      </div>
+    </section>
+    <section class="modsec mcard" id="m3" data-mod="m3">
+      <div class="band b3"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24106E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="M6.5 21h13M28.5 21h13M24 28v13.5"/></svg></div><div><div class="mk">Módulo 3</div><h2>Formación específica</h2></div></div>
+      <div class="mbody">
+        <div class="mprog"><span class="mprog-t">0 de 3 partes</span><div class="pbar"><i class="mprog-b"></i></div></div>
+        <div class="mods">
+      <a class="mod" href="../modulo3/cabina/" data-key="m3_cabina">
+        <div class="top"><b>01</b><div><h3>Cabina y tablero</h3><div class="meta">Controles del X5000 · testigos interactivos · trabas</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+      <a class="mod" href="../modulo3/manejo/" data-key="m3_manejo">
+        <div class="top"><b>02</b><div><h3>Manejo</h3><div class="meta">Retardador · zona verde · AMT · mando tipo Fuller</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+      <a class="mod" href="../modulo3/acople/" data-key="m3_acople">
+        <div class="top"><b>03</b><div><h3>Acople y semirremolques</h3><div class="meta">Quinta rueda · tipologías · tren de apoyo · ejes elevables</div></div></div>
+        <div class="pbar"><i></i></div><div class="state">Sin empezar</div></a>
+    </div>
+        <div class="mev">
+          <a class="btn evalBtn" href="evaluacion/?m=m3" data-inapp="1" aria-disabled="true">🔒 Evaluación bloqueada</a>
+      <p class="lock evalMsg">Completa las 3 partes para habilitarla.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+
+
+
+
+
+  <div class="emodal" id="opModal">
+  <div class="card" id="opCard"><button type="button" class="ex" id="opX" aria-label="Cerrar">✕</button>
+    <div id="opVer" style="display:none">
+      <h3>Operador</h3>
+      <p id="opTxt" style="margin:0"></p>
+      <button class="btn alt" id="opEdit" style="margin:10px 0 0;padding:10px">Cambiar datos</button>
+    </div>
+    <div id="opForm" style="display:none">
+      <h3>Regístrate</h3>
+      <p class="cap" style="padding:0 0 8px">Tus datos quedan en este celular y se envían con tus evaluaciones.</p>
+      <input id="opNom" class="inp" autocomplete="name" placeholder="Nombre completo">
+      <input id="opCed" class="inp" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Número de cédula">
+      <input id="opPla" class="inp" autocomplete="off" maxlength="7" placeholder="Placa del tracto (opcional)" style="text-transform:uppercase">
+      <button class="btn" id="opSave" style="margin-bottom:0">Guardar</button>
+      <p class="cap" id="opMsg"></p>
+    </div>
+  </div>
+  </div>
+  <p class="cap" style="text-align:center;margin-top:18px">El avance se guarda en este celular y en este navegador. Las evaluaciones se envían al consolidado del instructor.</p>
+</div>
+</main>
+<script src="assets/escuela.js?v=20261228s"></script>
+<script>
+(function(){
+  var DEF={m1v2_n1:14,m1v2_n2:22,m1v2_n3:19,m2_kit:4,m2_llantas:10,m2_pre:13,m3_cabina:16,m3_manejo:11,m3_acople:15};
+  var KEYS=Object.keys(DEF);
+  function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function rm(k){try{localStorage.removeItem(k)}catch(e){}}
+  var E=window.Escuela;
+  function borradores(mod){var r=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('borrador_'+mod)===0)r.push(k)}}catch(e){}return r}
+
+  // ---- operador ----
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function verOperador(){
+    var o=E.operador(),f=document.getElementById('opForm'),v=document.getElementById('opVer');
+    if(o){v.style.display='block';f.style.display='none';
+      document.getElementById('opTxt').innerHTML='<b>'+esc(o.nombre)+'</b> · C.C. '+esc(o.cedula)+(o.placa?' · Placa '+esc(o.placa):'');}
+    else{v.style.display='none';f.style.display='block'}
+  }
+  function abrirRegistro(){
+    document.getElementById('opModal').classList.add('on');
+    var o=E.operador()||{};
+    document.getElementById('opNom').value=o.nombre||'';document.getElementById('opCed').value=o.cedula||'';document.getElementById('opPla').value=o.placa||'';
+    document.getElementById('opVer').style.display='none';document.getElementById('opForm').style.display='block';
+    setTimeout(function(){document.getElementById(o.nombre?'opNom':'opNom').focus()},50);
+  }
+  document.getElementById('opEdit').onclick=abrirRegistro;
+  document.getElementById('opSave').onclick=function(){
+    var n=document.getElementById('opNom').value.trim().replace(/\s+/g,' '),
+        c=document.getElementById('opCed').value.replace(/\D/g,''),
+        p=document.getElementById('opPla').value.toUpperCase().replace(/[^A-Z0-9]/g,''),
+        m=document.getElementById('opMsg');
+    if(n.split(' ').length<2){m.textContent='Escribe tu nombre y apellido.';return}
+    if(c.length<5||c.length>11){m.textContent='Revisa el número de cédula.';return}
+    E.guardarOperador({nombre:n,cedula:c,placa:p});m.textContent='';verOperador();location.reload();
+  };
+  verOperador();
+  (function(){
+    var o=E.operador(),c=document.getElementById('eop');
+    if(o){c.innerHTML='<span>👤 <b>'+esc(o.nombre)+'</b> · C.C. '+esc(o.cedula)+(o.placa?' · Placa '+esc(o.placa):'')+'</span><button type="button" id="eopEdit">Cambiar</button>';}
+    else{c.innerHTML='<button type="button" class="reg" id="eopEdit">👤 Regístrate para empezar</button>';}
+    document.getElementById('eopEdit').onclick=abrirRegistro;
+    function cerrar(){document.getElementById('opModal').classList.remove('on')}
+    document.getElementById('opX').onclick=cerrar;
+    document.getElementById('opModal').addEventListener('click',function(e){if(e.target===this)cerrar()});
+  })();
+
+  // ---- envíos pendientes ----
+  function verCola(){
+    var n=E.pendientes(),c=document.getElementById('colaCard');
+    c.style.display=n?'block':'none';
+    if(n)document.getElementById('colaTxt').textContent='Hay '+n+(n>1?' evaluaciones guardadas':' evaluación guardada')+' en este celular sin enviar. Se enviará sola cuando haya señal.';
+  }
+  document.getElementById('colaBtn').onclick=function(){this.textContent='Enviando…';var t=this;
+    E.enviarPendientes().then(function(){t.textContent='Enviar ahora';verCola();if(!E.pendientes())location.reload()})};
+  document.addEventListener('cola',function(){verCola();if(!E.pendientes())location.reload()});
+  verCola();
+  if(E.pendientes())E.enviarPendientes().then(function(n){if(!n)location.reload()});
+
+  document.querySelectorAll('.modsec').forEach(function(sec){
+    var all=true,cards=sec.querySelectorAll('.mod[data-key]');
+    if(!cards.length)return;
+    cards.forEach(function(m){
+      var k=m.getAttribute('data-key'),seen=load(k+'_seen',[]),tot=load(k+'_total',0)||DEF[k];
+      var n=Array.isArray(seen)?seen.length:0,done=load(k+'_done',false)||(n>=tot&&!!load(k+'_xp',null));
+      var pct=Math.min(100,Math.round(n/tot*100));
+      m.querySelector('.pbar i').style.width=(done?100:pct)+'%';
+      m.querySelector('.state').textContent=done?'✓ Completo':(n?('Avance '+pct+' % · '+n+' de '+tot+' páginas'):'Sin empezar');
+      if(done)m.classList.add('done');else all=false;
+    });
+    var b=sec.querySelector('.evalBtn'),msg=sec.querySelector('.evalMsg');if(!b)return;
+    var mod=sec.getAttribute('data-mod'),taken=load('eval_'+mod,null);
+    sec.dataset.complete=all?'1':'';
+    var inapp=b.hasAttribute('data-inapp');
+    if(inapp&&!taken&&borradores(mod).length&&all){
+      b.removeAttribute('aria-disabled');b.textContent='Continuar la evaluación';
+      msg.textContent='Tienes una evaluación sin terminar.';
+    } else if(taken){
+      b.setAttribute('aria-disabled','true');b.textContent='✓ Evaluación presentada';b.removeAttribute('href');
+      msg.textContent=inapp?('Presentada el '+taken+' · '+(E.pendiente(mod)?'⏳ Pendiente de envío: se enviará cuando haya señal.':'Registrada en el consolidado.')):('Ya abriste esta evaluación el '+taken+'. Solo se puede presentar una vez.');
+      b.addEventListener('click',function(e){e.preventDefault()});
+    } else if(all&&inapp){
+      b.removeAttribute('aria-disabled');b.textContent='Presentar la evaluación';
+      msg.textContent=E.operador()?'¡Completaste todo el módulo! Solo se presenta una vez.':'¡Completaste todo el módulo! Antes de presentarla, regístrate arriba.';
+      b.addEventListener('click',function(e){if(!E.operador()){e.preventDefault();abrirRegistro()}});
+    } else if(all){
+      b.removeAttribute('aria-disabled');b.textContent='Abrir la evaluación (solo una vez)';
+      msg.textContent='¡Completaste todo el módulo! Ojo: el enlace solo se puede abrir una vez.';
+      b.addEventListener('click',function(){
+        var d=new Date();set('eval_'+mod,d.toLocaleDateString('es-CO')+' a las '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}));
+        setTimeout(function(){location.reload()},800);
+      });
+    } else b.addEventListener('click',function(e){e.preventDefault()});
+  });
+
+  // ---- acceso: módulos apagados no aparecen; partes cerradas aparecen con candado (panel → Configuración) ----
+  var cards=document.querySelector('.ecards');
+  function aviso(id,html){
+    var n=document.getElementById(id);
+    if(!html){if(n)n.remove();return}
+    if(!n){n=document.createElement('div');n.id=id;n.className='avisoAcc';cards.insertBefore(n,cards.firstChild)}
+    n.innerHTML=html;
+  }
+  function aplicarAcceso(cfg){
+    var vis=0;
+    document.querySelectorAll('.modsec').forEach(function(sec){
+      var on=E.estadoParte(sec.getAttribute('data-mod'),cfg).abierta,cerradas=0;sec.hidden=!on;if(on)vis++;
+      sec.querySelectorAll('.mod[data-key]').forEach(function(m){
+        var x=E.estadoParte(m.getAttribute('data-key'),cfg),st=m.querySelector('.state');
+        if(!m.dataset.st){m.dataset.st=st.textContent;m.dataset.href=m.getAttribute('href')}
+        m.classList.toggle('cerrada',!x.abierta);
+        if(x.abierta){m.setAttribute('href',m.dataset.href);m.removeAttribute('aria-disabled');st.textContent=m.dataset.st}
+        else{if(!m.classList.contains('done'))cerradas++;m.removeAttribute('href');m.setAttribute('aria-disabled','true');
+          st.textContent=(m.classList.contains('done')?'✓ Completo · ':'')+'🔒 '+x.txt}
+      });
+      var msg=sec.querySelector('.evalMsg');if(!msg||sec.dataset.complete||load('eval_'+sec.getAttribute('data-mod'),null))return;
+      if(!msg.dataset.t)msg.dataset.t=msg.textContent;
+      msg.textContent=msg.dataset.t+(cerradas?' Algunas partes todavía no están abiertas.':'');
+    });
+    aviso('sinMods',vis?'':'🔒 En este momento no hay módulos activos. Pregúntale a tu instructor cuándo se abren.');
+    var c=new URLSearchParams(location.search).get('cerrado'),t=c&&document.querySelector('.mod[data-key="'+c.replace(/[^\w]/g,'')+'"]');
+    var e=t&&E.estadoParte(c,cfg);
+    aviso('avisoCerrado',e&&!e.abierta?'🔒 <b>'+esc(t.querySelector('h3').textContent)+'</b>: '+e.txt.charAt(0).toLowerCase()+e.txt.slice(1)+'.':'');
+  }
+  aplicarAcceso(E.configGuardada());
+  E.config(true).then(aplicarAcceso);
+
+  // ¿proceso terminado? (los 3 módulos completos y las 3 evaluaciones presentadas)
+  var allDone=['m1','m2','m3'].every(function(m){var sec=document.querySelector('[data-mod="'+m+'"]');return sec&&sec.dataset.complete==='1'&&load('eval_'+m,null)});
+  if(allDone&&!load('escuela_fin',null)){var d=new Date();set('escuela_fin',d.toLocaleDateString('es-CO'))}
+  if(load('escuela_fin',null)){
+    document.querySelectorAll('main .wrap > *').forEach(function(el){if(!/^(fin|devBox)$/.test(el.id))el.style.display='none'});
+    var f=document.getElementById('fin');f.style.display='block';
+    document.getElementById('finDate').textContent=load('escuela_fin','');
+    window.scrollTo(0,0);
+  }
+})();
+</script>
+<script>
+document.querySelectorAll('.mcard').forEach(function(c){
+  var t=c.querySelectorAll('.mod[data-key]').length,d=c.querySelectorAll('.mod.done').length;
+  c.querySelector('.mprog-t').textContent=d+' de '+t+' partes';
+  c.querySelector('.mprog-b').style.width=Math.round(d/t*100)+'%';
+  if(d===t)c.classList.add('ok');
+});
+</script>
+</body>
+</html>
