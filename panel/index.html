@@ -519,6 +519,7 @@
       h+='<p class="note" style="margin:0 4px 12px">Toca un programa para ver sus módulos. El interruptor de la derecha apaga o enciende el programa completo.</p>';
       h+=progHTML('ep','🎓','Escuela de Pilotos',j.ep?ce[0]+' de '+ce[1]+' módulos encendidos':'Módulos y partes',escuelaHTML(j.ep),j.prog);
       h+=progHTML('pp','🤝','Plan Padrino','Encendido','<p class="note" style="margin:0">Plan Padrino no tiene módulos para programar: con el interruptor de arriba lo enciendes o lo apagas completo.</p>',j.prog);
+      j.fc=j.fc||{};Object.keys(DEVK.fc).forEach(function(k){if(!j.fc[k])j.fc[k]={titulo:TIT[k]||k,activo:true}});
       Object.keys(j.fc).forEach(function(k){var x=j.fc[k],st=estadoDe(x);
         fcH+='<div class="it" data-fc="'+k+'"><div class="h"><span class="nm">'+esc(x.titulo)+'</span><span class="st '+st[0]+'">'+st[1]+'</span>'+
           '<button type="button" class="sw" role="switch" aria-label="Encender o apagar" aria-checked="'+(x.activo!==false)+'"></button></div>'+
